@@ -1,4 +1,10 @@
-import { Injectable, inject, signal, computed, PLATFORM_ID } from '@angular/core';
+import {
+  Injectable,
+  inject,
+  signal,
+  computed,
+  PLATFORM_ID,
+} from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { ApiService } from './api.service';
 import { TenantResolverService } from './tenant-resolver.service';
@@ -19,6 +25,10 @@ export interface CompanyInfo {
   company_slug?: string;
   longitude?: number | null;
   latitude?: number | null;
+  company_facebook?: string;
+  company_twitter?: string;
+  company_instagram?: string;
+  company_linkedin?: string;
 }
 
 // 🔧 FIX: Added logo_url and isRTL for backward compat with app.config.ts and LandingPageComponent
@@ -35,7 +45,7 @@ export interface Language {
 export type LanguageItem = Language;
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class PublicContextService {
   private api = inject(ApiService);
@@ -88,10 +98,15 @@ export class PublicContextService {
 
     this.profileRequestPromise = (async () => {
       try {
-        const response = await firstValueFrom(this.api.get<any>('CompanyProfile/profile'));
+        const response = await firstValueFrom(
+          this.api.get<any>('CompanyProfile/profile'),
+        );
 
         // Concurrency and Tenant version token checks
-        if (requestId !== this.profileRequestId || versionToken !== this.tenantResolver.tenantVersionToken()) {
+        if (
+          requestId !== this.profileRequestId ||
+          versionToken !== this.tenantResolver.tenantVersionToken()
+        ) {
           return;
         }
 
@@ -110,10 +125,12 @@ export class PublicContextService {
           company_logo_dark: rawData.logoDark || rawData.company_logo_dark,
           company_email: rawData.companyInfo?.email || rawData.company_email,
           company_phone: rawData.companyInfo?.phone || rawData.company_phone,
-          company_address: rawData.companyInfo?.address || rawData.company_address,
+          company_address:
+            rawData.companyInfo?.address || rawData.company_address,
           company_domain: rawData.domain || rawData.company_domain,
-          longitude: rawData.longitude != null ? Number(rawData.longitude) : null,
-          latitude: rawData.latitude != null ? Number(rawData.latitude) : null
+          longitude:
+            rawData.longitude != null ? Number(rawData.longitude) : null,
+          latitude: rawData.latitude != null ? Number(rawData.latitude) : null,
         };
 
         this._companyInfo.set(mappedInfo);
@@ -123,7 +140,7 @@ export class PublicContextService {
             rawData.stores.map((s: any) => ({
               id: s.id,
               name: s.name || s.store_name || 'Unknown Store',
-            }))
+            })),
           );
         }
 
@@ -132,12 +149,13 @@ export class PublicContextService {
             rawData.branches.map((b: any) => ({
               id: b.id,
               name: b.name || b.branch_name || 'Unknown Branch',
-            }))
+            })),
           );
         }
 
         // Apply theme separately (Theme is Platform Configuration, not Company Info)
-        const rawThemeJson = rawData.themeSettingsJson || rawData.theme_settings_json;
+        const rawThemeJson =
+          rawData.themeSettingsJson || rawData.theme_settings_json;
         if (rawThemeJson) {
           try {
             const parsedTheme = JSON.parse(rawThemeJson);
@@ -156,17 +174,20 @@ export class PublicContextService {
             code: l.code,
             isDefault: l.isDefault ?? false,
             logo_url: l.logo_url || l.logoUrl || '',
-            isRTL: l.isRTL ?? false
+            isRTL: l.isRTL ?? false,
           }));
           this._languages.set(mappedLangs);
           this.lookupService.languages.set(mappedLangs);
-          const defaultLang = mappedLangs.find(l => l.isDefault) || mappedLangs[0];
+          const defaultLang =
+            mappedLangs.find((l) => l.isDefault) || mappedLangs[0];
           this._currentLang.set(defaultLang);
         }
 
         // Fetch pages from web-profile/full
         try {
-          const profileRes = await firstValueFrom(this.api.get<any>('web-profile/full'));
+          const profileRes = await firstValueFrom(
+            this.api.get<any>('web-profile/full'),
+          );
           if (profileRes?.data?.pages) {
             this._pages.set(profileRes.data.pages);
           }
@@ -174,7 +195,10 @@ export class PublicContextService {
           console.warn('Failed to fetch web-profile pages', e);
         }
       } catch (err) {
-        if (requestId === this.profileRequestId && versionToken === this.tenantResolver.tenantVersionToken()) {
+        if (
+          requestId === this.profileRequestId &&
+          versionToken === this.tenantResolver.tenantVersionToken()
+        ) {
           throw err; // Re-throw so guard handles fallback redirect
         }
       } finally {
@@ -215,7 +239,7 @@ export class PublicContextService {
           this._sections.set([]);
           this._loadingSections.set(false);
         }
-      }
+      },
     });
   }
 
@@ -237,16 +261,24 @@ export class PublicContextService {
    * 🔧 FIX: Preserved for backward compatibility with APP_INITIALIZER in app.config.ts
    * Called from app.config.ts to inject languages from LookupService before profile fetch.
    */
-  setLanguages(items: { id: string; name: string; code?: string; logo_url?: string; isRTL?: boolean }[]): void {
+  setLanguages(
+    items: {
+      id: string;
+      name: string;
+      code?: string;
+      logo_url?: string;
+      isRTL?: boolean;
+    }[],
+  ): void {
     if (!items || items.length === 0) return;
 
-    const mapped: Language[] = items.map(item => ({
+    const mapped: Language[] = items.map((item) => ({
       id: item.id,
       name: item.name,
       code: item.code || 'en-US',
       logo_url: item.logo_url || '',
       isRTL: item.isRTL ?? false,
-      isDefault: false
+      isDefault: false,
     }));
 
     this._languages.set(mapped);
@@ -257,7 +289,7 @@ export class PublicContextService {
       const cv = this.readCookieValue('av_lang');
       if (cv) {
         const [id] = cv.split('|');
-        const found = mapped.find(lang => lang.id === id);
+        const found = mapped.find((lang) => lang.id === id);
         if (found) {
           this._currentLang.set(found);
           return;
@@ -280,10 +312,14 @@ export class PublicContextService {
   private readCookieValue(name: string): string | null {
     if (!isPlatformBrowser(this.platformId)) return null;
     const nameLenPlus = name.length + 1;
-    return document.cookie
-      .split(';')
-      .map(c => c.trim())
-      .filter(cookie => cookie.substring(0, nameLenPlus) === `${name}=`)
-      .map(cookie => decodeURIComponent(cookie.substring(nameLenPlus)))[0] || null;
+    return (
+      document.cookie
+        .split(';')
+        .map((c) => c.trim())
+        .filter((cookie) => cookie.substring(0, nameLenPlus) === `${name}=`)
+        .map((cookie) =>
+          decodeURIComponent(cookie.substring(nameLenPlus)),
+        )[0] || null
+    );
   }
 }

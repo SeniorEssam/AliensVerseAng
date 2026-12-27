@@ -12,52 +12,53 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  // ── Light mode palette ────────────────────────────────────────────────────
-  --bg:               #f4f4f7;
-  --sidebar-bg:       rgba(255, 255, 255, 0.92);
-  --sidebar-border:   rgba(0, 0, 0, 0.07);
-  --topbar-bg:        rgba(248, 248, 252, 0.96);
-  --topbar-border:    rgba(0, 0, 0, 0.06);
-  --text-primary:     #0f0f14;
-  --text-secondary:   #64646f;
-  --text-muted:       #9999a8;
-  --accent:           #7c3aed;
-  --accent-end:       #4f46e5;
-  --accent-shadow:    rgba(124, 58, 237, 0.25);
-  --nav-hover:        rgba(124, 58, 237, 0.07);
-  --nav-active-bg:    linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
-  --nav-text:         #64646f;
-  --nav-text-hover:   #0f0f14;
-  --card-bg:          rgba(255, 255, 255, 0.7);
-  --card-border:      rgba(0, 0, 0, 0.06);
-  --dropdown-bg:      rgba(255, 255, 255, 0.98);
-  --dropdown-shadow:  0 8px 40px rgba(0, 0, 0, 0.14);
-  --icon-color:       #64646f;
-  --icon-hover:       #0f0f14;
+  // ── Light mode palette (Human-Crafted Enterprise Slate — Zero AI Gradients) ──
+  --bg:               #f8fafc;
+  --sidebar-bg:       #ffffff;
+  --sidebar-border:   #e2e8f0;
+  --topbar-bg:        #ffffff;
+  --topbar-border:    #e2e8f0;
+  --text-primary:     #0f172a;
+  --text-secondary:   #475569;
+  --text-muted:       #94a3b8;
+  --accent:           #2563eb;
+  --accent-end:       #1d4ed8;
+  --accent-shadow:    rgba(37, 99, 235, 0.16);
+  --nav-hover:        rgba(37, 99, 235, 0.08);
+  --nav-active-bg:    #2563eb;
+  --nav-text:         #475569;
+  --nav-text-hover:   #0f172a;
+  --card-bg:          #ffffff;
+  --card-border:      #e2e8f0;
+  --dropdown-bg:      #ffffff;
+  --dropdown-shadow:  0 10px 30px rgba(15, 23, 42, 0.1);
+  --icon-color:       #475569;
+  --icon-hover:       #0f172a;
 
   display: block;
 }
 
-// ── Dark mode ─────────────────────────────────────────────────────────────────
+// ── Dark mode (Clean Neutral Slate — Zero Neon/Purple AI Slop) ───────────────
 :host-context([data-theme="dark"]),
 .erp-root[data-theme="dark"] {
-  --bg:               #0d0d12;
-  --sidebar-bg:       rgba(13, 13, 20, 0.97);
-  --sidebar-border:   rgba(255, 255, 255, 0.06);
-  --topbar-bg:        rgba(11, 11, 17, 0.97);
-  --topbar-border:    rgba(255, 255, 255, 0.05);
-  --text-primary:     #e8e8f0;
-  --text-secondary:   #8888a0;
-  --text-muted:       #55556a;
-  --nav-hover:        rgba(124, 58, 237, 0.12);
-  --nav-text:         #8888a0;
-  --nav-text-hover:   #e8e8f0;
-  --card-bg:          rgba(255, 255, 255, 0.04);
-  --card-border:      rgba(255, 255, 255, 0.06);
-  --dropdown-bg:      rgba(20, 20, 28, 0.99);
-  --dropdown-shadow:  0 8px 40px rgba(0, 0, 0, 0.5);
-  --icon-color:       #8888a0;
-  --icon-hover:       #e8e8f0;
+  --bg:               #0b0f17;
+  --sidebar-bg:       #111827;
+  --sidebar-border:   #1f2937;
+  --topbar-bg:        #111827;
+  --topbar-border:    #1f2937;
+  --text-primary:     #f8fafc;
+  --text-secondary:   #94a3b8;
+  --text-muted:       #64748b;
+  --nav-hover:        rgba(37, 99, 235, 0.14);
+  --nav-active-bg:    #2563eb;
+  --nav-text:         #94a3b8;
+  --nav-text-hover:   #f8fafc;
+  --card-bg:          #111827;
+  --card-border:      #1f2937;
+  --dropdown-bg:      #111827;
+  --dropdown-shadow:  0 12px 32px rgba(0, 0, 0, 0.45);
+  --icon-color:       #94a3b8;
+  --icon-hover:       #f8fafc;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -65,12 +66,17 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 .erp-root {
+  color-scheme: light;
   display: flex;
   min-height: 100vh;
   background: var(--bg);
   color: var(--text-primary);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: background 0.2s ease, color 0.2s ease;
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -106,15 +112,25 @@
 .sidebar-header {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 18px 14px;
+  gap: 12px;
+  padding: 16px 14px;
   border-bottom: 1px solid var(--sidebar-border);
-  min-height: 70px;
+  min-height: 64px;
   overflow: hidden;
+
+  ::ng-deep av-logo,
+  ::ng-deep av-logo img {
+    height: 30px;
+    max-height: 30px;
+    width: auto;
+    max-width: 120px;
+    object-fit: contain;
+    display: block;
+  }
 
   .erp-root.sidebar-collapsed & {
     justify-content: center;
-    padding: 18px 10px;
+    padding: 16px 10px;
   }
 }
 

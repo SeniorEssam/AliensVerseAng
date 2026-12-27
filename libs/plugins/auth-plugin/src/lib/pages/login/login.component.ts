@@ -45,7 +45,6 @@ const emailOrPhone: ValidatorFn = (
   imports: [CommonModule, ReactiveFormsModule, AppLogoComponent],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
-  encapsulation: ViewEncapsulation.None,
 })
 export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('starCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -64,6 +63,7 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
 
   loginForm!: FormGroup;
   isLoading = signal(false);
+  showPassword = signal(false);
   errorMessage = signal<string | null>(null);
 
   // Expose lookup signals to template
@@ -197,6 +197,7 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private initStars() {
+    if (!this.canvasRef?.nativeElement) return;
     const canvas = this.canvasRef.nativeElement;
     this.ctx = canvas.getContext('2d');
     this.resizeCanvas();

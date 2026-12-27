@@ -7,6 +7,7 @@ export interface SectionItem {
   isVisible: boolean;
   showInMenu: boolean;
   menuTitle: string | null;
+  anchorKey?: string | null;
   settings: Record<string, unknown>;
   data: Record<string, unknown>;
 }

@@ -1,8 +1,12 @@
-import { HttpInterceptorFn } from '@angular/common/http';
+import { HttpInterceptorFn, HttpResponse } from '@angular/common/http';
 import { inject, PLATFORM_ID, REQUEST } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { tap } from 'rxjs';
 import { TenantResolverService } from '../services/tenant-resolver.service';
 import { PublicContextService } from '../services/public-context.service';
+
+// In-memory CSRF cache for cross-domain SPA deployments where document.cookie cannot read API-origin cookies
+let crossDomainCsrfToken: string | null = null;
 
 export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   const tenantResolver = inject(TenantResolverService);
@@ -70,10 +74,12 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
       .set('LanguageId', String(currentLang.id));
   }
 
-  // CSRF token configuration
-  const csrfToken = getCookie('csrf_token');
+  // CSRF token configuration (prefers same-origin cookie, falls back to exposed X-CSRF-Token header cache)
+  const csrfToken = getCookie('csrf_token') || getCookie('XSRF-TOKEN') || (isPlatformBrowser(platformId) ? crossDomainCsrfToken : null);
   if (csrfToken) {
-    headers = headers.set('X-CSRF-Token', csrfToken);
+    headers = headers
+      .set('X-CSRF-Token', csrfToken)
+      .set('X-XSRF-TOKEN', csrfToken);
   }
 
   // On the server, we MUST forward all cookies to the API manually
@@ -86,5 +92,14 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
     withCredentials: true
   });
 
-  return next(clonedRequest);
+  return next(clonedRequest).pipe(
+    tap(event => {
+      if (isPlatformBrowser(platformId) && event instanceof HttpResponse) {
+        const headerCsrf = event.headers.get('X-CSRF-Token');
+        if (headerCsrf) {
+          crossDomainCsrfToken = headerCsrf;
+        }
+      }
+    })
+  );
 };

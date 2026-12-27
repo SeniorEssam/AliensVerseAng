@@ -145,6 +145,17 @@ export class WebsiteBuilderService {
       });
   }
 
+  /** Updates a section's navigation config: anchorKey, menuTitle, showInMenu */
+  updateSectionConfig(
+    companySectionId: string,
+    config: { anchorKey?: string; menuTitle?: string; showInMenu?: boolean },
+  ): Observable<any> {
+    return this.api.patch<any>(
+      `website-builder/section/${companySectionId}/config`,
+      config,
+    );
+  }
+
   reorder(moveData: { id: string; direction: 'up' | 'down' }): void {
     const pageId = this._page()?.pageId;
     if (!pageId) return;
@@ -188,5 +199,31 @@ export class WebsiteBuilderService {
           });
         },
       });
+  }
+
+  // ─── Color Palette API ──────────────────────────────────────────────────────
+
+  loadMasterPalettes(): Observable<any> {
+    return this.api.get<any>('website-builder/palettes');
+  }
+
+  getActivePalette(): Observable<any> {
+    return this.api.get<any>('website-builder/palette/active');
+  }
+
+  selectPalette(paletteId: string): Observable<any> {
+    return this.api.post<any>(`website-builder/palette/select/${paletteId}`, {});
+  }
+
+  startCustomizePalette(paletteId: string): Observable<any> {
+    return this.api.post<any>(`website-builder/palette/customize/${paletteId}`, {});
+  }
+
+  saveCustomPalette(customJson: any): Observable<any> {
+    return this.api.patch<any>('website-builder/palette/custom', customJson);
+  }
+
+  resetPalette(): Observable<any> {
+    return this.api.post<any>('website-builder/palette/reset', {});
   }
 }

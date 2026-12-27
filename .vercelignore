@@ -1,0 +1,13 @@
+# Exclude source files - we only need the pre-built dist
+apps/
+libs/
+.angular/
+node_modules/
+.nx/
+tmp/
+*.ts
+*.scss
+*.spec.ts
+nx.json
+tsconfig*.json
+angular.json

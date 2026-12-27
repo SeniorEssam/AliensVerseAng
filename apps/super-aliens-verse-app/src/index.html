@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Super AliensVerse — لوحة تحكم السوبر أدمن</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #080710;
+        color: #f8fafc;
+      }
+      .global-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #080710;
+        color: #f8fafc;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      }
+      .global-spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(99, 102, 241, 0.2);
+        border-top-color: #6366f1;
+        border-radius: 50%;
+        animation: global-spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      .global-text {
+        font-size: 1.4rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        background: linear-gradient(135deg, #6366f1, #10b981);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      @keyframes global-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <av-root>
+      <div class="global-splash">
+        <div class="global-spinner"></div>
+        <h2 class="global-text">Super AliensVerse Admin</h2>
+      </div>
+    </av-root>
+  </body>
+</html>

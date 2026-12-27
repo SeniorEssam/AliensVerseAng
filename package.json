@@ -2,7 +2,10 @@
   "name": "@aliens-verse/source",
   "version": "0.0.0",
   "license": "MIT",
-  "scripts": {},
+  "scripts": {
+    "build": "nx build aliens-verse-app --skip-nx-cache",
+    "postbuild": "node postbuild.js"
+  },
   "private": true,
   "devDependencies": {
     "@analogjs/vite-plugin-angular": "~2.1.2",

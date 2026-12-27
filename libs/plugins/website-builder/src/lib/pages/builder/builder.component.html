@@ -31,6 +31,10 @@
       </div>
     </div>
     <div class="builder-actions">
+      <button class="btn-outline" (click)="paletteManagerOpen.set(true)" title="Theme Colors & Palette">
+        <av-svg-icon name="palette" [size]="14"></av-svg-icon>
+        <span class="hide-on-mobile">Theme Colors</span>
+      </button>
       <button class="btn-outline" (click)="previewPage()">
         <av-svg-icon name="eye" [size]="14"></av-svg-icon>
         <span class="hide-on-mobile">Preview</span>
@@ -98,4 +102,12 @@
       (close)="pageConfigOpen.set(false)"
     ></av-page-config-modal>
   }
+
+  <!-- Popup Color Palette Manager Modal -->
+  @if (paletteManagerOpen()) {
+    <av-palette-manager
+      (close)="paletteManagerOpen.set(false)"
+    ></av-palette-manager>
+  }
 </div>
+

@@ -55,11 +55,11 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
     .user-avatar {
       width: 32px;
       height: 32px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #7c3aed, #4f46e5);
-      color: #fff;
+      border-radius: 8px;
+      background: var(--accent, #2563eb);
+      color: #ffffff;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;

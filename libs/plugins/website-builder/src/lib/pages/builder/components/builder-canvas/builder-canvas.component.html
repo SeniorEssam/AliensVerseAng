@@ -1,66 +1,146 @@
-<div class="canvas-container" style="overflow-y: scroll;">
+<div class="canvas-container">
   <div class="canvas-viewport">
     @if (sections().length === 0) {
-    <div class="canvas-empty">
-      <div class="empty-icon">🌐</div>
-      <h2>Start building your page</h2>
-      <p>No sections added yet. Click the button below to begin.</p>
-      <button class="btn-primary" (click)="addSection.emit()" style="margin-top: 16px;">
-        <av-svg-icon name="plus" [size]="14"></av-svg-icon>
-        <span>Add Section</span>
-      </button>
-    </div>
+      <div class="canvas-empty">
+        <div class="empty-visual">
+          <div class="empty-icon-ring">
+            <av-svg-icon name="layout" [size]="36" class="empty-icon"></av-svg-icon>
+          </div>
+          <div class="empty-glow"></div>
+        </div>
+        <h2>Your canvas is empty</h2>
+        <p>Start adding sections to build your page layout.</p>
+        <button class="btn-start-building" (click)="addSection.emit()">
+          <av-svg-icon name="plus" [size]="16"></av-svg-icon>
+          <span>Add First Section</span>
+        </button>
+      </div>
     } @else {
-    <div class="sections-stack">
-      @for (sec of sections(); track sec.companySectionId; let idx = $index) {
-      <div class="section-card" [class.active]="selectedId() === sec.companySectionId"
-        [class.hidden-sec]="!sec.isVisible" (click)="onSelect(sec)">
-        <!-- Canvas Item Preview Header / Placeholder -->
-        <div class="card-preview">
-          @if (sec.previewImage) {
-          <img [src]="sec.previewImage" [alt]="sec.layoutName" class="preview-img">
-          } @else {
-          <div class="preview-placeholder">
-            <av-svg-icon name="image" [size]="32" class="placeholder-icon"></av-svg-icon>
-            <span class="placeholder-text">{{ sec.layoutName }}</span>
-          </div>
-          }
-        </div>
+      <div class="sections-stack">
+        @for (sec of sections(); track sec.companySectionId; let idx = $index) {
+          <div
+            class="section-card"
+            [class.selected]="selectedId() === sec.companySectionId"
+            [class.hidden-section]="!sec.isVisible"
+            [class.dragging]="draggedIndex() === idx"
+            [class.drag-over]="dragOverIndex() === idx"
+            draggable="true"
+            (dragstart)="onDragStart(idx, $event)"
+            (dragover)="onDragOver(idx, $event)"
+            (dragleave)="onDragLeave(idx)"
+            (drop)="onDrop(idx, $event)"
+            (dragend)="onDragEnd()"
+            (click)="onSelect(sec)"
+          >
+            <!-- Section Preview Image -->
+            <div class="card-preview">
+              @if (sec.previewImage) {
+                <img [src]="sec.previewImage" [alt]="sec.layoutName" class="preview-img" loading="lazy">
+              } @else {
+                <div class="preview-placeholder">
+                  <av-svg-icon name="image" [size]="28" class="placeholder-icon"></av-svg-icon>
+                  <span class="placeholder-label">{{ sec.layoutName }}</span>
+                </div>
+              }
+            </div>
 
-        <!-- Floating Overlay Control Toolbar -->
-        <div class="section-overlay">
-          <span class="section-tag">{{ sec.typeName }}</span>
-          <div class="overlay-actions top-right">
-            <button class="overlay-btn small-btn" [disabled]="idx === 0" (click)="moveUp(sec, $event)" title="Move Up">
-              <av-svg-icon name="chevron-up" [size]="14"></av-svg-icon>
-            </button>
-            <button class="overlay-btn small-btn" [disabled]="idx === sections().length - 1" (click)="moveDown(sec, $event)" title="Move Down">
-              <av-svg-icon name="chevron-down" [size]="14"></av-svg-icon>
-            </button>
+            <!-- Card Footer Info Strip (always visible) -->
+            <div class="card-info-strip">
+              <div class="strip-left">
+                <span class="type-pill">{{ sec.typeName }}</span>
+                @if (sec.anchorKey) {
+                  <span class="anchor-pill" [title]="'Anchor: #' + sec.anchorKey">
+                    <av-svg-icon name="hash" [size]="9"></av-svg-icon>
+                    {{ sec.anchorKey }}
+                  </span>
+                }
+                @if (sec.showInMenu) {
+                  <span class="menu-pill" title="Visible in navigation">
+                    <av-svg-icon name="menu" [size]="9"></av-svg-icon>
+                    Nav
+                  </span>
+                }
+              </div>
+              <div class="strip-right">
+                <!-- Quick visibility toggle -->
+                <button
+                  class="quick-btn"
+                  [class.active-eye]="sec.isVisible"
+                  (click)="toggleVisible(sec, $event)"
+                  [title]="sec.isVisible ? 'Hide section' : 'Show section'"
+                >
+                  <av-svg-icon [name]="sec.isVisible ? 'eye' : 'eye-off'" [size]="12"></av-svg-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hover Overlay Controls -->
+            <div class="section-overlay">
+              <!-- Selection ring hint -->
+              @if (selectedId() !== sec.companySectionId) {
+                <div class="overlay-hint">
+                  <span>Click to edit</span>
+                </div>
+              }
+
+              <!-- Top Row: Move Controls -->
+              <div class="overlay-top">
+                <div class="move-controls">
+                  <button
+                    class="overlay-btn"
+                    [disabled]="idx === 0"
+                    (click)="moveUp(sec, $event)"
+                    title="Move up"
+                  >
+                    <av-svg-icon name="chevron-up" [size]="13"></av-svg-icon>
+                  </button>
+                  <span class="section-order-num">{{ idx + 1 }}</span>
+                  <button
+                    class="overlay-btn"
+                    [disabled]="idx === sections().length - 1"
+                    (click)="moveDown(sec, $event)"
+                    title="Move down"
+                  >
+                    <av-svg-icon name="chevron-down" [size]="13"></av-svg-icon>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Action Buttons -->
+              <div class="overlay-bottom">
+                <button class="overlay-btn layout-btn" (click)="onChangeLayout(sec, $event)" title="Change layout template">
+                  <av-svg-icon name="layout" [size]="13"></av-svg-icon>
+                  <span>Layout</span>
+                </button>
+                <button
+                  class="overlay-btn vis-btn"
+                  (click)="toggleVisible(sec, $event)"
+                  [title]="sec.isVisible ? 'Hide section' : 'Show section'"
+                >
+                  <av-svg-icon [name]="sec.isVisible ? 'eye' : 'eye-off'" [size]="13"></av-svg-icon>
+                </button>
+                <button class="overlay-btn del-btn" (click)="deleteSec(sec, $event)" title="Delete section">
+                  <av-svg-icon name="trash" [size]="13"></av-svg-icon>
+                </button>
+              </div>
+            </div>
+
+            <!-- Selected Indicator Bar -->
+            @if (selectedId() === sec.companySectionId) {
+              <div class="selected-bar"></div>
+            }
           </div>
-          
-          <div class="overlay-actions bottom-right">
-            <button class="overlay-btn small-btn" (click)="onChangeLayout(sec, $event)" title="Change Layout Template">
-              <av-svg-icon name="layout" [size]="14"></av-svg-icon>
-            </button>
-            <button class="overlay-btn small-btn" (click)="toggleVisible(sec, $event)"
-              [title]="sec.isVisible ? 'Hide Section' : 'Show Section'">
-              <av-svg-icon [name]="sec.isVisible ? 'eye' : 'eye-off'" [size]="14"></av-svg-icon>
-            </button>
-            <button class="overlay-btn small-btn btn-danger" (click)="deleteSec(sec, $event)" title="Delete Section">
-              <av-svg-icon name="trash" [size]="14"></av-svg-icon>
-            </button>
+        }
+
+        <!-- Add Section Button -->
+        <button class="add-section-card" (click)="addSection.emit()">
+          <div class="add-icon-ring">
+            <av-svg-icon name="plus" [size]="20"></av-svg-icon>
           </div>
-        </div>
+          <span class="add-label">Add Section</span>
+          <span class="add-hint">Click to browse all available layouts</span>
+        </button>
       </div>
-      }
-      
-      <!-- Add Section Button -->
-      <div class="add-section-card" (click)="addSection.emit()">
-        <av-svg-icon name="plus" [size]="24" class="add-icon"></av-svg-icon>
-        <span class="add-text">Add Section</span>
-      </div>
-    </div>
     }
   </div>
 </div>

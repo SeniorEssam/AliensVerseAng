@@ -99,7 +99,9 @@ export function buildRoutes(config: typeof tenantConfig): Route[] {
               {
                 path: 'dashboard',
                 loadComponent: () =>
-                  import('./app').then((m) => m.AppComponent),
+                  import('./components/erp-dashboard/erp-dashboard.component').then(
+                    (m) => m.ErpDashboardComponent,
+                  ),
               },
               {
                 path: 'website-builder',
@@ -138,7 +140,9 @@ export function buildRoutes(config: typeof tenantConfig): Route[] {
               {
                 path: 'dashboard',
                 loadComponent: () =>
-                  import('./app').then((m) => m.AppComponent),
+                  import('./components/erp-dashboard/erp-dashboard.component').then(
+                    (m) => m.ErpDashboardComponent,
+                  ),
               },
               {
                 path: 'website-builder',

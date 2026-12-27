@@ -30,6 +30,7 @@ export class SectionRendererComponent {
       return 'section-unknown';
     }
     return (
+      this.section.anchorKey ||
       this.section.id ||
       this.section.layout?.toLowerCase().replace(/\s+/g, '-') ||
       'section-unknown'

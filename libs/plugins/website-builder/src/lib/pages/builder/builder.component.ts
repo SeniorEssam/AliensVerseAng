@@ -10,6 +10,7 @@ import { PropertiesPanelComponent } from './components/properties-panel/properti
 import { LayoutPickerComponent } from './components/layout-picker/layout-picker.component';
 import { AddSectionPickerComponent } from './components/add-section-picker/add-section-picker.component';
 import { PageConfigModalComponent } from './components/page-config-modal/page-config-modal.component';
+import { PaletteManagerComponent } from './components/palette-manager/palette-manager.component';
 import { SvgIconComponent } from '../../../../../../shared/ui/src';
 import { TenantResolverService } from '@aliens-verse/api-sdk';
 
@@ -25,6 +26,7 @@ import { TenantResolverService } from '@aliens-verse/api-sdk';
     LayoutPickerComponent,
     AddSectionPickerComponent,
     PageConfigModalComponent,
+    PaletteManagerComponent,
   ],
   templateUrl: './builder.component.html',
   styleUrl: './builder.component.scss',
@@ -43,6 +45,7 @@ export class BuilderComponent implements OnInit {
 
   readonly addSectionOpen = signal(false);
   readonly pageConfigOpen = signal(false);
+  readonly paletteManagerOpen = signal(false);
   readonly selectedPageToEdit = signal<any | null>(null);
 
   // Local signal bound to <select> — synced via effect() after pages load

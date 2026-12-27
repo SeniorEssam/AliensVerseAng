@@ -50,9 +50,9 @@ import { SvgIconComponent } from '../svg-icon/svg-icon.component';
     }
 
     .nav-item.active {
-      background: var(--nav-active-bg, linear-gradient(135deg,#7c3aed,#4f46e5));
-      color: #fff;
-      box-shadow: 0 3px 12px var(--accent-shadow, rgba(124,58,237,0.28));
+      background: var(--nav-active-bg, #2563eb);
+      color: #ffffff;
+      box-shadow: 0 2px 8px var(--accent-shadow, rgba(37, 99, 235, 0.2));
     }
 
     .nav-item.collapsed {

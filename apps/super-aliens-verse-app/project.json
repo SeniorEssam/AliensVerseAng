@@ -1,0 +1,67 @@
+{
+  "name": "super-aliens-verse-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "av",
+  "sourceRoot": "apps/super-aliens-verse-app/src",
+  "tags": ["scope:super-admin"],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/super-aliens-verse-app",
+        "browser": "apps/super-aliens-verse-app/src/main.ts",
+        "tsConfig": "apps/super-aliens-verse-app/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "apps/aliens-verse-app/public"
+          }
+        ],
+        "styles": ["apps/super-aliens-verse-app/src/styles.scss"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1.5mb",
+              "maximumError": "3mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "40kb",
+              "maximumError": "80kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4300,
+        "ssl": false
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "super-aliens-verse-app:build:production"
+        },
+        "development": {
+          "buildTarget": "super-aliens-verse-app:build:development"
+        }
+      },
+      "defaultConfiguration": "development"
+    }
+  }
+}

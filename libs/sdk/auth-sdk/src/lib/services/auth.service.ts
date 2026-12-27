@@ -1,5 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
-import { ApiService, FeatureFlagsService } from '@aliens-verse/api-sdk';
+import { ApiService, FeatureFlagsService, TenantResolverService } from '@aliens-verse/api-sdk';
 import { DeviceService } from '@aliens-verse/device-sdk';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
@@ -21,6 +21,7 @@ export class AuthService {
   private readonly apiService = inject(ApiService);
   private readonly deviceService = inject(DeviceService);
   private readonly featureFlags = inject(FeatureFlagsService);
+  private readonly tenantResolver = inject(TenantResolverService);
   private readonly router = inject(Router);
 
   // State Signals (Isolated from LocalStorage)
@@ -89,7 +90,8 @@ export class AuthService {
     } finally {
       this.authStatus.set('unauthenticated');
       this.currentSession.set(null);
-      this.router.navigate(['/login']);
+      const slug = this.tenantResolver.getCompanySlugForHeader();
+      this.router.navigate(slug ? ['/', slug, 'login'] : ['/login']);
     }
   }
 

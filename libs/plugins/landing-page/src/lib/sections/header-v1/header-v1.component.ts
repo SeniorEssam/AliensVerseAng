@@ -13,6 +13,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import {
   PublicContextService,
   TenantResolverService,
+  ThemeManagerService
 } from '@aliens-verse/api-sdk';
 import { ThemeService } from '@aliens-verse/ui';
 import { Router } from '@angular/router';
@@ -30,7 +31,7 @@ interface HeaderMenuItem {
     <canvas
       #starCanvas
       class="star-canvas"
-      [style.display]="isDarkMode ? 'block' : 'none'"
+      [style.display]="shouldShowStarCanvas ? 'block' : 'none'"
     ></canvas>
     <nav class="navbar" [class.scrolled]="isScrolled">
       <div class="nav-inner">
@@ -156,6 +157,7 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
   private readonly themeService = inject(ThemeService);
+  private readonly themeManager = inject(ThemeManagerService);
 
   private readonly tenantResolver = inject(TenantResolverService);
   private readonly router = inject(Router);
@@ -167,6 +169,10 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
 
   get isDarkMode(): boolean {
     return this.themeService.currentTheme() === 'dark';
+  }
+
+  get shouldShowStarCanvas(): boolean {
+    return this.isDarkMode && this.themeManager.isAliensTechDarkTheme();
   }
 
   ngOnInit() {
@@ -194,7 +200,7 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    if (this.isBrowser) {
+    if (this.isBrowser && this.shouldShowStarCanvas) {
       this.initCanvas();
     }
   }
@@ -207,7 +213,6 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
       : info.company_logo || info.company_logo_dark;
   }
 
-  // reactive logo source that updates when theme or companyInfo change
   readonly logoSrc = computed(() => {
     const info = this.companyInfo();
     if (!info) return '';
@@ -265,10 +270,9 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
         }
       }
     } else {
-      // Allow default link behavior for middle-click or Ctrl+click
       const mouseEvent = event as MouseEvent;
       if (mouseEvent.ctrlKey || mouseEvent.metaKey || mouseEvent.button === 1) {
-        return; // Browser will handle opening in new tab
+        return;
       }
       
       event.preventDefault();
@@ -286,7 +290,6 @@ export class HeaderV1Component implements OnInit, AfterViewInit {
     this.router.navigateByUrl(path);
   }
 
-  // Simple Canvas Starfield
   initCanvas() {
     if (!this.isBrowser) return;
 

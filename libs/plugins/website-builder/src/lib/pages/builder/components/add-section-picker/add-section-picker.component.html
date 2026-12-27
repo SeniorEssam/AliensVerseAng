@@ -4,19 +4,55 @@
     <div class="modal-header">
       <div class="header-meta">
         <h3 class="modal-title">Add Layout Section</h3>
-        <p class="modal-subtitle">Browse and add component layouts to your page</p>
+        <p class="modal-subtitle">Browse and add component layouts seamlessly styled for your active theme</p>
       </div>
       <button class="btn-close" (click)="close.emit()" title="Close dialog">
         <av-svg-icon name="x" [size]="16"></av-svg-icon>
       </button>
     </div>
 
+    <!-- Modal Filter Chips Bar -->
+    <div class="modal-filter-bar">
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedFilter() === 'all'"
+        (click)="setFilter('all')"
+      >
+        ✨ All Layouts
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedFilter() === 'light'"
+        (click)="setFilter('light')"
+      >
+        ☀️ Light Mode Templates
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedFilter() === 'dark'"
+        (click)="setFilter('dark')"
+      >
+        🌙 Dark Mode Templates
+      </button>
+      <button
+        type="button"
+        class="filter-chip"
+        [class.active]="selectedFilter() === 'auto'"
+        (click)="setFilter('auto')"
+      >
+        ⚡ Auto Theme Harmonized
+      </button>
+    </div>
+
     <!-- Modal Body: Grouped Layouts -->
     <div class="modal-body">
-      @if (allLayouts().length === 0) {
-        <div class="empty-layouts">No layouts templates found in the database.</div>
+      @if (filteredLayoutGroups().length === 0) {
+        <div class="empty-layouts">No layouts matching the selected filter found.</div>
       } @else {
-        @for (group of allLayouts(); track group.typeName) {
+        @for (group of filteredLayoutGroups(); track group.typeName) {
           <div class="layout-group-section">
             <h4 class="group-title">{{ group.typeName }}</h4>
             <div class="layouts-grid">
@@ -30,10 +66,15 @@
                         <av-svg-icon name="layout" [size]="32" class="placeholder-icon"></av-svg-icon>
                       </div>
                     }
+
+                    <!-- Theme Tag Badge -->
+                    <span class="theme-tag-badge" [ngClass]="getThemeTag(layout.name).class">
+                      {{ getThemeTag(layout.name).label }}
+                    </span>
                   </div>
                   <div class="card-footer">
                     <span class="layout-title">{{ layout.name }}</span>
-                    <button class="btn-add">Add</button>
+                    <button class="btn-add">Add Section</button>
                   </div>
                 </div>
               }

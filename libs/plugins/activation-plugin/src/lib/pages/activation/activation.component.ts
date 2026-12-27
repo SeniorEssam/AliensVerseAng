@@ -24,7 +24,6 @@ import { ThemeService } from '@aliens-verse/ui';
   imports: [CommonModule, FormsModule],
   templateUrl: './activation.component.html',
   styleUrl: './activation.component.scss',
-  encapsulation: ViewEncapsulation.None,
 })
 export class ActivationComponent implements AfterViewInit, OnDestroy {
   @ViewChild('starCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
@@ -69,7 +68,7 @@ export class ActivationComponent implements AfterViewInit, OnDestroy {
   });
 
   ngAfterViewInit() {
-    if (isPlatformBrowser(this.platformId)) {
+    if (isPlatformBrowser(this.platformId) && this.canvasRef?.nativeElement) {
       this.initStars();
       this.animate();
     }

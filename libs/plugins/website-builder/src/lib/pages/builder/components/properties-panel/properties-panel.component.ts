@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { BuilderSection } from '../../../../models/builder.models';
 import { MediaUploadService } from '../../../../services/media-upload.service';
+import { WebsiteBuilderService } from '../../../../services/website-builder.service';
 import { TenantResolverService } from '@aliens-verse/api-sdk';
 import { LookupService } from '@aliens-verse/lookup-sdk';
 import { SvgIconComponent } from '@aliens-verse/ui';
@@ -18,6 +19,7 @@ export class PropertiesPanelComponent implements OnChanges {
   private mediaUpload = inject(MediaUploadService);
   private tenantResolver = inject(TenantResolverService);
   private lookupService = inject(LookupService);
+  private builderService = inject(WebsiteBuilderService);
 
   section = input.required<BuilderSection>();
   save = output<{ sectionId: string; settings: Record<string, string> }>();
@@ -25,8 +27,19 @@ export class PropertiesPanelComponent implements OnChanges {
 
   isTemplateCompany = computed(() => this.tenantResolver.companySlug() === 'aliensverse');
 
+  // Active panel tab
+  activeTab = signal<'content' | 'navigation'>('content');
+
   // Local settings model to bind form fields
   settingsModel: Record<string, string> = {};
+
+  // Local navigation config model
+  navModel = signal<{ anchorKey: string; menuTitle: string; showInMenu: boolean }>({
+    anchorKey: '',
+    menuTitle: '',
+    showInMenu: true,
+  });
+  savingNav = signal(false);
 
   // Custom setting modal states
   isAddSettingModalOpen = signal<boolean>(false);
@@ -47,10 +60,44 @@ export class PropertiesPanelComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['section'] && this.section()) {
+      const sec = this.section();
       // Clone settings object so editing doesn't directly mutate parent state until saved
-      this.settingsModel = { ...this.section().settings };
+      this.settingsModel = { ...sec.settings };
       this.parsedLists = {}; // Clear caches
+
+      // Initialize navigation model
+      this.navModel.set({
+        anchorKey: sec.anchorKey || '',
+        menuTitle: sec.menuTitle || sec.anchorKey || '',
+        showInMenu: sec.showInMenu ?? true,
+      });
     }
+  }
+
+  saveNavConfig(): void {
+    const sec = this.section();
+    if (!sec) return;
+
+    this.savingNav.set(true);
+    const model = this.navModel();
+
+    this.builderService
+      .updateSectionConfig(sec.companySectionId, {
+        anchorKey: model.anchorKey,
+        menuTitle: model.menuTitle,
+        showInMenu: model.showInMenu,
+      })
+      .subscribe({
+        next: () => {
+          this.savingNav.set(false);
+          // Reload page to reflect updated navigation and anchor tags
+          this.builderService.loadPage(this.builderService.currentSlug());
+        },
+        error: (err) => {
+          this.savingNav.set(false);
+          alert(err.error?.message || 'Failed to update section navigation config.');
+        },
+      });
   }
 
   isImageField(key: string): boolean {

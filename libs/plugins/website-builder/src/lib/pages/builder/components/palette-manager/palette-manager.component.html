@@ -1,0 +1,316 @@
+<div class="modal-backdrop" (click)="close.emit()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-meta">
+        <h3 class="modal-title">Color Palette & Theme Design System</h3>
+        <p class="modal-subtitle">Configure colors, typography, border radiuses, and shadows across Light and Dark modes</p>
+      </div>
+      <button class="btn-close" (click)="close.emit()" title="Close dialog">
+        <av-svg-icon name="x" [size]="16"></av-svg-icon>
+      </button>
+    </div>
+
+    <!-- Modal Tabs -->
+    <div class="modal-tabs-strip">
+      <button
+        class="tab-pill"
+        [class.active]="activeTab() === 'presets'"
+        (click)="activeTab.set('presets')"
+      >
+        <av-svg-icon name="palette" [size]="13"></av-svg-icon>
+        <span>Master Themes</span>
+      </button>
+      <button
+        class="tab-pill"
+        [class.active]="activeTab() === 'custom'"
+        (click)="activeTab.set('custom')"
+      >
+        <av-svg-icon name="sliders" [size]="13"></av-svg-icon>
+        <span>Custom Design System</span>
+        @if (activeCompanyPalette()?.paletteSource === 'custom') {
+          <span class="custom-badge">Active</span>
+        }
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      @if (loading()) {
+        <div class="palette-loading">
+          <div class="spinner"></div>
+          <span>Loading color palettes...</span>
+        </div>
+      } @else if (activeTab() === 'presets') {
+        <!-- Presets Tab Grid -->
+        <div class="palettes-grid">
+          @for (p of masterPalettes(); track p.id) {
+            <div
+              class="palette-card"
+              [class.active]="activeCompanyPalette()?.basePaletteId === p.id && activeCompanyPalette()?.paletteSource === 'selected'"
+              (click)="selectPreset(p)"
+            >
+              <div class="palette-card-header">
+                <span class="palette-title">{{ p.displayName }}</span>
+                @if (activeCompanyPalette()?.basePaletteId === p.id) {
+                  <span class="active-badge">Selected</span>
+                }
+              </div>
+
+              <p class="palette-desc">{{ p.description || 'Pre-designed theme palette' }}</p>
+
+              <!-- Palette Swatches Row -->
+              <div class="swatches-row">
+                <span class="swatch" style="background: #3b82f6" title="Primary Color"></span>
+                <span class="swatch" style="background: #ec4899" title="Secondary Color"></span>
+                <span class="swatch" style="background: #06b6d4" title="Accent Color"></span>
+                <span class="swatch" style="background: #0f172a" title="Dark Nav"></span>
+                <span class="swatch light-swatch" style="background: #f8fafc" title="Background"></span>
+              </div>
+            </div>
+          }
+        </div>
+
+        <div class="presets-footer-hint">
+          <span>Need custom typography, radiuses, or custom colors?</span>
+          <button class="btn-customize-link" (click)="startCustomizing()">
+            <av-svg-icon name="sliders" [size]="12"></av-svg-icon>
+            <span>Create Custom Color & Font Palette</span>
+          </button>
+        </div>
+      } @else {
+        <!-- Custom Design System Tab -->
+        <div class="custom-editor-container">
+          <div class="custom-intro">
+            <div class="mode-selector-pills">
+              <button
+                type="button"
+                class="mode-btn"
+                [class.active]="modeTab() === 'light'"
+                (click)="modeTab.set('light')"
+              >
+                ☀️ Light Mode Tokens
+              </button>
+              <button
+                type="button"
+                class="mode-btn"
+                [class.active]="modeTab() === 'dark'"
+                (click)="modeTab.set('dark')"
+              >
+                🌙 Dark Mode Tokens
+              </button>
+            </div>
+
+            @if (activeCompanyPalette()?.paletteSource === 'custom') {
+              <button class="btn-reset-palette" (click)="resetToDefault()" title="Reset to base master palette">
+                <av-svg-icon name="rotate-ccw" [size]="12"></av-svg-icon>
+                <span>Reset to Default</span>
+              </button>
+            }
+          </div>
+
+          <!-- Light Mode Token Editor -->
+          @if (modeTab() === 'light') {
+            <div class="tokens-section">
+              <h4 class="section-subtitle">Typography & Border Styling</h4>
+              <div class="form-grid-2">
+                <div class="form-group-item">
+                  <label class="field-label">Heading Font Family</label>
+                  <select class="field-select" [(ngModel)]="lightTokens.fontHeading">
+                    @for (font of availableFonts; track font.value) {
+                      <option [value]="font.value">{{ font.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="form-group-item">
+                  <label class="field-label">Body Text Font Family</label>
+                  <select class="field-select" [(ngModel)]="lightTokens.fontBody">
+                    @for (font of availableFonts; track font.value) {
+                      <option [value]="font.value">{{ font.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="form-group-item">
+                  <label class="field-label">Card & Element Radius</label>
+                  <select class="field-select" [(ngModel)]="lightTokens.radiusMd">
+                    @for (rad of availableRadiuses; track rad.value) {
+                      <option [value]="rad.value">{{ rad.label }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <h4 class="section-subtitle mt-4">Light Mode Colors</h4>
+              <div class="color-picker-grid">
+                <div class="color-picker-card">
+                  <label class="color-label">Primary Color</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.primary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.primary">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Secondary Color</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.secondary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.secondary">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Accent Highlight</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.accent">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.accent">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Page Background</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.bgDefault">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.bgDefault">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Card Background</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.bgCard">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.bgCard">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Primary Text</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="lightTokens.textPrimary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.textPrimary">
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="section-subtitle mt-4">Light Mode Gradients</h4>
+              <div class="color-picker-grid">
+                <div class="color-picker-card">
+                  <label class="color-label">Primary Gradient</label>
+                  <div class="picker-input-wrapper">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.primaryGradient" placeholder="linear-gradient(...)">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Accent Gradient</label>
+                  <div class="picker-input-wrapper">
+                    <input type="text" class="color-hex-input" [(ngModel)]="lightTokens.accentGradient" placeholder="linear-gradient(...)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Dark Mode Token Editor -->
+          @if (modeTab() === 'dark') {
+            <div class="tokens-section">
+              <h4 class="section-subtitle">Dark Mode Typography & Border Styling</h4>
+              <div class="form-grid-2">
+                <div class="form-group-item">
+                  <label class="field-label">Heading Font Family</label>
+                  <select class="field-select" [(ngModel)]="darkTokens.fontHeading">
+                    @for (font of availableFonts; track font.value) {
+                      <option [value]="font.value">{{ font.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="form-group-item">
+                  <label class="field-label">Body Text Font Family</label>
+                  <select class="field-select" [(ngModel)]="darkTokens.fontBody">
+                    @for (font of availableFonts; track font.value) {
+                      <option [value]="font.value">{{ font.label }}</option>
+                    }
+                  </select>
+                </div>
+                <div class="form-group-item">
+                  <label class="field-label">Card & Element Radius</label>
+                  <select class="field-select" [(ngModel)]="darkTokens.radiusMd">
+                    @for (rad of availableRadiuses; track rad.value) {
+                      <option [value]="rad.value">{{ rad.label }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+
+              <h4 class="section-subtitle mt-4">Dark Mode Colors</h4>
+              <div class="color-picker-grid">
+                <div class="color-picker-card">
+                  <label class="color-label">Primary Color</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.primary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.primary">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Secondary Color</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.secondary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.secondary">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Accent Highlight</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.accent">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.accent">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Dark Page Background</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.bgDefault">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.bgDefault">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Dark Card Background</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.bgCard">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.bgCard">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Dark Primary Text</label>
+                  <div class="picker-input-wrapper">
+                    <input type="color" class="color-native-picker" [(ngModel)]="darkTokens.textPrimary">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.textPrimary">
+                  </div>
+                </div>
+              </div>
+
+              <h4 class="section-subtitle mt-4">Dark Mode Gradients</h4>
+              <div class="color-picker-grid">
+                <div class="color-picker-card">
+                  <label class="color-label">Primary Gradient</label>
+                  <div class="picker-input-wrapper">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.primaryGradient" placeholder="linear-gradient(...)">
+                  </div>
+                </div>
+                <div class="color-picker-card">
+                  <label class="color-label">Accent Gradient</label>
+                  <div class="picker-input-wrapper">
+                    <input type="text" class="color-hex-input" [(ngModel)]="darkTokens.accentGradient" placeholder="linear-gradient(...)">
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-cancel" (click)="close.emit()">Close</button>
+      @if (activeTab() === 'custom') {
+        <button class="btn-save-custom" [disabled]="saving()" (click)="saveCustomTokens()">
+          <av-svg-icon name="check" [size]="14"></av-svg-icon>
+          <span>{{ saving() ? 'Saving...' : 'Apply Design System Theme' }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</div>

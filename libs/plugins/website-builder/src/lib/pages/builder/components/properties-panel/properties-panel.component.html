@@ -9,13 +9,35 @@
       <av-svg-icon name="layout" [size]="12"></av-svg-icon>
       <span>Layout Template</span>
     </button>
+
+    <!-- Panel Tabs Navigation -->
+    <div class="panel-tabs">
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'content'"
+        (click)="activeTab.set('content')"
+      >
+        <av-svg-icon name="sliders" [size]="12"></av-svg-icon>
+        <span>Content</span>
+      </button>
+      <button
+        class="tab-btn"
+        [class.active]="activeTab() === 'navigation'"
+        (click)="activeTab.set('navigation')"
+      >
+        <av-svg-icon name="navigation" [size]="12"></av-svg-icon>
+        <span>Navigation</span>
+      </button>
+    </div>
   </div>
 
-  <!-- Settings Editor Form -->
-  <div class="panel-body">
-    @if (getSettingKeys().length === 0) {
-      <div class="empty-properties">No editable settings for this layout.</div>
-    } @else {
+  <!-- Settings Editor Form (Content Tab) -->
+  @if (activeTab() === 'content') {
+    <div class="panel-body">
+      @if (getSettingKeys().length === 0) {
+        <div class="empty-properties">No editable settings for this layout.</div>
+      } @else {
+  
       <div class="form-groups">
         @for (key of getSettingKeys(); track key) {
           <div class="form-group">
@@ -535,13 +557,84 @@
     }
   </div>
 
-  <!-- Panel Footer Actions -->
+  <!-- Panel Footer Actions for Content -->
   <div class="panel-footer">
     <button class="btn-save" (click)="onSave()">
       <av-svg-icon name="check" [size]="12"></av-svg-icon>
-      <span>Apply Settings</span>
+      <span>Apply Content Settings</span>
     </button>
   </div>
+  }
+
+  <!-- Navigation & Anchor Settings Tab -->
+  @if (activeTab() === 'navigation') {
+    <div class="panel-body">
+      <div class="nav-tab-intro">
+        <div class="intro-icon-ring">
+          <av-svg-icon name="navigation" [size]="18"></av-svg-icon>
+        </div>
+        <div class="intro-text">
+          <h4 class="intro-title">Navigation & Anchors</h4>
+          <p class="intro-desc">Configure how this section appears in the website navbar and scroll links.</p>
+        </div>
+      </div>
+
+      <div class="form-groups">
+        <!-- Display in Navbar Toggle Switch -->
+        <div class="form-group nav-switch-group">
+          <div class="switch-label-col">
+            <label class="field-label">Show in Navbar Menu</label>
+            <span class="field-hint">Include a link to this section in the top menu</span>
+          </div>
+          <label class="toggle-switch">
+            <input
+              type="checkbox"
+              [ngModel]="navModel().showInMenu"
+              (ngModelChange)="navModel.set({ anchorKey: navModel().anchorKey, menuTitle: navModel().menuTitle, showInMenu: $event })"
+            >
+            <span class="toggle-slider"></span>
+          </label>
+        </div>
+
+        <!-- Navbar Menu Title -->
+        <div class="form-group">
+          <label class="field-label">Navbar Display Title</label>
+          <span class="field-hint">The title shown to visitors in the menu (e.g., "About Us")</span>
+          <input
+            type="text"
+            class="field-input"
+            placeholder="e.g. About Us"
+            [ngModel]="navModel().menuTitle"
+            (ngModelChange)="navModel.set({ anchorKey: navModel().anchorKey, menuTitle: $event, showInMenu: navModel().showInMenu })"
+          >
+        </div>
+
+        <!-- HTML Anchor Key -->
+        <div class="form-group">
+          <label class="field-label">HTML Anchor Key (ID)</label>
+          <span class="field-hint">Used in URLs to scroll directly to this section (e.g. #about)</span>
+          <div class="anchor-input-prefix">
+            <span class="prefix-hash">#</span>
+            <input
+              type="text"
+              class="field-input prefixed-input"
+              placeholder="e.g. about-us"
+              [ngModel]="navModel().anchorKey"
+              (ngModelChange)="navModel.set({ anchorKey: $event, menuTitle: navModel().menuTitle, showInMenu: navModel().showInMenu })"
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Footer Actions for Navigation -->
+    <div class="panel-footer">
+      <button class="btn-save" [disabled]="savingNav()" (click)="saveNavConfig()">
+        <av-svg-icon name="check" [size]="12"></av-svg-icon>
+        <span>{{ savingNav() ? 'Saving...' : 'Apply Navigation Config' }}</span>
+      </button>
+    </div>
+  }
 
   <!-- Custom Setting Popup Modal -->
   @if (isAddSettingModalOpen()) {

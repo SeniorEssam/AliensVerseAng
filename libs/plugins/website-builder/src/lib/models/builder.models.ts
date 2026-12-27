@@ -21,6 +21,8 @@ export interface BuilderSection {
   isVisible: boolean;
   showInMenu: boolean;
   anchorKey?: string;
+  /** Display label shown in the navbar. Falls back to anchorKey if null. */
+  menuTitle?: string;
   settings: Record<string, string>;
   availableLayouts: LayoutItem[];
 }

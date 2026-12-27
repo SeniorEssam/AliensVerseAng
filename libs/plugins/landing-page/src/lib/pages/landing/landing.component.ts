@@ -22,6 +22,7 @@ import {
   PublicContextService,
   TenantResolverService,
   GlobalComponentRegistryService,
+  ThemeManagerService,
 } from '@aliens-verse/api-sdk';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { map, distinctUntilChanged } from 'rxjs';
@@ -50,6 +51,7 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
   private platformId = inject(PLATFORM_ID);
 
   readonly themeService = inject(ThemeService);
+  private readonly themeManager = inject(ThemeManagerService);
   private readonly publicCtx = inject(PublicContextService);
   private readonly titleService = inject(Title);
   private readonly meta = inject(Meta);
@@ -342,22 +344,27 @@ export class LandingPageComponent implements OnInit, AfterViewInit, OnDestroy {
     const canvas = this.canvasRef.nativeElement;
     this.ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Only animate if the canvas is actually visible to save CPU
-    if (canvas.style.display !== 'none') {
-      const isDark = this.themeService.currentTheme() === 'dark';
-      this.stars.forEach((star) => {
-        this.ctx!.beginPath();
-        this.ctx!.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-        this.ctx!.fillStyle = isDark
-          ? `rgba(255,255,255,${star.opacity})`
-          : `rgba(100,80,200,${star.opacity * 0.4})`;
-        this.ctx!.fill();
-        star.x += star.vx;
-        star.y += star.vy;
-        if (star.x < 0 || star.x > canvas.width) star.vx = -star.vx;
-        if (star.y < 0 || star.y > canvas.height) star.vy = -star.vy;
-      });
+    const isDark = this.themeService.currentTheme() === 'dark';
+    const isAliensTech = this.themeManager.isAliensTechDarkTheme();
+
+    if (!isDark || !isAliensTech) {
+      canvas.style.display = 'none';
+      this.animationId = requestAnimationFrame(() => this.animate());
+      return;
     }
+
+    canvas.style.display = 'block';
+
+    this.stars.forEach((star) => {
+      this.ctx!.beginPath();
+      this.ctx!.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+      this.ctx!.fillStyle = `rgba(255,255,255,${star.opacity})`;
+      this.ctx!.fill();
+      star.x += star.vx;
+      star.y += star.vy;
+      if (star.x < 0 || star.x > canvas.width) star.vx = -star.vx;
+      if (star.y < 0 || star.y > canvas.height) star.vy = -star.vy;
+    });
     this.animationId = requestAnimationFrame(() => this.animate());
   }
 }
