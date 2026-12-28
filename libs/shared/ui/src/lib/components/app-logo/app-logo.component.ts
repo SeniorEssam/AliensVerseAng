@@ -10,11 +10,16 @@ import { ThemeService } from '../../services/theme.service';
   styles: [
     `
       :host {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
       }
       img {
-        height: 100px;
+        height: 32px;
+        max-height: 100%;
         width: auto;
+        max-width: 140px;
+        display: block;
         object-fit: contain;
       }
     `,

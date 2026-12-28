@@ -1,17 +1,13 @@
 import {
   Component,
+  DestroyRef,
   inject,
   OnInit,
-  AfterViewInit,
-  OnDestroy,
-  ViewChild,
-  ElementRef,
-  PLATFORM_ID,
-  ViewEncapsulation,
   signal,
   computed,
 } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ReactiveFormsModule,
   FormBuilder,
@@ -21,12 +17,15 @@ import {
   ValidationErrors,
   ValidatorFn,
 } from '@angular/forms';
-import { Router } from '@angular/router';
-import { TenantResolverService } from '@aliens-verse/api-sdk';
 import { AuthService } from '@aliens-verse/auth-sdk';
 import { LookupService } from '@aliens-verse/lookup-sdk';
 import { ThemeService, AppLogoComponent } from '@aliens-verse/ui';
-import { PublicContextService } from '@aliens-verse/api-sdk';
+import { Router } from '@angular/router';
+import {
+  PublicContextService,
+  TenantResolverService,
+  UiI18nService,
+} from '@aliens-verse/api-sdk';
 
 // Local validator: allow either a valid email or a numeric phone string
 const emailOrPhone: ValidatorFn = (
@@ -46,9 +45,7 @@ const emailOrPhone: ValidatorFn = (
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss',
 })
-export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
-  @ViewChild('starCanvas') canvasRef!: ElementRef<HTMLCanvasElement>;
-
+export class LoginComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly authService = inject(AuthService);
   private readonly lookupService = inject(LookupService);
@@ -56,7 +53,8 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly publicCtx = inject(PublicContextService);
   private readonly router = inject(Router);
   private readonly tenantResolver = inject(TenantResolverService);
-  private readonly platformId = inject(PLATFORM_ID);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly i18n = inject(UiI18nService);
 
   readonly companyInfo = this.publicCtx.companyInfo;
   readonly isDark = computed(() => this.themeService.currentTheme() === 'dark');
@@ -70,18 +68,6 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly stores = this.lookupService.stores;
   readonly branches = this.lookupService.branches;
   readonly languages = this.lookupService.languages;
-
-  private ctx: CanvasRenderingContext2D | null = null;
-  private animationId = 0;
-
-  private stars: Array<{
-    x: number;
-    y: number;
-    radius: number;
-    vx: number;
-    vy: number;
-    opacity: number;
-  }> = [];
 
   constructor() {
     this.loginForm = this.fb.group({
@@ -98,7 +84,7 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   get showStoreDropdown() {
-    return this.stores().length > 1;
+    return this.stores().length >= 1;
   }
 
   get showBranchDropdown() {
@@ -111,25 +97,19 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
       await this.publicCtx.initContext();
       this.setDefaultContext();
       this.updateContextValidators();
+
+      // Live language/RTL switching when user changes Language dropdown on Login
+      this.loginForm
+        .get('languageId')
+        ?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((langId) => {
+          this.publicCtx.setActiveLanguageById(langId);
+        });
     } catch {
-      this.errorMessage.set(
-        'Failed to load required configuration. Please refresh.',
-      );
+      this.errorMessage.set(this.i18n.t('configLoadFailed'));
     } finally {
       this.isLoading.set(false);
     }
-  }
-
-  ngAfterViewInit() {
-    if (isPlatformBrowser(this.platformId)) {
-      this.initStars();
-      this.animate();
-    }
-  }
-
-  ngOnDestroy() {
-    cancelAnimationFrame(this.animationId);
-    window.removeEventListener('resize', this.resizeHandler);
   }
 
   private setDefaultContext() {
@@ -148,7 +128,9 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
     const defaultBranch =
       branchList.find((item) => item.isDefault) || branchList[0];
     const defaultLanguage =
-      languageList.find((item) => item.isDefault) || languageList[0];
+      this.publicCtx.currentLang() ||
+      languageList.find((item) => item.isDefault) ||
+      languageList[0];
 
     if (defaultStore) {
       patch.storeId = defaultStore.id;
@@ -164,8 +146,6 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
       this.loginForm.patchValue(patch);
     }
   }
-
-  private resizeHandler = () => this.resizeCanvas();
 
   private updateContextValidators() {
     const storeControl = this.loginForm.get('storeId');
@@ -196,61 +176,13 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
     langControl?.updateValueAndValidity({ onlySelf: true });
   }
 
-  private initStars() {
-    if (!this.canvasRef?.nativeElement) return;
-    const canvas = this.canvasRef.nativeElement;
-    this.ctx = canvas.getContext('2d');
-    this.resizeCanvas();
-    window.addEventListener('resize', this.resizeHandler);
-
-    for (let i = 0; i < 220; i++) {
-      this.stars.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        radius: Math.random() * 1.4,
-        vx: Math.random() * 0.18 - 0.09,
-        vy: Math.random() * 0.18 - 0.09,
-        opacity: Math.random(),
-      });
-    }
-  }
-
-  private resizeCanvas() {
-    const canvas = this.canvasRef.nativeElement;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-
-  private animate() {
-    if (!this.ctx) return;
-    const ctx = this.ctx;
-    const canvas = this.canvasRef.nativeElement;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const isDark = this.themeService.currentTheme() === 'dark';
-
-    this.stars.forEach((star) => {
-      ctx.beginPath();
-      ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-      ctx.fillStyle = isDark
-        ? `rgba(255,255,255,${star.opacity})`
-        : `rgba(100,80,200,${star.opacity * 0.4})`;
-      ctx.fill();
-      star.x += star.vx;
-      star.y += star.vy;
-      if (star.x < 0 || star.x > canvas.width) star.vx = -star.vx;
-      if (star.y < 0 || star.y > canvas.height) star.vy = -star.vy;
-    });
-
-    this.animationId = requestAnimationFrame(() => this.animate());
-  }
-
   toggleTheme() {
     this.themeService.toggleTheme();
   }
 
   async onSubmit() {
     if (this.loginForm.invalid || this.isLoading()) {
-      this.errorMessage.set('Please fill in all required fields.');
+      this.errorMessage.set(this.i18n.t('fillRequired'));
       return;
     }
 
@@ -259,19 +191,22 @@ export class LoginComponent implements OnInit, AfterViewInit, OnDestroy {
 
     try {
       const credentials = this.loginForm.getRawValue();
+      if (credentials.languageId) {
+        this.publicCtx.setActiveLanguageById(credentials.languageId);
+      }
       const success = await this.authService.login(credentials);
 
       if (success) {
         this.router.navigateByUrl(this.tenantResolver.buildUrl('erp'));
       } else {
-        this.errorMessage.set('Invalid credentials or unauthorized context.');
+        this.errorMessage.set(this.i18n.t('invalidCredentials'));
       }
     } catch (error: unknown) {
       console.error('Login Error:', error);
       const message =
         error instanceof Error
           ? error.message
-          : 'Authentication failed. Please check your connection.';
+          : this.i18n.t('authFailed');
       this.errorMessage.set(message);
     } finally {
       this.isLoading.set(false);

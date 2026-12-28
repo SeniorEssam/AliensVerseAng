@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, inject, PLATFORM_ID, signal } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { WebProfileScriptsService } from '../../services/web-profile-scripts.service';
 
 interface ConsentState {
@@ -44,6 +44,7 @@ const STORAGE_KEY = 'web-profile-consent';
 })
 export class ConsentBannerComponent {
   private readonly scriptService = inject(WebProfileScriptsService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   readonly visible = signal(false);
   readonly consent = signal<ConsentState>({
@@ -85,6 +86,9 @@ export class ConsentBannerComponent {
   }
 
   private loadConsent() {
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -108,7 +112,9 @@ export class ConsentBannerComponent {
 
   private applyConsent(state: ConsentState) {
     this.consent.set(state);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    if (isPlatformBrowser(this.platformId)) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
     this.visible.set(false);
     this.scriptService.updateConsent(state);
   }

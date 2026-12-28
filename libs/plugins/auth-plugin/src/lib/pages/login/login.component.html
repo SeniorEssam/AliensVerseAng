@@ -1,4 +1,4 @@
-<div class="auth-page" [class.dark]="isDark()">
+<div class="auth-page" [class.dark]="isDark()" [attr.dir]="i18n.isRtl() ? 'rtl' : 'ltr'">
   <header class="auth-topbar">
     <div class="auth-brand">
       <av-logo
@@ -13,8 +13,8 @@
       type="button"
       class="theme-btn"
       (click)="toggleTheme()"
-      [attr.aria-label]="isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
-      [title]="isDark() ? 'Switch to Light Mode' : 'Switch to Dark Mode'"
+      [attr.aria-label]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
+      [title]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
     >
       @if (isDark()) {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -24,12 +24,12 @@
           <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
           <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
         </svg>
-        <span>Light</span>
+        <span>{{ i18n.t('light') }}</span>
       } @else {
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
         </svg>
-        <span>Dark</span>
+        <span>{{ i18n.t('dark') }}</span>
       }
     </button>
   </header>
@@ -37,8 +37,8 @@
   <main class="auth-main">
     <div class="auth-card">
       <div class="card-header">
-        <h1>Sign in to {{ companyInfo()?.company_name || 'AliensVerse' }}</h1>
-        <p>Enter your account credentials to continue to your workspace.</p>
+        <h1>{{ i18n.t('signInTo') }} {{ companyInfo()?.company_name || 'AliensVerse' }}</h1>
+        <p>{{ i18n.t('enterCredentials') }}</p>
       </div>
 
       @if (errorMessage()) {
@@ -49,52 +49,52 @@
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form" novalidate>
         <div class="field">
-          <label for="email">Email or Phone <span class="req">*</span></label>
+          <label for="email">{{ i18n.t('emailOrPhone') }} <span class="req">*</span></label>
           <input
             type="text"
             id="email"
             formControlName="email"
             autocomplete="username"
-            placeholder="name@company.com or +2011..."
+            [placeholder]="i18n.t('emailOrPhonePlaceholder')"
             [class.invalid]="loginForm.get('email')?.touched && loginForm.get('email')?.invalid"
           />
           @if (loginForm.get('email')?.touched && loginForm.get('email')?.errors) {
             <span class="field-error">
               @if (loginForm.get('email')?.errors?.['required']) {
-                Email or phone number is required.
+                {{ i18n.t('emailRequired') }}
               } @else {
-                Enter a valid email address or phone number (e.g. +201121225377).
+                {{ i18n.t('emailInvalid') }}
               }
             </span>
           }
         </div>
 
         <div class="field">
-          <label for="password">Password <span class="req">*</span></label>
+          <label for="password">{{ i18n.t('password') }} <span class="req">*</span></label>
           <div class="password-wrap">
             <input
               [type]="showPassword() ? 'text' : 'password'"
               id="password"
               formControlName="password"
               autocomplete="current-password"
-              placeholder="Enter your password"
+              [placeholder]="i18n.t('passwordPlaceholder')"
               [class.invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
             />
             <button
               type="button"
               class="pw-toggle"
               (click)="showPassword.set(!showPassword())"
-              [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              [attr.aria-label]="showPassword() ? i18n.t('hide') : i18n.t('show')"
             >
-              {{ showPassword() ? 'Hide' : 'Show' }}
+              {{ showPassword() ? i18n.t('hide') : i18n.t('show') }}
             </button>
           </div>
           @if (loginForm.get('password')?.touched && loginForm.get('password')?.errors) {
             <span class="field-error">
               @if (loginForm.get('password')?.errors?.['required']) {
-                Password is required.
+                {{ i18n.t('passwordRequired') }}
               } @else {
-                Password must be at least 6 characters.
+                {{ i18n.t('passwordMinLength') }}
               }
             </span>
           }
@@ -104,9 +104,9 @@
           <div class="context-grid">
             @if (showBranchDropdown) {
               <div class="field">
-                <label for="branch">Branch</label>
+                <label for="branch">{{ i18n.t('branch') }}</label>
                 <select id="branch" formControlName="branchId">
-                  <option [value]="null" disabled>Select branch</option>
+                  <option [value]="null" disabled>{{ i18n.t('selectBranch') }}</option>
                   @for (branch of branches(); track branch.id) {
                     <option [value]="branch.id">{{ branch.name }}</option>
                   }
@@ -116,9 +116,9 @@
 
             @if (showStoreDropdown) {
               <div class="field">
-                <label for="store">Store</label>
+                <label for="store">{{ i18n.t('store') }}</label>
                 <select id="store" formControlName="storeId">
-                  <option [value]="null" disabled>Select store</option>
+                  <option [value]="null" disabled>{{ i18n.t('selectStore') }}</option>
                   @for (store of stores(); track store.id) {
                     <option [value]="store.id">{{ store.name }}</option>
                   }
@@ -128,9 +128,9 @@
 
             @if (showLanguageDropdown) {
               <div class="field">
-                <label for="language">Language</label>
+                <label for="language">{{ i18n.t('language') }}</label>
                 <select id="language" formControlName="languageId">
-                  <option [value]="null" disabled>Select language</option>
+                  <option [value]="null" disabled>{{ i18n.t('selectLanguage') }}</option>
                   @for (lang of languages(); track lang.id) {
                     <option [value]="lang.id">{{ lang.name }}</option>
                   }
@@ -146,9 +146,9 @@
           [disabled]="loginForm.invalid || isLoading()"
         >
           @if (isLoading()) {
-            Signing in...
+            {{ i18n.t('signingIn') }}
           } @else {
-            Sign in
+            {{ i18n.t('signIn') }}
           }
         </button>
       </form>

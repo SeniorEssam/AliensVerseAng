@@ -1,5 +1,5 @@
-/* ─── Google Fonts ─── */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+/* ─── Google Fonts (Inter + Cairo for Arabic RTL) ─── */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -14,20 +14,44 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   padding: 0;
+  background-color: #f8fafc;
+  color: #0f172a;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+html[dir='rtl'] body {
+  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
 /* ─── Dark mode class on html element ─── */
 html.dark body {
-  background-color: #080710;
-  color: #f0eeff;
+  background-color: #0b0f17;
+  color: #f8fafc;
+}
+
+/* ─── Ensure native select popups match active theme ─── */
+html:not(.dark) select,
+html:not(.dark) select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+html.dark select,
+html.dark select option {
+  background-color: #111827;
+  color: #f8fafc;
 }
 
 /* ─── Scrollbar Styling ─── */

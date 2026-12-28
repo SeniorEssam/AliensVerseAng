@@ -22,7 +22,7 @@
   flex-direction: column;
   background: var(--page-bg);
   color: var(--text);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: inherit;
 }
 
 .auth-page.dark {
@@ -195,13 +195,13 @@
   position: relative;
 
   input {
-    padding-right: 58px;
+    padding-inline-end: 58px;
   }
 }
 
 .pw-toggle {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;

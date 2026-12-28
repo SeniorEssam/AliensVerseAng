@@ -1,20 +1,24 @@
 {
-  "name": "shell",
-  "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/shell/src",
-  "prefix": "av",
-  "projectType": "library",
-  "tags": [],
-  "targets": {
-    "test": {
-      "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "coverage/libs/shell"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    }
-  }
+    "name":  "shell",
+    "$schema":  "../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/shell/src",
+    "prefix":  "av",
+    "projectType":  "library",
+    "tags":  [
+                 "type:shell"
+             ],
+    "targets":  {
+                    "test":  {
+                                 "executor":  "@nx/vitest:test",
+                                 "outputs":  [
+                                                 "{options.reportsDirectory}"
+                                             ],
+                                 "options":  {
+                                                 "reportsDirectory":  "coverage/libs/shell"
+                                             }
+                             },
+                    "lint":  {
+                                 "executor":  "@nx/eslint:lint"
+                             }
+                }
 }

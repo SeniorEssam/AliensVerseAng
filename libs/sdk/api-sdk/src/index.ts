@@ -3,7 +3,9 @@ export * from './lib/services/api.service';
 export * from './lib/models/api-response.model';
 export * from './lib/models/section.model';
 export * from './lib/interceptors/api.interceptor';
+export * from './lib/interceptors/error.interceptor';
 export * from './lib/services/public-context.service';
+export * from './lib/services/ui-i18n.service';
 export * from './lib/services/feature-flags.service';
 
 // Foundation Layer Exports

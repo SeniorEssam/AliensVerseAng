@@ -174,12 +174,25 @@ export class PublicContextService {
             code: l.code,
             isDefault: l.isDefault ?? false,
             logo_url: l.logo_url || l.logoUrl || '',
-            isRTL: l.isRTL ?? false,
+            isRTL:
+              l.isRTL ??
+              l.is_rtl ??
+              (typeof l.code === 'string' && l.code.toLowerCase().includes('ar')),
           }));
           this._languages.set(mappedLangs);
           this.lookupService.languages.set(mappedLangs);
+
+          // Respect saved cookie language if present, otherwise use company default
+          let chosenLang: Language | undefined;
+          if (isPlatformBrowser(this.platformId)) {
+            const cv = this.readCookieValue('av_lang');
+            if (cv) {
+              const [savedId] = cv.split('|');
+              chosenLang = mappedLangs.find((l) => l.id === savedId);
+            }
+          }
           const defaultLang =
-            mappedLangs.find((l) => l.isDefault) || mappedLangs[0];
+            chosenLang || mappedLangs.find((l) => l.isDefault) || mappedLangs[0];
           this._currentLang.set(defaultLang);
         }
 
@@ -298,6 +311,17 @@ export class PublicContextService {
     }
 
     this._currentLang.set(mapped[0]);
+  }
+
+  setActiveLanguageById(languageId: string | null | undefined): void {
+    if (!languageId) return;
+    const found = this._languages().find((l) => l.id === languageId);
+    if (!found) return;
+    this._currentLang.set(found);
+    if (isPlatformBrowser(this.platformId)) {
+      const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `av_lang=${found.id}|${found.code}; path=/; SameSite=Lax${secure}`;
+    }
   }
 
   setLanguage(lang: Language): void {

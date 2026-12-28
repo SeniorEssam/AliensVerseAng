@@ -1,20 +1,24 @@
 {
-  "name": "api-sdk",
-  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "libs/sdk/api-sdk/src",
-  "prefix": "av",
-  "projectType": "library",
-  "tags": [],
-  "targets": {
-    "test": {
-      "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
-      "options": {
-        "reportsDirectory": "coverage/libs/sdk/api-sdk"
-      }
-    },
-    "lint": {
-      "executor": "@nx/eslint:lint"
-    }
-  }
+    "name":  "api-sdk",
+    "$schema":  "../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "libs/sdk/api-sdk/src",
+    "prefix":  "av",
+    "projectType":  "library",
+    "tags":  [
+                 "type:sdk"
+             ],
+    "targets":  {
+                    "test":  {
+                                 "executor":  "@nx/vitest:test",
+                                 "outputs":  [
+                                                 "{options.reportsDirectory}"
+                                             ],
+                                 "options":  {
+                                                 "reportsDirectory":  "coverage/libs/sdk/api-sdk"
+                                             }
+                             },
+                    "lint":  {
+                                 "executor":  "@nx/eslint:lint"
+                             }
+                }
 }

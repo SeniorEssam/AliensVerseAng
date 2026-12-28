@@ -2,7 +2,12 @@ import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@aliens-verse/auth-sdk';
-import { FeatureFlagsService, PublicContextService, TenantResolverService } from '@aliens-verse/api-sdk';
+import {
+  FeatureFlagsService,
+  PublicContextService,
+  TenantResolverService,
+  UiI18nService,
+} from '@aliens-verse/api-sdk';
 import { LookupService } from '@aliens-verse/lookup-sdk';
 
 @Component({
@@ -13,49 +18,49 @@ import { LookupService } from '@aliens-verse/lookup-sdk';
     <div class="dash-page">
       <header class="dash-header">
         <div>
-          <p class="dash-eyebrow">Workspace Overview</p>
+          <p class="dash-eyebrow">{{ i18n.t('workspaceOverview') }}</p>
           <h1 class="dash-title">{{ companyName() }}</h1>
           <p class="dash-subtitle">
-            Signed in as <strong>{{ session()?.email || 'Authenticated User' }}</strong>
+            {{ i18n.t('signedInAs') }} <strong>{{ session()?.email || i18n.t('authenticatedUser') }}</strong>
           </p>
         </div>
       </header>
 
-      <section class="dash-grid" aria-label="Active workspace context">
+      <section class="dash-grid" [attr.aria-label]="i18n.t('workspaceOverview')">
         <div class="stat-card">
-          <span class="stat-label">Active Branch</span>
+          <span class="stat-label">{{ i18n.t('activeBranch') }}</span>
           <span class="stat-value">{{ branchName() }}</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Active Store</span>
+          <span class="stat-label">{{ i18n.t('activeStore') }}</span>
           <span class="stat-value">{{ storeName() }}</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Language</span>
+          <span class="stat-label">{{ i18n.t('language') }}</span>
           <span class="stat-value">{{ languageName() }}</span>
         </div>
         <div class="stat-card">
-          <span class="stat-label">Active Modules</span>
+          <span class="stat-label">{{ i18n.t('activeModules') }}</span>
           <span class="stat-value">{{ enabledModulesCount() }}</span>
         </div>
       </section>
 
       <section class="dash-section">
-        <h2 class="section-title">Quick Actions</h2>
+        <h2 class="section-title">{{ i18n.t('quickActions') }}</h2>
         <div class="actions-grid">
           @if (hasWebsiteBuilder()) {
             <a class="action-card" [routerLink]="websiteBuilderRoute()">
               <div class="action-body">
-                <span class="action-title">Website Builder</span>
-                <span class="action-desc">Manage public pages, sections, and brand settings.</span>
+                <span class="action-title">{{ i18n.t('websiteBuilder') }}</span>
+                <span class="action-desc">{{ i18n.t('websiteBuilderDesc') }}</span>
               </div>
-              <span class="action-arrow" aria-hidden="true">→</span>
+              <span class="action-arrow" aria-hidden="true">{{ i18n.isRtl() ? '←' : '→' }}</span>
             </a>
           }
           <div class="action-card action-card--muted">
             <div class="action-body">
-              <span class="action-title">ERP Modules</span>
-              <span class="action-desc">Finance, Inventory, Purchasing, and HR modules will appear here as they are enabled.</span>
+              <span class="action-title">{{ i18n.t('erpModules') }}</span>
+              <span class="action-desc">{{ i18n.t('erpModulesDesc') }}</span>
             </div>
           </div>
         </div>
@@ -183,6 +188,7 @@ export class ErpDashboardComponent {
   private readonly lookup = inject(LookupService);
   private readonly featureFlags = inject(FeatureFlagsService);
   private readonly tenantResolver = inject(TenantResolverService);
+  readonly i18n = inject(UiI18nService);
 
   readonly session = this.auth.currentSession;
   readonly companyName = computed(() => this.publicCtx.companyInfo()?.company_name || 'AliensVerse');

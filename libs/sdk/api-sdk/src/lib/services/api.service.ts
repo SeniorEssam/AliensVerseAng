@@ -1,17 +1,19 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, InjectionToken, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ResponseAPI } from '../models/api-response.model';
+
+export const API_BASE_URL = new InjectionToken<string>('API_BASE_URL', {
+  providedIn: 'root',
+  factory: () => 'https://aliensverses.runasp.net/api/v1',
+});
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApiService {
   private readonly http = inject(HttpClient);
-
-  // Updated with the real backend URL provided by the user
-  // private readonly baseUrl = 'https://localhost:44391/api/v1';
-  private readonly baseUrl = 'https://aliensverses.runasp.net/api/v1';
+  private readonly baseUrl = inject(API_BASE_URL);
 
   get<T>(path: string): Observable<ResponseAPI<T>> {
     return this.http.get<ResponseAPI<T>>(`${this.baseUrl}/${path}`, {

@@ -1,4 +1,5 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '@aliens-verse/auth-sdk';
 import { LookupService } from '@aliens-verse/lookup-sdk';
@@ -6,6 +7,7 @@ import {
   FeatureFlagsService,
   PluginManagerService,
   PublicContextService,
+  UiI18nService,
 } from '@aliens-verse/api-sdk';
 import {
   ThemeService,
@@ -43,6 +45,8 @@ export class ERPShellComponent implements OnInit {
   readonly themeService = inject(ThemeService);
   readonly featureFlags = inject(FeatureFlagsService);
   readonly pluginManager = inject(PluginManagerService);
+  readonly i18n = inject(UiI18nService);
+  private readonly platformId = inject(PLATFORM_ID);
 
   // ─── Session Data ────────────────────────────────────────────────────────────
   session = this.authService.currentSession;
@@ -52,9 +56,10 @@ export class ERPShellComponent implements OnInit {
   companyInfo = this.publicCtx.companyInfo;
 
   // ─── UI State ─────────────────────────────────────────────────────────────
-  /** Persisted across reloads */
+  /** Persisted across reloads (SSR-safe) */
   sidebarCollapsed = signal<boolean>(
-    localStorage.getItem('erp_sidebar_collapsed') === 'true',
+    isPlatformBrowser(this.platformId) &&
+      localStorage.getItem('erp_sidebar_collapsed') === 'true',
   );
   isContextOpen = signal(false);
   isChangingCtx = signal(false);
@@ -78,14 +83,10 @@ export class ERPShellComponent implements OnInit {
   isDark = computed(() => this.themeService.currentTheme() === 'dark');
 
   // ─── Navigation Items (feature-flag-aware) ───────────────────────────────
-  private readonly BASE_NAV: NavEntry[] = [
-    { label: 'Dashboard', icon: 'grid', route: 'dashboard', feature: null },
-  ];
-
   readonly navItems = computed<NavEntry[]>(() => {
-    const base = this.BASE_NAV.filter(
-      (item) => !item.feature || this.featureFlags.hasFeature(item.feature),
-    );
+    const base: NavEntry[] = [
+      { label: this.i18n.t('dashboard'), icon: 'grid', route: 'dashboard', feature: null },
+    ];
     // Plugin-injected nav items (e.g. from future plugins)
     const pluginItems: NavEntry[] = this.pluginManager
       .getNavigationForZone('sidebar')
@@ -106,20 +107,30 @@ export class ERPShellComponent implements OnInit {
 
   // ─── Lifecycle ───────────────────────────────────────────────────────────
   ngOnInit(): void {
-    if (this.session()) {
-      this.publicCtx.initContext().catch(() => {
-        /* handled elsewhere */
-      });
+    const currentSession = this.session();
+    if (currentSession) {
+      this.publicCtx
+        .initContext()
+        .then(() => {
+          if (currentSession.languageId) {
+            this.publicCtx.setActiveLanguageById(currentSession.languageId);
+          }
+        })
+        .catch(() => {
+          /* handled elsewhere */
+        });
     }
   }
 
   // ─── Actions ─────────────────────────────────────────────────────────────
   toggleSidebar(): void {
     this.sidebarCollapsed.update((v) => !v);
-    localStorage.setItem(
-      'erp_sidebar_collapsed',
-      String(this.sidebarCollapsed()),
-    );
+    if (isPlatformBrowser(this.platformId)) {
+      localStorage.setItem(
+        'erp_sidebar_collapsed',
+        String(this.sidebarCollapsed()),
+      );
+    }
   }
 
   readonly contextError = this.authService.contextError;
@@ -134,15 +145,33 @@ export class ERPShellComponent implements OnInit {
     this.isContextOpen.set(false);
   }
 
-  async switchContext(storeId: string, branchId: string): Promise<void> {
+  async switchBranch(branchId: string): Promise<void> {
     this.isChangingCtx.set(true);
     try {
       const ok = await this.authService.changeContext(
         branchId,
+        this.session()?.storeId ?? '',
+        this.session()?.languageId ?? '',
+      );
+      if (ok) {
+        this.isContextOpen.set(false);
+      }
+    } finally {
+      this.isChangingCtx.set(false);
+    }
+  }
+
+  async switchStore(storeId: string): Promise<void> {
+    this.isChangingCtx.set(true);
+    try {
+      const ok = await this.authService.changeContext(
+        this.session()?.branchId ?? '',
         storeId,
         this.session()?.languageId ?? '',
       );
-      if (ok) this.isContextOpen.set(false);
+      if (ok) {
+        this.isContextOpen.set(false);
+      }
     } finally {
       this.isChangingCtx.set(false);
     }
@@ -156,7 +185,10 @@ export class ERPShellComponent implements OnInit {
         this.session()?.storeId ?? '',
         languageId,
       );
-      if (ok) this.isContextOpen.set(false);
+      if (ok) {
+        this.publicCtx.setActiveLanguageById(languageId);
+        this.isContextOpen.set(false);
+      }
     } finally {
       this.isChangingCtx.set(false);
     }
