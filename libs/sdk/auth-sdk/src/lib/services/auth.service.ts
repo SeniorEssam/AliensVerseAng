@@ -95,7 +95,10 @@ export class AuthService {
     }
   }
 
-  async changeContext(branchId: string, storeId: string, languageId: string) {
+  readonly contextError = signal<string | null>(null);
+
+  async changeContext(branchId: string, storeId: string, languageId: string): Promise<boolean> {
+    this.contextError.set(null);
     const payload = {
       branchId,
       storeId,
@@ -105,13 +108,20 @@ export class AuthService {
       deviceType: this.deviceService.isNative() ? 'mobile' : 'web'
     };
 
-    const res = await firstValueFrom(this.apiService.post<any>('auth/change-context', payload));
-    
-    if (res.statusCode === 200) {
-      // Backend automatically updates the 'av_token' HttpOnly cookie
-      this.currentSession.update(s => s ? { ...s, branchId, storeId, languageId } : null);
-      return true;
+    try {
+      const res = await firstValueFrom(this.apiService.post<any>('auth/change-context', payload));
+
+      if (res.statusCode === 200) {
+        // Backend automatically updates the 'av_token' HttpOnly cookie
+        this.currentSession.update(s => s ? { ...s, branchId, storeId, languageId } : null);
+        return true;
+      }
+      this.contextError.set(res.message || 'Unable to switch workspace context.');
+      return false;
+    } catch (err: any) {
+      const msg = err?.error?.message || err?.message || 'You do not have permission for the selected branch or store.';
+      this.contextError.set(msg);
+      return false;
     }
-    return false;
   }
 }

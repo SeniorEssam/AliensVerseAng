@@ -140,6 +140,12 @@
                 <span class="ctx-lang">{{ currentLanguageName() }}</span>
               </div>
 
+              @if (contextError()) {
+                <div role="alert" style="margin: 8px 12px 0; padding: 8px 10px; border-radius: 6px; font-size: 12px; background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.3);">
+                  {{ contextError() }}
+                </div>
+              }
+
               <div class="ctx-divider"></div>
 
               <div class="ctx-scroll">

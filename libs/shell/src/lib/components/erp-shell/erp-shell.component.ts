@@ -122,11 +122,15 @@ export class ERPShellComponent implements OnInit {
     );
   }
 
+  readonly contextError = this.authService.contextError;
+
   toggleContext(): void {
+    this.authService.contextError.set(null);
     this.isContextOpen.update((v) => !v);
   }
 
   closeContext(): void {
+    this.authService.contextError.set(null);
     this.isContextOpen.set(false);
   }
 

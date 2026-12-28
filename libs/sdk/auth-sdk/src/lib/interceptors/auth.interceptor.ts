@@ -14,7 +14,13 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
       if (error.status === 401) {
-        if (!req.url.includes('auth/login') && !req.url.includes('auth/check') && !req.url.includes('auth/logout') && !req.url.includes('device/check')) {
+        if (
+          !req.url.includes('auth/login') &&
+          !req.url.includes('auth/check') &&
+          !req.url.includes('auth/logout') &&
+          !req.url.includes('auth/change-context') &&
+          !req.url.includes('device/check')
+        ) {
           authService.authStatus.set('unauthenticated');
           authService.currentSession.set(null);
           router.navigateByUrl(tenantResolver.buildUrl('login'));
