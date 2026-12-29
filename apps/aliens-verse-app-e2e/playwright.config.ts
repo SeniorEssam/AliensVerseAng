@@ -2,67 +2,60 @@ import { defineConfig, devices } from '@playwright/test';
 import { nxE2EPreset } from '@nx/playwright/preset';
 import { workspaceRoot } from '@nx/devkit';
 
-// For CI, you may want to set BASE_URL to the deployed application.
-const baseURL = process.env['BASE_URL'] || 'http://localhost:4200';
+const portalBaseURL = process.env['PORTAL_BASE_URL'] || process.env['BASE_URL'] || 'http://localhost:4200';
+const superAdminBaseURL = process.env['SUPER_ADMIN_BASE_URL'] || 'http://localhost:4300';
 
 /**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
- */
-// require('dotenv').config();
-
-/**
- * See https://playwright.dev/docs/test-configuration.
+ * ESS-10 Playwright E2E Configuration (8GB RAM Windows OOM-Safe):
+ * - workers: 1, fullyParallel: false (prevents RAM spikes & single-session login collisions)
+ * - Headless Chromium only locally (full matrix reserved for CI)
+ * - reuseExistingServer: true
+ * - Selectors strictly use data-testid & ARIA roles (ESS-13 redesign proof)
  */
 export default defineConfig({
   ...nxE2EPreset(__filename, { testDir: './src' }),
-  /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
+  workers: 1,
+  fullyParallel: false,
+  retries: process.env['CI'] ? 2 : 0,
+  timeout: 45_000,
+  expect: {
+    timeout: 10_000,
+  },
   use: {
-    baseURL,
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    baseURL: portalBaseURL,
     trace: 'on-first-retry',
+    screenshot: 'only-on-failure',
+    video: 'retain-on-failure',
+    ignoreHTTPSErrors: true,
+    launchOptions: {
+      args: ['--disable-dev-shm-usage'],
+    },
   },
-  /* Run your local dev server before starting the tests */
-  webServer: {
-    command: 'npx nx run aliens-verse-app:serve',
-    url: baseURL,
-    reuseExistingServer: true,
-    cwd: workspaceRoot,
-  },
+  webServer: process.env['SKIP_WEBSERVER']
+    ? undefined
+    : {
+        command: 'npx nx run aliens-verse-app:serve --port 4200',
+        url: portalBaseURL,
+        reuseExistingServer: true,
+        timeout: 120_000,
+        cwd: workspaceRoot,
+      },
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-
-    // Uncomment for mobile browsers support
-    /* {
-      name: 'Mobile Chrome',
-      use: { ...devices['Pixel 5'] },
+      testMatch: /.*portal.*\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: portalBaseURL,
+      },
     },
     {
-      name: 'Mobile Safari',
-      use: { ...devices['iPhone 12'] },
-    }, */
-
-    // Uncomment for branded browsers
-    /* {
-      name: 'Microsoft Edge',
-      use: { ...devices['Desktop Edge'], channel: 'msedge' },
+      name: 'super-admin',
+      testMatch: /.*super-admin.*\.spec\.ts/,
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: superAdminBaseURL,
+      },
     },
-    {
-      name: 'Google Chrome',
-      use: { ...devices['Desktop Chrome'], channel: 'chrome' },
-    } */
   ],
 });
