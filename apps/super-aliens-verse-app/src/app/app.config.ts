@@ -12,12 +12,15 @@ import {
   withInterceptors,
 } from '@angular/common/http';
 import {
+  API_BASE_URL,
   apiInterceptor,
+  errorInterceptor,
   FeatureFlagsService,
   PublicContextService,
   tenantConfig,
   TenantResolverService,
 } from '@aliens-verse/api-sdk';
+import { environment } from '../environments/environment';
 import { LookupService } from '@aliens-verse/lookup-sdk';
 import { AuthService, authInterceptor } from '@aliens-verse/auth-sdk';
 import { provideWebsiteBuilderPlugin } from '@aliens-verse/website-builder';
@@ -38,12 +41,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideZonelessChangeDetection(),
     provideRouter(appRoutes),
+    { provide: API_BASE_URL, useValue: environment.apiUrl },
     provideHttpClient(
       withFetch(),
       withInterceptors([
         superAdminTenantInterceptor,
         apiInterceptor,
         authInterceptor,
+        errorInterceptor,
       ])
     ),
 

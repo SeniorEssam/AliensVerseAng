@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { ApiService, FeatureFlagsService, TenantResolverService } from '@aliens-verse/api-sdk';
 import { DeviceService } from '@aliens-verse/device-sdk';
-import { firstValueFrom } from 'rxjs';
+import { Observable, catchError, finalize, firstValueFrom, map, of, shareReplay } from 'rxjs';
 import { Router } from '@angular/router';
 
 export type AuthStatus = 'unknown' | 'authenticated' | 'unauthenticated';
@@ -27,6 +27,37 @@ export class AuthService {
   // State Signals (Isolated from LocalStorage)
   readonly authStatus = signal<AuthStatus>('unknown');
   readonly currentSession = signal<UserSession | null>(null);
+
+  // Single-flight refresh mutex: concurrent 401s share ONE POST /auth/refresh call
+  private refreshInFlight$: Observable<boolean> | null = null;
+
+  refreshToken(): Observable<boolean> {
+    if (!this.refreshInFlight$) {
+      this.refreshInFlight$ = this.apiService.post<any>('auth/refresh', {}).pipe(
+        map((res) => res?.statusCode === 200),
+        catchError(() => of(false)),
+        shareReplay(1),
+        finalize(() => {
+          this.refreshInFlight$ = null;
+        })
+      );
+    }
+    return this.refreshInFlight$;
+  }
+
+  async revokeAllSessions(): Promise<boolean> {
+    try {
+      await firstValueFrom(this.apiService.post('auth/revoke-all', {}));
+      return true;
+    } catch {
+      return false;
+    } finally {
+      this.authStatus.set('unauthenticated');
+      this.currentSession.set(null);
+      const slug = this.tenantResolver.getCompanySlugForHeader();
+      this.router.navigate(slug ? ['/', slug, 'login'] : ['/login']);
+    }
+  }
 
   /**
    * Stateless Session Check: The single source of truth is the backend response.

@@ -1,0 +1,2486 @@
+{
+  ".vscode/extensions.json": {
+    "mtime": 1776431385.1653388,
+    "seen": 1794951408.3188303,
+    "ast_hash": "d29d2c3d76f459e5104c04b8fe2e71de",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app-e2e/eslint.config.mjs": {
+    "mtime": 1776431385.175861,
+    "seen": 1794951408.3188431,
+    "ast_hash": "0f1d803e920c7daa8bad5b7b4854f3fb",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app-e2e/playwright.config.ts": {
+    "mtime": 1777142202.3083513,
+    "seen": 1794951408.3188493,
+    "ast_hash": "20f13024626732ca0ef259139a55fbd6",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app-e2e/project.json": {
+    "mtime": 1776431385.1748612,
+    "seen": 1794951408.3188534,
+    "ast_hash": "7d8159663e48fb0dc7a4a3e2c8ea2ba2",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app-e2e/src/example.spec.ts": {
+    "mtime": 1776431385.175861,
+    "seen": 1794951408.318858,
+    "ast_hash": "5eef37c29e293b80beb38ca7250042a9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app-e2e/tsconfig.json": {
+    "mtime": 1776431385.175861,
+    "seen": 1794951408.3188615,
+    "ast_hash": "0762052b61de3e06840598876fe1cebc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/eslint.config.mjs": {
+    "mtime": 1776431385.173861,
+    "seen": 1794951408.318866,
+    "ast_hash": "cd529acef5b872ad4b349ea3cc7fafbc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/project.json": {
+    "mtime": 1786052144.0291474,
+    "seen": 1794951408.3188696,
+    "ast_hash": "d123f04a1f72c72bad40800f8c29d567",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/contact-form-7/includes/js/index.js": {
+    "mtime": 1779398295.0,
+    "seen": 1794951408.3188736,
+    "ast_hash": "2912c657d0592cc532dff73d0d2ce7bb",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/contact-form-7/includes/swv/js/index.js": {
+    "mtime": 1779398295.0,
+    "seen": 1794951408.3188772,
+    "ast_hash": "96e7dc3f0e8559e4a3f3ca40b17ab9c3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementor/assets/js/frontend-modules.min.js": {
+    "mtime": 1784332864.0,
+    "seen": 1794951408.318881,
+    "ast_hash": "a3543601e9c09c9b8554ec6f6c8a2174",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementor/assets/js/frontend.min.js": {
+    "mtime": 1784332864.0,
+    "seen": 1794951408.318885,
+    "ast_hash": "1c6aa09d0faf7577c8ae64d43b8241ad",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js": {
+    "mtime": 1784332864.0,
+    "seen": 1794951408.318894,
+    "ast_hash": "0d490d1bad7e9038b5741f77a7bcee6c",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementor/assets/lib/jquery-numerator/jquery-numerator.min.js": {
+    "mtime": 1784332864.0,
+    "seen": 1794951408.3188984,
+    "ast_hash": "4d43b2fcb5ef3e6afdcd539f46148514",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementor/assets/lib/swiper/v8/swiper.min.js": {
+    "mtime": 1784332864.0,
+    "seen": 1794951408.3189023,
+    "ast_hash": "83e9b29f0086bba50d653f1cb8dedc3c",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/jquery.magnific-popup.min.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.318906,
+    "ast_hash": "ca53b17df88e0c44393fda4e763dfec9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widget-scripts.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189096,
+    "ast_hash": "946d17c4b23d5536a47a054c3d6d3610",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/accordion.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189135,
+    "ast_hash": "586196af3bbdc7d3bf0f42ee9ddd8633",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/core.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.318917,
+    "ast_hash": "551e55daa55f01dcc49f7ada4eb0c6ba",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/nav-menu.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189206,
+    "ast_hash": "9008ee9d0ad598affe289fad4e5b23b9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/team.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189242,
+    "ast_hash": "58f008c964ab61de3cefccec24c3b47e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/testimonial.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189275,
+    "ast_hash": "fe6059d1aff92067c93b7da827c5787c",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/js/widgets/video.js": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3189328,
+    "ast_hash": "5fb264ab6f5b7a1ac02bba60eefb007f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/modules/parallax/assets/js/jarallax.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.3189363,
+    "ast_hash": "13fa4983a6b7fc88739000fa734d564b",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/modules/parallax/assets/js/parallax-admin.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.31894,
+    "ast_hash": "7a2f5a1b6de1e8d9c66e2419a0bca760",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/widgets/init/assets/js/widgets/advanced-slider.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.3189435,
+    "ast_hash": "81025adbd5742ef639aec4961632fb7d",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/widgets/init/assets/js/widgets/blog-posts.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.3189473,
+    "ast_hash": "50f1ec5d7bdd23a39efb852e7b6532d2",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/widgets/init/assets/js/widgets/core.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.318951,
+    "ast_hash": "6c01090b07ce43f3ebca5219d251b8dd",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit/widgets/init/assets/js/widgets/vertical-menu.js": {
+    "mtime": 1783051148.0,
+    "seen": 1794951408.3189545,
+    "ast_hash": "371fb3ea3e7644c5d3d5a4d0556b68ee",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/ScrollTrigger.min.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189578,
+    "ast_hash": "4dba3a52d5026176acf0ec7b8ea3eba6",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/SmoothScroll.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189614,
+    "ast_hash": "35043bdb7d71c6065553bf8aa0d9184e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/SplitText.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189647,
+    "ast_hash": "8b8af6cf42968852312f97e0e0feeba3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/function.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189683,
+    "ast_hash": "56ea730e0065ab403b8b1c94ded8d8c8",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/gsap.min.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189716,
+    "ast_hash": "7f2b3bdb990fbf8053a7343d4581b52b",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/isotope.pkgd.min.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.318975,
+    "ast_hash": "1f88677b3068cafe6efc2f7b9d7ffeb1",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/js/magiccursor.js": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3189785,
+    "ast_hash": "84ea1e5c8268f79626d40ebcfaeef27b",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.config.server.ts": {
+    "mtime": 1784145788.059301,
+    "seen": 1794951408.318982,
+    "ast_hash": "3970e45a18d96e13afe0e0f10cbda945",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.config.ts": {
+    "mtime": 1784157485.2625208,
+    "seen": 1794951408.3189855,
+    "ast_hash": "7772132925fcb74e93215e59cf5de773",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.routes.server.ts": {
+    "mtime": 1784323834.7877553,
+    "seen": 1794951408.318989,
+    "ast_hash": "9fdec80c6081444e3db8db0d9733a88a",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.routes.ts": {
+    "mtime": 1784314929.046815,
+    "seen": 1794951408.3189924,
+    "ast_hash": "51a8a64949907f6fd45ff67e34cc266d",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.spec.ts": {
+    "mtime": 1776431385.170861,
+    "seen": 1794951408.318996,
+    "ast_hash": "4b62fb00c1f3a05bdf3ea1ae86c39251",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.ts": {
+    "mtime": 1779806518.9666114,
+    "seen": 1794951408.3189995,
+    "ast_hash": "a4f559eacd665fbb2478a22222cd5481",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/components/tenant-not-found/tenant-not-found.component.ts": {
+    "mtime": 1781432160.9288478,
+    "seen": 1794951408.3190029,
+    "ast_hash": "85426d9a5a4a6a9e6dbbfa958a9a2aa9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/nx-welcome.ts": {
+    "mtime": 1776431385.1728613,
+    "seen": 1794951408.3190086,
+    "ast_hash": "642ed9c9d7a7195692b3b14b69f29ffc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/main.server.ts": {
+    "mtime": 1784148174.2114203,
+    "seen": 1794951408.3190124,
+    "ast_hash": "4984a3bbb87f5f554875227f14162b83",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/main.ts": {
+    "mtime": 1776438489.7223773,
+    "seen": 1794951408.319016,
+    "ast_hash": "321ea370fc42b87c66d1b61040c74087",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/server.ts": {
+    "mtime": 1784323589.6636736,
+    "seen": 1794951408.3190198,
+    "ast_hash": "8b9058b34d2290661d69ba4b556c4b36",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/tailwind.config.js": {
+    "mtime": 1776444184.9176266,
+    "seen": 1794951408.3190231,
+    "ast_hash": "09b503d7398e13b1680674c7d363f9d6",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/tsconfig.app.json": {
+    "mtime": 1784145788.078654,
+    "seen": 1794951408.3190267,
+    "ast_hash": "a66c0d1796b1160e90e2be1db472c6f1",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/tsconfig.json": {
+    "mtime": 1776431385.1698613,
+    "seen": 1794951408.31903,
+    "ast_hash": "2308b08a56556ba2e6e865fd9b59d9d1",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/tsconfig.spec.json": {
+    "mtime": 1776431385.173861,
+    "seen": 1794951408.3190339,
+    "ast_hash": "ed4b730d976c7f1f8d1f5e29996e8171",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/project.json": {
+    "mtime": 1794600250.8843746,
+    "seen": 1794951408.3190374,
+    "ast_hash": "b78b1e5d6677d763f79b41888c99b384",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/app/app.config.ts": {
+    "mtime": 1794600290.350607,
+    "seen": 1794951408.319041,
+    "ast_hash": "b4eaf92a2b0ce316f20acb1623d81e25",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/app/app.routes.ts": {
+    "mtime": 1794600288.2330925,
+    "seen": 1794951408.3190444,
+    "ast_hash": "1088a0006b7ec63d1907328557537da8",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/app/app.ts": {
+    "mtime": 1794600283.6911764,
+    "seen": 1794951408.3190477,
+    "ast_hash": "a4f559eacd665fbb2478a22222cd5481",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/main.ts": {
+    "mtime": 1794600282.187572,
+    "seen": 1794951408.3190513,
+    "ast_hash": "5b852f7e632c1f5e67a48a5f4437763a",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/tailwind.config.js": {
+    "mtime": 1794600255.338904,
+    "seen": 1794951408.3190546,
+    "ast_hash": "a8ff43d0fade7b78bfa6a9e08aecb86c",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/tsconfig.app.json": {
+    "mtime": 1794600253.95306,
+    "seen": 1794951408.3190582,
+    "ast_hash": "a66c0d1796b1160e90e2be1db472c6f1",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/tsconfig.json": {
+    "mtime": 1794600252.6660483,
+    "seen": 1794951408.3190618,
+    "ast_hash": "957e03ed5f4c358092fee771e317324b",
+    "semantic_hash": ""
+  },
+  "capacitor.config.ts": {
+    "mtime": 1776437875.9582705,
+    "seen": 1794951408.3190653,
+    "ast_hash": "f19e04704665b08fda708f9c29249abf",
+    "semantic_hash": ""
+  },
+  "create-company-interfaces.js": {
+    "mtime": 1786053597.6111214,
+    "seen": 1794951408.3190687,
+    "ast_hash": "c37bdc987545655a2c2f9e0b44ee204f",
+    "semantic_hash": ""
+  },
+  "create-interfaces.js": {
+    "mtime": 1780163366.1833687,
+    "seen": 1794951408.3190722,
+    "ast_hash": "5736d1b79a1dcce6a29bc5a3d5a1dd63",
+    "semantic_hash": ""
+  },
+  "eslint.config.mjs": {
+    "mtime": 1776431601.9588132,
+    "seen": 1794951408.3190758,
+    "ast_hash": "bd8c41e287036fab4f5bfe8e58524fdd",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/eslint.config.mjs": {
+    "mtime": 1776431943.7149694,
+    "seen": 1794951408.3190794,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/project.json": {
+    "mtime": 1776431943.709263,
+    "seen": 1794951408.319083,
+    "ast_hash": "52af0e2f7d2459c781cf6b9fb06b1ecd",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/index.ts": {
+    "mtime": 1781448486.7715273,
+    "seen": 1794951408.3190866,
+    "ast_hash": "519cea93caa7316c9628e21e2270fc8a",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/lib/activation-plugin.manifest.ts": {
+    "mtime": 1781448476.2857745,
+    "seen": 1794951408.3190901,
+    "ast_hash": "4e86f4305a8f800b9d06c1f8c70bef00",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/lib/pages/activation/activation.component.ts": {
+    "mtime": 1783696092.6480892,
+    "seen": 1794951408.3190937,
+    "ast_hash": "30c3ebf0fc5d48936ef7b7d53bcd37a2",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/lib/routes/activation.routes.ts": {
+    "mtime": 1776432175.9130552,
+    "seen": 1794951408.319097,
+    "ast_hash": "cd59772395d88d62facd95a9e8f376d1",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/test-setup.ts": {
+    "mtime": 1776431943.710969,
+    "seen": 1794951408.3191009,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/tsconfig.json": {
+    "mtime": 1776431943.7099695,
+    "seen": 1794951408.3191044,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/tsconfig.lib.json": {
+    "mtime": 1780148358.1617396,
+    "seen": 1794951408.3191078,
+    "ast_hash": "bf3b0becd43bf955d146322ad63b4e18",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/tsconfig.spec.json": {
+    "mtime": 1776431943.7129672,
+    "seen": 1794951408.3191113,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/vite.config.mts": {
+    "mtime": 1776431943.711969,
+    "seen": 1794951408.319115,
+    "ast_hash": "b59e0b90165cb838740d617a3c13651d",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/eslint.config.mjs": {
+    "mtime": 1776438110.548634,
+    "seen": 1794951408.3191185,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/project.json": {
+    "mtime": 1776438110.5327947,
+    "seen": 1794951408.319122,
+    "ast_hash": "bd6893fd47fafaaacd312ea1aaf94efc",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/src/index.ts": {
+    "mtime": 1781448488.818589,
+    "seen": 1794951408.3191261,
+    "ast_hash": "239158acb7f88aa93de6c28d2be993df",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/src/lib/auth-plugin.manifest.ts": {
+    "mtime": 1781448478.3819327,
+    "seen": 1794951408.3191292,
+    "ast_hash": "00bbc76ef677e8bd385afee37eeca9a6",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/src/lib/pages/login/login.component.ts": {
+    "mtime": 1783109959.119,
+    "seen": 1794951408.3191333,
+    "ast_hash": "c7e409b66d337b83024f8f639e866caa",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/src/test-setup.ts": {
+    "mtime": 1776438110.5436342,
+    "seen": 1794951408.3191369,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/tsconfig.json": {
+    "mtime": 1776438110.5421839,
+    "seen": 1794951408.3191404,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/tsconfig.lib.json": {
+    "mtime": 1776438110.5421839,
+    "seen": 1794951408.319144,
+    "ast_hash": "f6b83b9695841ca5f5bd802754ed645b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/tsconfig.spec.json": {
+    "mtime": 1776438110.544632,
+    "seen": 1794951408.3191476,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/vite.config.mts": {
+    "mtime": 1776438110.5436342,
+    "seen": 1794951408.3191512,
+    "ast_hash": "d2b1319893eacfe681a121858f56964e",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/eslint.config.mjs": {
+    "mtime": 1776438040.2646134,
+    "seen": 1794951408.3191547,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/project.json": {
+    "mtime": 1776438040.256619,
+    "seen": 1794951408.3191583,
+    "ast_hash": "19f7b83532b764c07755ae4ffbe1b8c3",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/index.ts": {
+    "mtime": 1785598991.3462276,
+    "seen": 1794951408.3191643,
+    "ast_hash": "c02de5f476585422a2212a7fa48951df",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/components/consent-banner/consent-banner.component.ts": {
+    "mtime": 1781893409.2498949,
+    "seen": 1794951408.319168,
+    "ast_hash": "c44ff0e8c5951ab3918bbd0a6afc08d3",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/components/page-renderer/page-renderer.component.ts": {
+    "mtime": 1781432528.9066708,
+    "seen": 1794951408.3191717,
+    "ast_hash": "a26b3c6182e1c6044088f2333fb18481",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/components/section-host/section-host.component.ts": {
+    "mtime": 1781450068.5794187,
+    "seen": 1794951408.3191752,
+    "ast_hash": "ae8b77e6854fce0fd02427db35865f4b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/components/section-renderer/section-renderer.component.ts": {
+    "mtime": 1786825490.6324408,
+    "seen": 1794951408.3191788,
+    "ast_hash": "debebca518a3333d98cf3c700df4feb1",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/landing-page.components.ts": {
+    "mtime": 1785598961.824541,
+    "seen": 1794951408.3191826,
+    "ast_hash": "b809e38699c3a44c3a223aba901d65e4",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/landing-page.manifest.ts": {
+    "mtime": 1781448434.3112833,
+    "seen": 1794951408.319186,
+    "ast_hash": "e12fb013d2ae9d7f4be07a371f89bdcb",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/landing-page.plugin.ts": {
+    "mtime": 1781446726.389266,
+    "seen": 1794951408.3191898,
+    "ast_hash": "f2ccfbd722b95f51bafa73fea6e2a865",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/pages/landing/landing.component.ts": {
+    "mtime": 1787332296.0966148,
+    "seen": 1794951408.3191934,
+    "ast_hash": "a8cd27447436486120bf64f9c5f043f7",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/routes/landing.routes.ts": {
+    "mtime": 1780773039.430118,
+    "seen": 1794951408.3191972,
+    "ast_hash": "00824d8a2d2c66b8f643e06131b5fd15",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/about-split/about-split.component.ts": {
+    "mtime": 1781468318.2901528,
+    "seen": 1794951408.3192005,
+    "ast_hash": "78f991a21278042d9053742a711033e7",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/about-v1/about-v1.component.ts": {
+    "mtime": 1785598368.0604258,
+    "seen": 1794951408.319204,
+    "ast_hash": "3a1352cd07bcd7e652ec908c09e1ee71",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-about/builtup-about.component.ts": {
+    "mtime": 1787343640.471787,
+    "seen": 1794951408.3192077,
+    "ast_hash": "1d5bcbb1d834641b619b29a9027ed253",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-contact/builtup-contact.component.ts": {
+    "mtime": 1787344360.84831,
+    "seen": 1794951408.3192115,
+    "ast_hash": "5b0d4ef7389a71258e3559d6fc380f77",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-cta/builtup-cta.component.ts": {
+    "mtime": 1787344124.2787142,
+    "seen": 1794951408.319215,
+    "ast_hash": "fe3585b394c3cc9834be3786276bbdf2",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-faqs/builtup-faqs.component.ts": {
+    "mtime": 1787344222.0017922,
+    "seen": 1794951408.3192186,
+    "ast_hash": "258777ef2c727658e409f0400283c63f",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-footer/builtup-footer.component.ts": {
+    "mtime": 1787343548.7202144,
+    "seen": 1794951408.319222,
+    "ast_hash": "7ca45524bc178e58a79e9880677775c5",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-header/builtup-header.component.ts": {
+    "mtime": 1787344500.2582767,
+    "seen": 1794951408.3192255,
+    "ast_hash": "c7a4defccbdd17edadc96c9dcac27d9d",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-hero-slider/builtup-hero-slider.component.ts": {
+    "mtime": 1787343242.6124763,
+    "seen": 1794951408.3192291,
+    "ast_hash": "ebc7340f96d6bbea1c43255d4f744323",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-hero-static/builtup-hero-static.component.ts": {
+    "mtime": 1787343175.5761225,
+    "seen": 1794951408.319233,
+    "ast_hash": "e56b0f9b3817dbf5fd757703d913dacf",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-hero-video/builtup-hero-video.component.ts": {
+    "mtime": 1787343341.0455072,
+    "seen": 1794951408.3192363,
+    "ast_hash": "844a739cc3d7be1a6edbda47fc9265c9",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-projects/builtup-projects.component.ts": {
+    "mtime": 1787343917.2601042,
+    "seen": 1794951408.3192396,
+    "ast_hash": "cc46455dc9f6ba501a6b23db32047f01",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-services/builtup-services.component.ts": {
+    "mtime": 1787343789.2235005,
+    "seen": 1794951408.3192432,
+    "ast_hash": "0470a917392304058ef3e42758cd1430",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-style.service.ts": {
+    "mtime": 1787343092.0356922,
+    "seen": 1794951408.3192468,
+    "ast_hash": "920f1a47b6eefec604a07f62a21f45c7",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-team/builtup-team.component.ts": {
+    "mtime": 1787344014.9231558,
+    "seen": 1794951408.3192503,
+    "ast_hash": "75fbceca8c2bdf2864671b0f71586545",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/builtup-testimonials/builtup-testimonials.component.ts": {
+    "mtime": 1787344304.7312756,
+    "seen": 1794951408.319254,
+    "ast_hash": "3fba09d44c3f6a12237a2b85cd603194",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/builtup/index.ts": {
+    "mtime": 1785598983.421378,
+    "seen": 1794951408.3192575,
+    "ast_hash": "72189b949429982ce16d30ae4aed1571",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/contact-v1/contact-v1.component.ts": {
+    "mtime": 1785598368.061428,
+    "seen": 1794951408.3192608,
+    "ast_hash": "63b43170dc3854202361f41438aa8746",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/footer-v1/footer-v1.component.ts": {
+    "mtime": 1785598368.092563,
+    "seen": 1794951408.3192647,
+    "ast_hash": "73f973df1c9c85cda9030a34ebaf7460",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/header-v1/header-v1.component.ts": {
+    "mtime": 1787332236.6627681,
+    "seen": 1794951408.319268,
+    "ast_hash": "6ac5c92b56e3a49819b44b06e6f8bf72",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/hero-dark/hero-dark.component.ts": {
+    "mtime": 1781983161.6336613,
+    "seen": 1794951408.3192716,
+    "ast_hash": "34c43939e66346fb5117b8f198d0b89f",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/hero-v1/hero-v1.component.ts": {
+    "mtime": 1785598367.8603244,
+    "seen": 1794951408.3192754,
+    "ast_hash": "0600c376a730b208e2784afe6f8e3eb7",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/hero-v2/hero-v2.component.ts": {
+    "mtime": 1784141787.0370934,
+    "seen": 1794951408.319279,
+    "ast_hash": "7204dab910715fb925b151e9fce41a77",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/hero-v3/hero-v3.component.ts": {
+    "mtime": 1784141320.4231706,
+    "seen": 1794951408.3192825,
+    "ast_hash": "43a69bbadd10817019dd116c61a3fc04",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/pricing-v1/pricing-v1.component.ts": {
+    "mtime": 1783095423.5821898,
+    "seen": 1794951408.319286,
+    "ast_hash": "847e2e9affe432631d6daed90ebca1ea",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/services-cards/services-cards.component.ts": {
+    "mtime": 1784141327.2878675,
+    "seen": 1794951408.3192897,
+    "ast_hash": "fb1eaa77e65960c81cd8fc5760bb752e",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/services-grid/services-grid.component.ts": {
+    "mtime": 1784141392.8902702,
+    "seen": 1794951408.3192933,
+    "ast_hash": "fc9a4b83fb7985ad511c93e5fcbac4a7",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/sections/services-v1/services-v1.component.ts": {
+    "mtime": 1785598368.061428,
+    "seen": 1794951408.3192968,
+    "ast_hash": "083d97aa21cb22893bfacf7c97857f32",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/services/web-profile-scripts.service.ts": {
+    "mtime": 1780773039.4621124,
+    "seen": 1794951408.3193004,
+    "ast_hash": "31faf8569e4bf7156429b39ab36a812d",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/test-setup.ts": {
+    "mtime": 1776438040.2596192,
+    "seen": 1794951408.319304,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/tsconfig.json": {
+    "mtime": 1776438040.2576191,
+    "seen": 1794951408.3193076,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/tsconfig.lib.json": {
+    "mtime": 1776438040.2586195,
+    "seen": 1794951408.319311,
+    "ast_hash": "f6b83b9695841ca5f5bd802754ed645b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/tsconfig.spec.json": {
+    "mtime": 1776438040.2610097,
+    "seen": 1794951408.3193145,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/vite.config.mts": {
+    "mtime": 1776438040.2604837,
+    "seen": 1794951408.3193183,
+    "ast_hash": "ce303536c1be0ef7a2b287eaba3d40c0",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/index.ts": {
+    "mtime": 1794600193.69365,
+    "seen": 1794951408.3193216,
+    "ast_hash": "0251f536789414e7775e0750e8806883",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/components/company-selector-bar/company-selector-bar.component.ts": {
+    "mtime": 1794599571.0270956,
+    "seen": 1794951408.3193254,
+    "ast_hash": "405e9bf52ebd1266fa61a580274e22a1",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/components/hint-banner/hint-banner.component.ts": {
+    "mtime": 1794599569.5650141,
+    "seen": 1794951408.319329,
+    "ast_hash": "e3ed0c3b46a222ab6057f54b4f006e20",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/models/super-admin.models.ts": {
+    "mtime": 1794599467.0475948,
+    "seen": 1794951408.3193324,
+    "ast_hash": "3d947bbb6c6ca0121861a8df252ae6e2",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/companies-hub/companies-branches-stores.component.ts": {
+    "mtime": 1794599883.981617,
+    "seen": 1794951408.3193357,
+    "ast_hash": "0c0653d1045f845ce1aa53b155c1de81",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/dashboard/super-admin-dashboard.component.ts": {
+    "mtime": 1794599668.0981367,
+    "seen": 1794951408.3193395,
+    "ast_hash": "d0bb4609de4cb2d71949f13ac8f2ccf1",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/onboarding-wizard/company-onboarding-wizard.component.ts": {
+    "mtime": 1794599778.6283612,
+    "seen": 1794951408.319343,
+    "ast_hash": "9d0124fcef1e91157ab5c1a3958f1209",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/subscriptions/subscriptions-plans.component.ts": {
+    "mtime": 1794600081.9240947,
+    "seen": 1794951408.3193467,
+    "ast_hash": "b4c2457858d8912eedab78ebd11db548",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/templates-studio/templates-studio.component.ts": {
+    "mtime": 1794600169.5126798,
+    "seen": 1794951408.3193502,
+    "ast_hash": "74fdee783ff3a2e2eeb49dcca1e1b6d2",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/pages/users-objects/users-devices-objects.component.ts": {
+    "mtime": 1794599999.2297065,
+    "seen": 1794951408.3193536,
+    "ast_hash": "b27c6c75388f3923149e0d3fb01d8311",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/services/super-admin.service.ts": {
+    "mtime": 1794599525.945324,
+    "seen": 1794951408.3193572,
+    "ast_hash": "a14d2d052d992c82718f44ca01bbeefe",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/super-admin.manifest.ts": {
+    "mtime": 1794600190.3863752,
+    "seen": 1794951408.3193605,
+    "ast_hash": "656ee6e99341dd680e2da05dd500d422",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/super-admin.plugin.ts": {
+    "mtime": 1794600191.8815482,
+    "seen": 1794951408.319364,
+    "ast_hash": "e9be6acaaa73d6faef69eb5c5280c052",
+    "semantic_hash": ""
+  },
+  "libs/plugins/super-admin/src/lib/super-admin.routes.ts": {
+    "mtime": 1794600189.0908153,
+    "seen": 1794951408.3193676,
+    "ast_hash": "17c9e812a1cb8897d65e708d795eb3d0",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/index.ts": {
+    "mtime": 1783696167.5236914,
+    "seen": 1794951408.3193712,
+    "ast_hash": "5e0aac7c023f5756920d158762f806b8",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/models/builder.models.ts": {
+    "mtime": 1786060673.7775722,
+    "seen": 1794951408.3193748,
+    "ast_hash": "edc01fa767d1d9c5d897583da5051986",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/builder.component.ts": {
+    "mtime": 1786061070.6166694,
+    "seen": 1794951408.3193784,
+    "ast_hash": "18df7f6be8c7d6f44d9a721492b3579e",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/add-section-picker/add-section-picker.component.ts": {
+    "mtime": 1786825609.718909,
+    "seen": 1794951408.319382,
+    "ast_hash": "13bbd4cc819a5b5f3f1c322e6bd88979",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/builder-canvas/builder-canvas.component.ts": {
+    "mtime": 1786825545.9564552,
+    "seen": 1794951408.3193855,
+    "ast_hash": "3b671894d0e276ecb5363560de9d77d5",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/layers-panel/layers-panel.component.ts": {
+    "mtime": 1783710902.2891319,
+    "seen": 1794951408.319389,
+    "ast_hash": "a82f720018727e7d6bdffb85a98f1154",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/layout-picker/layout-picker.component.ts": {
+    "mtime": 1783690711.9722857,
+    "seen": 1794951408.3193927,
+    "ast_hash": "6a071a14fee5c81e9eea58caa83b731f",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/page-config-modal/page-config-modal.component.ts": {
+    "mtime": 1783716751.3338633,
+    "seen": 1794951408.319396,
+    "ast_hash": "0e22c464a332c3894872d7d418ca7c82",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/palette-manager/palette-manager.component.ts": {
+    "mtime": 1787338784.2919855,
+    "seen": 1794951408.3193996,
+    "ast_hash": "39285644e670e335159c8c483f20865f",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/properties-panel/properties-panel.component.ts": {
+    "mtime": 1786061150.9130003,
+    "seen": 1794951408.3194032,
+    "ast_hash": "61df40614f83a1abbbd42b1a225a5fce",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/services/media-upload.service.ts": {
+    "mtime": 1783690592.8734612,
+    "seen": 1794951408.3194067,
+    "ast_hash": "531540e43b05001d3df37952b444b608",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/services/website-builder.service.ts": {
+    "mtime": 1787324206.2719655,
+    "seen": 1794951408.3194103,
+    "ast_hash": "7ae149865d33cef147a990d25c95ff45",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/website-builder.manifest.ts": {
+    "mtime": 1783690601.2468154,
+    "seen": 1794951408.3194144,
+    "ast_hash": "57b57cb9269978661c34ee96bc74778a",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/website-builder.plugin.ts": {
+    "mtime": 1783690605.2352197,
+    "seen": 1794951408.3194177,
+    "ast_hash": "72dc14c82452e92325c8ffd1c2236753",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/website-builder.routes.ts": {
+    "mtime": 1783690596.8446822,
+    "seen": 1794951408.3194215,
+    "ast_hash": "e76af99adf28a2dc3ee58b960150479a",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/eslint.config.mjs": {
+    "mtime": 1776432301.455784,
+    "seen": 1794951408.319425,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/project.json": {
+    "mtime": 1776432301.449785,
+    "seen": 1794951408.3194287,
+    "ast_hash": "6e319904af3ddd9baa2c1137301d27db",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/index.ts": {
+    "mtime": 1783689872.7032578,
+    "seen": 1794951408.319432,
+    "ast_hash": "7c5e22ab95f5ae8b9185d9c9a6889d02",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/config/tenant.config.ts": {
+    "mtime": 1781432147.8449233,
+    "seen": 1794951408.3194356,
+    "ast_hash": "bebe2526d94427a0673b0a47eb896ac6",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/contracts/section.contracts.ts": {
+    "mtime": 1781446618.1464317,
+    "seen": 1794951408.3194392,
+    "ast_hash": "e95d791545bdfc8c02ebdd968c712855",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/guards/tenant.guard.ts": {
+    "mtime": 1784314975.1218133,
+    "seen": 1794951408.3194427,
+    "ast_hash": "cf9c314d2569c58016aa0be1457db258",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/interceptors/api.interceptor.ts": {
+    "mtime": 1787322162.9783082,
+    "seen": 1794951408.3194463,
+    "ast_hash": "283f40d60350b03e552e029276f128e9",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/models/api-response.model.ts": {
+    "mtime": 1776432330.5366967,
+    "seen": 1794951408.3194501,
+    "ast_hash": "d942d20c506216999b94aa4569c69a52",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/models/section.model.ts": {
+    "mtime": 1786825849.065191,
+    "seen": 1794951408.3194537,
+    "ast_hash": "557e27418c6f4feb28a1e59efecde11f",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/models/tenant.model.ts": {
+    "mtime": 1781432142.9657607,
+    "seen": 1794951408.3194573,
+    "ast_hash": "4d7c58a1a09a4de772306bcefb431101",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/plugins/models.ts": {
+    "mtime": 1783690648.7228034,
+    "seen": 1794951408.3194606,
+    "ast_hash": "f3faea7017c45cce02e8f5c35be898b2",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/plugins/plugin-manager.service.ts": {
+    "mtime": 1781446594.6995795,
+    "seen": 1794951408.3194642,
+    "ast_hash": "c9f099b351afc7df00a84d652c3cc4c2",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/plugins/plugin.provider.ts": {
+    "mtime": 1781446605.0388732,
+    "seen": 1794951408.3194714,
+    "ast_hash": "08b7c9121ea5fa4c7e532451c4fe48be",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/registry/global-component-registry.service.ts": {
+    "mtime": 1781446579.20586,
+    "seen": 1794951408.3194752,
+    "ast_hash": "3b57fdaf01f5eeb8beef4c947896de02",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/registry/models.ts": {
+    "mtime": 1781446575.048601,
+    "seen": 1794951408.3194788,
+    "ast_hash": "96ff171cbdf54565e769696cc7e4e4ef",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/registry/tokens.ts": {
+    "mtime": 1781446577.124202,
+    "seen": 1794951408.3194823,
+    "ast_hash": "28aea8c69c37ab3a5e8ef910459305f0",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/services/api.service.ts": {
+    "mtime": 1787322813.9357183,
+    "seen": 1794951408.319486,
+    "ast_hash": "d5a6b8846c49d7491e73bf5332620c27",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/services/feature-flags.service.ts": {
+    "mtime": 1783689758.0493097,
+    "seen": 1794951408.3194895,
+    "ast_hash": "dad7a11e0080d4c17cb04b50411ad173",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/services/public-context.service.ts": {
+    "mtime": 1786053471.9493115,
+    "seen": 1794951408.319493,
+    "ast_hash": "656d96d2a80a7c4612ecf2c222ae440f",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/services/tenant-resolver.service.ts": {
+    "mtime": 1784147475.241955,
+    "seen": 1794951408.3194966,
+    "ast_hash": "45685b7f6c68cfdb292c7f7d9c0701a6",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/theme/contracts.ts": {
+    "mtime": 1781449783.6019347,
+    "seen": 1794951408.3195002,
+    "ast_hash": "576c503dc41c2e991f38d4eddbf1454c",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/lib/theme/theme-manager.service.ts": {
+    "mtime": 1787332134.5153387,
+    "seen": 1794951408.3195038,
+    "ast_hash": "97b7d8bc7408793195b7d6127bbf65c2",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/src/test-setup.ts": {
+    "mtime": 1776432301.4517846,
+    "seen": 1794951408.3195071,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/tsconfig.json": {
+    "mtime": 1776432301.450784,
+    "seen": 1794951408.3195107,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/tsconfig.lib.json": {
+    "mtime": 1780148362.0402954,
+    "seen": 1794951408.3195143,
+    "ast_hash": "7c5ef2bc64cce8391f7cab5af3a62273",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/tsconfig.spec.json": {
+    "mtime": 1776432301.4532537,
+    "seen": 1794951408.3195176,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/vite.config.mts": {
+    "mtime": 1776432301.4517846,
+    "seen": 1794951408.3195212,
+    "ast_hash": "3cadfba5ca6e42fc4e6527f76c9c7cf1",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/eslint.config.mjs": {
+    "mtime": 1776437962.1095002,
+    "seen": 1794951408.3195245,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/project.json": {
+    "mtime": 1776437962.0982535,
+    "seen": 1794951408.319528,
+    "ast_hash": "f955d404fbcb7966da8cdd5fe0b4894d",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/src/index.ts": {
+    "mtime": 1784144881.868705,
+    "seen": 1794951408.3195317,
+    "ast_hash": "614fd060b2b33d05a89bc4d766bfcf94",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/src/lib/interceptors/auth.interceptor.ts": {
+    "mtime": 1784150585.037094,
+    "seen": 1794951408.3195353,
+    "ast_hash": "0d17e9b36fddfea346afc5a79332415e",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/src/lib/services/auth.service.ts": {
+    "mtime": 1783697156.227703,
+    "seen": 1794951408.3195386,
+    "ast_hash": "cfcd87df89b71a9c558361abf67078bd",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/src/test-setup.ts": {
+    "mtime": 1776437962.103773,
+    "seen": 1794951408.3195422,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/tsconfig.json": {
+    "mtime": 1776437962.0987759,
+    "seen": 1794951408.3195457,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/tsconfig.lib.json": {
+    "mtime": 1780148367.3482122,
+    "seen": 1794951408.319549,
+    "ast_hash": "bf3b0becd43bf955d146322ad63b4e18",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/tsconfig.spec.json": {
+    "mtime": 1776437962.105975,
+    "seen": 1794951408.3195524,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/vite.config.mts": {
+    "mtime": 1776437962.1047742,
+    "seen": 1794951408.319556,
+    "ast_hash": "d615facc4fbef2426eb6a80f85e362e4",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/eslint.config.mjs": {
+    "mtime": 1776431601.9643419,
+    "seen": 1794951408.3195593,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/project.json": {
+    "mtime": 1776431601.9558136,
+    "seen": 1794951408.319563,
+    "ast_hash": "0baf73c5c79f643298c9a61e0642eb84",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/src/index.ts": {
+    "mtime": 1776431907.1698794,
+    "seen": 1794951408.3195665,
+    "ast_hash": "6fc4e375da5d6e01904fb0f5aba7e0a5",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/src/lib/models/device.model.ts": {
+    "mtime": 1776431856.4138403,
+    "seen": 1794951408.3195698,
+    "ast_hash": "6071efdb9931898d06ff215641994521",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/src/lib/services/device.service.ts": {
+    "mtime": 1780146048.8425856,
+    "seen": 1794951408.3195734,
+    "ast_hash": "45d9fccd187597236671cec4c08b86d2",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/src/test-setup.ts": {
+    "mtime": 1776431601.9598143,
+    "seen": 1794951408.3195767,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/tsconfig.json": {
+    "mtime": 1776431601.9568133,
+    "seen": 1794951408.31958,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/tsconfig.lib.json": {
+    "mtime": 1780148371.868864,
+    "seen": 1794951408.3195837,
+    "ast_hash": "bf3b0becd43bf955d146322ad63b4e18",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/tsconfig.spec.json": {
+    "mtime": 1776431601.9608166,
+    "seen": 1794951408.3195872,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/vite.config.mts": {
+    "mtime": 1776431601.9598143,
+    "seen": 1794951408.3195906,
+    "ast_hash": "53a10e40d99c74f1ed7b7eab514e1850",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/eslint.config.mjs": {
+    "mtime": 1776437927.9631627,
+    "seen": 1794951408.319594,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/project.json": {
+    "mtime": 1776437927.9440768,
+    "seen": 1794951408.3195975,
+    "ast_hash": "0b84040b97ed7b95fe9f943b9f84c0a6",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/src/index.ts": {
+    "mtime": 1776438503.445035,
+    "seen": 1794951408.3196008,
+    "ast_hash": "a8b7ef8b324396f640b0acb149a834c9",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/src/lib/services/lookup.service.ts": {
+    "mtime": 1783101493.9640832,
+    "seen": 1794951408.3196042,
+    "ast_hash": "1e0bb47d3683a15b54abcecb8e1f3d3e",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/src/test-setup.ts": {
+    "mtime": 1776437927.9576404,
+    "seen": 1794951408.3196077,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/tsconfig.json": {
+    "mtime": 1776437927.9555953,
+    "seen": 1794951408.319611,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/tsconfig.lib.json": {
+    "mtime": 1776437927.9571207,
+    "seen": 1794951408.3196146,
+    "ast_hash": "f6b83b9695841ca5f5bd802754ed645b",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/tsconfig.spec.json": {
+    "mtime": 1776437927.9596386,
+    "seen": 1794951408.3196182,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/vite.config.mts": {
+    "mtime": 1776437927.9586396,
+    "seen": 1794951408.3196216,
+    "ast_hash": "65e8abe5be66df17f01a07509cbfdc97",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/eslint.config.mjs": {
+    "mtime": 1776437996.1416829,
+    "seen": 1794951408.3196251,
+    "ast_hash": "8d111a94b123f3b8f09f4c124e430382",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/project.json": {
+    "mtime": 1776437996.1252482,
+    "seen": 1794951408.3196285,
+    "ast_hash": "2082f6100d3d3a51f7e418176225740a",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/index.ts": {
+    "mtime": 1783689862.2715905,
+    "seen": 1794951408.319632,
+    "ast_hash": "e8d921d9f0dbd94e25d69f920c4eb74f",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/app-logo/app-logo.component.ts": {
+    "mtime": 1779801675.693082,
+    "seen": 1794951408.3196356,
+    "ast_hash": "e50414b2af1b6df764c23684b9731ea6",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/global-public-header/global-public-header.component.ts": {
+    "mtime": 1776457490.0785458,
+    "seen": 1794951408.319639,
+    "ast_hash": "bed0deff3bf5d7a6dd0cd73dd5589ab1",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/nav-item/nav-item.component.ts": {
+    "mtime": 1783689811.9003015,
+    "seen": 1794951408.3196425,
+    "ast_hash": "b5acc19e6dfc11bdb75be4b19acec38e",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/svg-icon/svg-icon.component.ts": {
+    "mtime": 1784144557.1013093,
+    "seen": 1794951408.319646,
+    "ast_hash": "56fda9534843cd1189c6f676f53b36ce",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/user-card/user-card.component.ts": {
+    "mtime": 1783689835.1436543,
+    "seen": 1794951408.3196492,
+    "ast_hash": "44aa96be3c2ec18393ebd7d2710596cf",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/services/theme.service.ts": {
+    "mtime": 1784149500.9033272,
+    "seen": 1794951408.3196528,
+    "ast_hash": "b2dcf3330daabf62ddb7620888f57dad",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/test-setup.ts": {
+    "mtime": 1776437996.1376877,
+    "seen": 1794951408.3196561,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/tsconfig.json": {
+    "mtime": 1776437996.1363025,
+    "seen": 1794951408.3196597,
+    "ast_hash": "b898b3de9b975d10c81c44d53c0462ba",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/tsconfig.lib.json": {
+    "mtime": 1780148375.4606657,
+    "seen": 1794951408.3196633,
+    "ast_hash": "bf3b0becd43bf955d146322ad63b4e18",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/tsconfig.spec.json": {
+    "mtime": 1776437996.1386821,
+    "seen": 1794951408.3196666,
+    "ast_hash": "c7ceb08091d0fedc861be6208561c275",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/vite.config.mts": {
+    "mtime": 1776437996.1376877,
+    "seen": 1794951408.3196704,
+    "ast_hash": "31cbb14f88e8d3e1be5c7e4847dda906",
+    "semantic_hash": ""
+  },
+  "libs/shell/eslint.config.mjs": {
+    "mtime": 1776438163.4475312,
+    "seen": 1794951408.3196738,
+    "ast_hash": "cd529acef5b872ad4b349ea3cc7fafbc",
+    "semantic_hash": ""
+  },
+  "libs/shell/project.json": {
+    "mtime": 1776438163.4310138,
+    "seen": 1794951408.3196774,
+    "ast_hash": "c28234d02e3d9819a1bf312207a3b1a2",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/index.ts": {
+    "mtime": 1780146253.166828,
+    "seen": 1794951408.3196807,
+    "ast_hash": "5d059cf0b194abef83840e5019559746",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/components/erp-shell/erp-shell.component.ts": {
+    "mtime": 1783697909.6577175,
+    "seen": 1794951408.3196843,
+    "ast_hash": "041e0943378d7c4285db47c7b3a88ae3",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/guards/activation.guard.ts": {
+    "mtime": 1783109956.0584831,
+    "seen": 1794951408.3196876,
+    "ast_hash": "467524fa4941130ee8683be6b91ac4f0",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/guards/active-device-redirect.guard.ts": {
+    "mtime": 1783109957.1625483,
+    "seen": 1794951408.3196912,
+    "ast_hash": "a0e25f98a9354b7f61b00e7d6e0a8f41",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/guards/auth.guard.ts": {
+    "mtime": 1783109956.5390651,
+    "seen": 1794951408.3196945,
+    "ast_hash": "0644313a84dabd95fa2107b00969cb59",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/guards/login-redirect.guard.ts": {
+    "mtime": 1783109957.163547,
+    "seen": 1794951408.319698,
+    "ast_hash": "138bc1f0e209df9562c6b38323027bc6",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/test-setup.ts": {
+    "mtime": 1776438163.4435327,
+    "seen": 1794951408.3197014,
+    "ast_hash": "40ce56783ead41920974751f15f0346b",
+    "semantic_hash": ""
+  },
+  "libs/shell/tsconfig.json": {
+    "mtime": 1776438163.4410152,
+    "seen": 1794951408.319705,
+    "ast_hash": "d1b49c7a8ce71b9265d861ed668bddbf",
+    "semantic_hash": ""
+  },
+  "libs/shell/tsconfig.lib.json": {
+    "mtime": 1780148381.6466844,
+    "seen": 1794951408.3197086,
+    "ast_hash": "49f93dbd996680b9efbc3d232a4cbf7e",
+    "semantic_hash": ""
+  },
+  "libs/shell/tsconfig.spec.json": {
+    "mtime": 1776438163.444532,
+    "seen": 1794951408.319712,
+    "ast_hash": "af391dbe62b21693903e889ff573de2e",
+    "semantic_hash": ""
+  },
+  "libs/shell/vite.config.mts": {
+    "mtime": 1776438163.4435327,
+    "seen": 1794951408.3197155,
+    "ast_hash": "9471dff00602742a51e5d6c90c1c52a7",
+    "semantic_hash": ""
+  },
+  "libs/utils/cookies/src/index.ts": {
+    "mtime": 1784149655.091862,
+    "seen": 1794951408.3197188,
+    "ast_hash": "ba847d88541a0799fddfd6363c62f905",
+    "semantic_hash": ""
+  },
+  "nx.json": {
+    "mtime": 1776431601.9578133,
+    "seen": 1794951408.3197224,
+    "ast_hash": "5778712129e0f8756b4c7d21dad102ca",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1786109862.23611,
+    "seen": 1794951408.319726,
+    "ast_hash": "93fdb9f4808ad32dae9173d2b7845a04",
+    "semantic_hash": ""
+  },
+  "postbuild.js": {
+    "mtime": 1786109843.7134547,
+    "seen": 1794951408.3197296,
+    "ast_hash": "fe3bebc61fb816c26c317a430f93b4dd",
+    "semantic_hash": ""
+  },
+  "tsconfig.base.json": {
+    "mtime": 1794599402.520294,
+    "seen": 1794951408.319733,
+    "ast_hash": "dbbadac4e75941a9948db8af677677a2",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1786110730.2402742,
+    "seen": 1794951408.3197365,
+    "ast_hash": "e56f7a0e5768491d692adf04153aec5a",
+    "semantic_hash": ""
+  },
+  "vitest.workspace.ts": {
+    "mtime": 1776431601.9608166,
+    "seen": 1794951408.31974,
+    "ast_hash": "1747dc9e351f118a8e0b208775757bbc",
+    "semantic_hash": ""
+  },
+  ".docs/AI/AGENTS.md": {
+    "mtime": 1776429429.1072474,
+    "seen": 1794951408.3197434,
+    "ast_hash": "0d4d832ad9b211aea78946da90c0fa54",
+    "semantic_hash": ""
+  },
+  ".docs/AI/HumanLogic.md": {
+    "mtime": 1776429643.2238493,
+    "seen": 1794951408.319747,
+    "ast_hash": "a33785e275c86bdda3ea1e9e777cd20c",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1776431072.4011793,
+    "seen": 1794951408.3197505,
+    "ast_hash": "da8f41960411ebc6877b275000f04d15",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/app/app.html": {
+    "mtime": 1779806525.274058,
+    "seen": 1794951408.319754,
+    "ast_hash": "92b5943b800a66a310a32614ee6e4e97",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/src/index.html": {
+    "mtime": 1783195368.6195457,
+    "seen": 1794951408.3197575,
+    "ast_hash": "74e9e55381834f6665cc3bbbf738730b",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/app/app.html": {
+    "mtime": 1794600284.834762,
+    "seen": 1794951408.319761,
+    "ast_hash": "92b5943b800a66a310a32614ee6e4e97",
+    "semantic_hash": ""
+  },
+  "apps/super-aliens-verse-app/src/index.html": {
+    "mtime": 1794600256.9342332,
+    "seen": 1794951408.319765,
+    "ast_hash": "b1223e55fdf0aa1d5bc25512f3edfc93",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/README.md": {
+    "mtime": 1776431943.7099695,
+    "seen": 1794951408.3197687,
+    "ast_hash": "cbfef8eb2077b4632185d00d49592e0a",
+    "semantic_hash": ""
+  },
+  "libs/plugins/activation-plugin/src/lib/pages/activation/activation.component.html": {
+    "mtime": 1779556564.508788,
+    "seen": 1794951408.3197725,
+    "ast_hash": "86a1d25a914b27262d6d00c7a7124b58",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/README.md": {
+    "mtime": 1776438110.5416656,
+    "seen": 1794951408.319776,
+    "ast_hash": "cdd2e6b224968f1b5818ad07d202a455",
+    "semantic_hash": ""
+  },
+  "libs/plugins/auth-plugin/src/lib/pages/login/login.component.html": {
+    "mtime": 1779567114.662831,
+    "seen": 1794951408.3197796,
+    "ast_hash": "233e8ddba9531226e371e7333058de3b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/README.md": {
+    "mtime": 1776438040.2576191,
+    "seen": 1794951408.3197832,
+    "ast_hash": "45a66f6ddc5853168ad52364fdfec890",
+    "semantic_hash": ""
+  },
+  "libs/plugins/landing-page/src/lib/pages/landing/landing.component.html": {
+    "mtime": 1784064806.8245275,
+    "seen": 1794951408.3197868,
+    "ast_hash": "a56c1bc71b42a118b1771ffcf4733129",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/builder.component.html": {
+    "mtime": 1786061082.0095239,
+    "seen": 1794951408.3197901,
+    "ast_hash": "4f5b6d2b0982cc203cfbfcbfdf2b9d63",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/add-section-picker/add-section-picker.component.html": {
+    "mtime": 1786825613.754819,
+    "seen": 1794951408.3197937,
+    "ast_hash": "d2d9ad86cbc8f7d8ebd08f4f14c9d0f4",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/builder-canvas/builder-canvas.component.html": {
+    "mtime": 1786825552.2094681,
+    "seen": 1794951408.3197973,
+    "ast_hash": "841edf1ea75daed28e0c23496f3ae37b",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/layers-panel/layers-panel.component.html": {
+    "mtime": 1783710917.3307066,
+    "seen": 1794951408.3198009,
+    "ast_hash": "4a190b07311671fca5b969f932bcea5e",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/layout-picker/layout-picker.component.html": {
+    "mtime": 1783690799.8928168,
+    "seen": 1794951408.3198044,
+    "ast_hash": "d959dc4fd7479cd72526ec6dcb1e8ddd",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/page-config-modal/page-config-modal.component.html": {
+    "mtime": 1783716773.8203204,
+    "seen": 1794951408.319808,
+    "ast_hash": "0a98f91c3f63ee6a78f9845feefa9fd1",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/palette-manager/palette-manager.component.html": {
+    "mtime": 1787338798.7816741,
+    "seen": 1794951408.3198113,
+    "ast_hash": "c0c8850e07e3575d827267930e907fb0",
+    "semantic_hash": ""
+  },
+  "libs/plugins/website-builder/src/lib/pages/builder/components/properties-panel/properties-panel.component.html": {
+    "mtime": 1786061023.1323812,
+    "seen": 1794951408.319815,
+    "ast_hash": "ad71befcd8ee63395839db66b9f59b49",
+    "semantic_hash": ""
+  },
+  "libs/sdk/api-sdk/README.md": {
+    "mtime": 1776432301.449785,
+    "seen": 1794951408.3198185,
+    "ast_hash": "b8e6db720cc3c38cbbf214607c45caad",
+    "semantic_hash": ""
+  },
+  "libs/sdk/auth-sdk/README.md": {
+    "mtime": 1776437962.0987759,
+    "seen": 1794951408.319822,
+    "ast_hash": "5e2109bd101b669470916f54a19171cd",
+    "semantic_hash": ""
+  },
+  "libs/sdk/device-sdk/README.md": {
+    "mtime": 1776431601.9568133,
+    "seen": 1794951408.3198256,
+    "ast_hash": "dbeebf2205bc053816438a34a62e53bc",
+    "semantic_hash": ""
+  },
+  "libs/sdk/lookup-sdk/README.md": {
+    "mtime": 1776437927.9545953,
+    "seen": 1794951408.3198292,
+    "ast_hash": "163fab91ca4cb020db0ce17b25cbdd29",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/README.md": {
+    "mtime": 1776437996.1252482,
+    "seen": 1794951408.3198328,
+    "ast_hash": "14113844bacc4905fe0d323e49e78fe1",
+    "semantic_hash": ""
+  },
+  "libs/shared/ui/src/lib/components/global-public-header/global-public-header.component.html": {
+    "mtime": 1776967526.7152767,
+    "seen": 1794951408.3198364,
+    "ast_hash": "8ac453a5289c6eeaed65aefa7add1507",
+    "semantic_hash": ""
+  },
+  "libs/shell/README.md": {
+    "mtime": 1776438163.4320138,
+    "seen": 1794951408.31984,
+    "ast_hash": "e37cbe256c52477eb9128f9ae27626ee",
+    "semantic_hash": ""
+  },
+  "libs/shell/src/lib/components/erp-shell/erp-shell.component.html": {
+    "mtime": 1784991547.5521686,
+    "seen": 1794951408.3198435,
+    "ast_hash": "a21bb3e900cb6780d599dc7171198c7a",
+    "semantic_hash": ""
+  },
+  "project_map.md": {
+    "mtime": 1776372104.7146413,
+    "seen": 1794951408.319847,
+    "ast_hash": "c886846fcd0978ed103d72cbc73de201",
+    "semantic_hash": ""
+  },
+  ".docs/AI/AliensVerseLogo-DarkMode.png": {
+    "mtime": 1776433810.629549,
+    "seen": 1794951408.3198504,
+    "ast_hash": "a82b532f259a760e27a44564cae37ff1",
+    "semantic_hash": ""
+  },
+  ".docs/AI/AliensVerseLogo-LightMode.png": {
+    "mtime": 1776433803.5558832,
+    "seen": 1794951408.319854,
+    "ast_hash": "0aecadd747ccec3012bc415da881d440",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/img/arrow.png": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3198576,
+    "ast_hash": "9a6486086d09bb38cf66a57cc559ade3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/img/cross-out.svg": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.319861,
+    "ast_hash": "854158d348e3f129769c4d57a0791f15",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_asc.png": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3198645,
+    "ast_hash": "9326ad44ae4bebdedd141e7a53c2a730",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_asc_disabled.png": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.3198683,
+    "ast_hash": "d7dc10c78f23615d328581aebcd805eb",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/plugins/elementskit-lite/widgets/init/assets/img/sort_desc.png": {
+    "mtime": 1784332876.0,
+    "seen": 1794951408.319872,
+    "ast_hash": "1fc418e33fd5a687290258b23fac4e98",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/arrow.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198755,
+    "ast_hash": "7c86c6350ccea6c251815c3cb7bc97b9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/hero-shape-botton-left.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198795,
+    "ast_hash": "61e488d8440a4736d425e6cf8c51c553",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/hero-shape-botton-right.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198829,
+    "ast_hash": "634623d784580ca84d0948ab86c32f97",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/hero-shape-top-left.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198903,
+    "ast_hash": "04028a9242dd5c9a4c6d5507661c67a2",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/hero-shape-top-right.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198948,
+    "ast_hash": "e28ad712f63de20264d8588b6af51aec",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/icon-blockquote.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3198981,
+    "ast_hash": "ae39f445a224f44c8ed788ae6132b1a4",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/loader.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3199017,
+    "ast_hash": "0e11f79ee5c50d004f8d821430586d19",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/themes/builtup/assets/images/readmore-arrow.svg": {
+    "mtime": 1783344188.0,
+    "seen": 1794951408.3199053,
+    "ast_hash": "5ff105ca8a6116e2428331c79c0dc78a",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/about-us-img.png": {
+    "mtime": 1740488365.0,
+    "seen": 1794951408.319909,
+    "ast_hash": "fd6f2db52289d5326adac3c4247d2343",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/author-1.jpg": {
+    "mtime": 1740488364.0,
+    "seen": 1794951408.3199127,
+    "ast_hash": "c5f5b62a5606c5412d1136f2201f24cf",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/author-2.jpg": {
+    "mtime": 1740488364.0,
+    "seen": 1794951408.3199165,
+    "ast_hash": "cd6ae5469c5bb468385b69ea15eee91b",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/author-3.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.31992,
+    "ast_hash": "d6a8b3792704af42daa211c3643c8374",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/author-4.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.3199236,
+    "ast_hash": "855dcacea76c9897bca49fe51c126980",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/company-history-img.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.3199272,
+    "ast_hash": "4d5c5add863ad533fd8c1f59be953839",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/contact-info-img.png": {
+    "mtime": 1740488367.0,
+    "seen": 1794951408.3199308,
+    "ast_hash": "876f6237eae22e061a4601ab5dfaf4e3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/contact-us-bg.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.3199344,
+    "ast_hash": "a1de4d485376ea66c0bc2753ce3e01fb",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/cta-box-bg.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.319938,
+    "ast_hash": "092d7c2364345f1254164de3d2aee8ba",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/cta-box-img.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.3199415,
+    "ast_hash": "c12661f19b047c751e914a38982b72d6",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/favicon.png": {
+    "mtime": 1740488369.0,
+    "seen": 1794951408.319945,
+    "ast_hash": "bac5bc6940e37ce47b2d850bac426a77",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/footer-logo.svg": {
+    "mtime": 1740488370.0,
+    "seen": 1794951408.319949,
+    "ast_hash": "9b1dacea1893af672203da0ccdccae0e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/hero-bg-2.jpg": {
+    "mtime": 1740488370.0,
+    "seen": 1794951408.3199525,
+    "ast_hash": "6e0137ff07af94dd3757ef380f987c10",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/hero-bg.jpg": {
+    "mtime": 1740488371.0,
+    "seen": 1794951408.319956,
+    "ast_hash": "325598dcd9bcafd717918a13fec59ede",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/logo.svg": {
+    "mtime": 1740488378.0,
+    "seen": 1794951408.3199596,
+    "ast_hash": "ceef507c571db3d74a53ce9234b7588c",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-faqs-bg.png": {
+    "mtime": 1740488379.0,
+    "seen": 1794951408.3199632,
+    "ast_hash": "8796201feabac8a72927d477a3615eab",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-faqs-img-1.jpg": {
+    "mtime": 1740488380.0,
+    "seen": 1794951408.3199666,
+    "ast_hash": "99ccbc17bb6e22a7fdd154ae11b8d332",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-faqs-img-2.jpg": {
+    "mtime": 1740488380.0,
+    "seen": 1794951408.3199701,
+    "ast_hash": "8dbb6283cbdd3ceeca0b6bc21b56ec78",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-faqs-img-3.jpg": {
+    "mtime": 1740488381.0,
+    "seen": 1794951408.3199737,
+    "ast_hash": "0ed0f628f7b96fc625082e23371c76f0",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-faqs-img-4.jpg": {
+    "mtime": 1740488381.0,
+    "seen": 1794951408.3199773,
+    "ast_hash": "41549c2b742b155a7afec7df80357443",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-1-1.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.3199809,
+    "ast_hash": "a04c661e2fbc8b59119b9dcdd4051d82",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-1.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.3199844,
+    "ast_hash": "a04c661e2fbc8b59119b9dcdd4051d82",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-2.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.319988,
+    "ast_hash": "fdfb81aeb707eaffa86117fc37967c18",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-3.jpg": {
+    "mtime": 1740488384.0,
+    "seen": 1794951408.3199916,
+    "ast_hash": "99de082768c16cc06eee01d7dfddaff3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-4.jpg": {
+    "mtime": 1740488385.0,
+    "seen": 1794951408.3199952,
+    "ast_hash": "1328c160f13a5a38e66841affea685d4",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-5.jpg": {
+    "mtime": 1740488386.0,
+    "seen": 1794951408.3199987,
+    "ast_hash": "29aea94bf6626491e841dbfc83aadc48",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-project-6.jpg": {
+    "mtime": 1740488386.0,
+    "seen": 1794951408.3200023,
+    "ast_hash": "4878020c0a4be2f281129cd387d184bc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-projects-bg.png": {
+    "mtime": 1740488385.0,
+    "seen": 1794951408.320006,
+    "ast_hash": "131936fc2f4c971963e89bdad3b5ddbe",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/our-service-bg.png": {
+    "mtime": 1740488387.0,
+    "seen": 1794951408.3200092,
+    "ast_hash": "d67ff1fe440b9ca22426ed44a46eed22",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/page-header-bg.jpg": {
+    "mtime": 1740488387.0,
+    "seen": 1794951408.3200128,
+    "ast_hash": "83dda906d4be22b3b18452aba3352446",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-1.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.3200164,
+    "ast_hash": "0a339c44e1ed250857fd4422b3bbd388",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-2.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.32002,
+    "ast_hash": "0eb13252d4493c31544b4ace6480fe0d",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-3.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.3200235,
+    "ast_hash": "88d8073d64badb12188d4d1aaf5b27c5",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-4.jpg": {
+    "mtime": 1740488389.0,
+    "seen": 1794951408.320027,
+    "ast_hash": "9438d9aef39afa18ad5ca1fd48ff6e46",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-5.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3200307,
+    "ast_hash": "392276fc26cd6a5f2f11710736fee356",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/post-6.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3200343,
+    "ast_hash": "2839ebce7835fa050e75617cacb9bb86",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/project-gallery-1.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3200378,
+    "ast_hash": "adf55e8bca02f156d24b584caa9f6c08",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/project-gallery-2.jpg": {
+    "mtime": 1740488391.0,
+    "seen": 1794951408.3200412,
+    "ast_hash": "5be9457cabf155321f696cb1556895bc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/project-gallery-3.jpg": {
+    "mtime": 1740488392.0,
+    "seen": 1794951408.3200448,
+    "ast_hash": "abe959dd36e6aab36294ef9bed1bcf74",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/project-gallery-4.jpg": {
+    "mtime": 1740488392.0,
+    "seen": 1794951408.3200483,
+    "ast_hash": "553ed402fc269d09936ba5b8f9375314",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-1.jpg": {
+    "mtime": 1740488393.0,
+    "seen": 1794951408.320052,
+    "ast_hash": "02e0254beb16612f3e67b0af7eb14ff7",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-2.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.3200552,
+    "ast_hash": "bceac07ddc8ae9ae8ca013a694a07c19",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-3.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.320059,
+    "ast_hash": "a48156051ef335b4987a619d99e510a0",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-4.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.3200626,
+    "ast_hash": "da4914ae7626ff522d99c21e4b0b1964",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-5.jpg": {
+    "mtime": 1740488395.0,
+    "seen": 1794951408.320066,
+    "ast_hash": "5f53c793e75e2f6359a5718462812357",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-img-6.jpg": {
+    "mtime": 1740488396.0,
+    "seen": 1794951408.3200698,
+    "ast_hash": "51bd5c2b799fdc79eaebd289e77fd847",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-sidebar-cta-bg.png": {
+    "mtime": 1740488395.0,
+    "seen": 1794951408.3200734,
+    "ast_hash": "e323f4ccbb74c9c6a4a5f1a01bc94951",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/service-suitabilities-img-2.jpg": {
+    "mtime": 1740488396.0,
+    "seen": 1794951408.3200767,
+    "ast_hash": "2aabd039fac51ff1d9db6545ab276f91",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-1.jpg": {
+    "mtime": 1740488397.0,
+    "seen": 1794951408.3200998,
+    "ast_hash": "c6fe4ad480aec6838424bdc6859a879f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-2.jpg": {
+    "mtime": 1740488397.0,
+    "seen": 1794951408.3201041,
+    "ast_hash": "62abcc13b46f342512e01804aefe3c43",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-3.jpg": {
+    "mtime": 1740488398.0,
+    "seen": 1794951408.320108,
+    "ast_hash": "04a4303e5041e8d01f9a9abb6fde9ea2",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-4.jpg": {
+    "mtime": 1740488398.0,
+    "seen": 1794951408.320112,
+    "ast_hash": "b317035672862695929d197b4aab959f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-5.jpg": {
+    "mtime": 1740488399.0,
+    "seen": 1794951408.3201158,
+    "ast_hash": "7ed7951207c653fa180bf22bb86ab16e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/team-6.jpg": {
+    "mtime": 1740488399.0,
+    "seen": 1794951408.3201194,
+    "ast_hash": "8e197acd03770e6c10ca1702b7c03f3f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/video-bg.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.320123,
+    "ast_hash": "3ce9d72e5a907da27ce7374b39f07032",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/why-choose-img-1.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.3201265,
+    "ast_hash": "a53a1021059265dc0cbdcd23cf31a4db",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/why-choose-img-2.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.3201303,
+    "ast_hash": "c966decbd0f97d871fb44437a73796d9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup-template/wp-content/uploads/2024/06/why-choose-img-3.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.320134,
+    "ast_hash": "5e79d08659824daf6f7a243581b67080",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/about-us-img.png": {
+    "mtime": 1740488365.0,
+    "seen": 1794951408.3201377,
+    "ast_hash": "fd6f2db52289d5326adac3c4247d2343",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/author-1.jpg": {
+    "mtime": 1740488364.0,
+    "seen": 1794951408.3201413,
+    "ast_hash": "c5f5b62a5606c5412d1136f2201f24cf",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/author-2.jpg": {
+    "mtime": 1740488364.0,
+    "seen": 1794951408.320145,
+    "ast_hash": "cd6ae5469c5bb468385b69ea15eee91b",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/author-3.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.3201485,
+    "ast_hash": "d6a8b3792704af42daa211c3643c8374",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/author-4.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.3201523,
+    "ast_hash": "855dcacea76c9897bca49fe51c126980",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/company-history-img.jpg": {
+    "mtime": 1740488366.0,
+    "seen": 1794951408.3201559,
+    "ast_hash": "4d5c5add863ad533fd8c1f59be953839",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/contact-info-img.png": {
+    "mtime": 1740488367.0,
+    "seen": 1794951408.3201594,
+    "ast_hash": "876f6237eae22e061a4601ab5dfaf4e3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/contact-us-bg.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.3201632,
+    "ast_hash": "a1de4d485376ea66c0bc2753ce3e01fb",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/cta-box-bg.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.3201668,
+    "ast_hash": "092d7c2364345f1254164de3d2aee8ba",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/cta-box-img.png": {
+    "mtime": 1740488368.0,
+    "seen": 1794951408.3201704,
+    "ast_hash": "c12661f19b047c751e914a38982b72d6",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/favicon.png": {
+    "mtime": 1740488369.0,
+    "seen": 1794951408.320174,
+    "ast_hash": "bac5bc6940e37ce47b2d850bac426a77",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/footer-logo.svg": {
+    "mtime": 1740488370.0,
+    "seen": 1794951408.320178,
+    "ast_hash": "9b1dacea1893af672203da0ccdccae0e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/hero-bg-2.jpg": {
+    "mtime": 1740488370.0,
+    "seen": 1794951408.3201816,
+    "ast_hash": "6e0137ff07af94dd3757ef380f987c10",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/hero-bg.jpg": {
+    "mtime": 1740488371.0,
+    "seen": 1794951408.3201854,
+    "ast_hash": "325598dcd9bcafd717918a13fec59ede",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/logo.svg": {
+    "mtime": 1740488378.0,
+    "seen": 1794951408.320189,
+    "ast_hash": "ceef507c571db3d74a53ce9234b7588c",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-faqs-bg.png": {
+    "mtime": 1740488379.0,
+    "seen": 1794951408.3201926,
+    "ast_hash": "8796201feabac8a72927d477a3615eab",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-faqs-img-1.jpg": {
+    "mtime": 1740488380.0,
+    "seen": 1794951408.3201962,
+    "ast_hash": "99ccbc17bb6e22a7fdd154ae11b8d332",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-faqs-img-2.jpg": {
+    "mtime": 1740488380.0,
+    "seen": 1794951408.3201997,
+    "ast_hash": "8dbb6283cbdd3ceeca0b6bc21b56ec78",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-faqs-img-3.jpg": {
+    "mtime": 1740488381.0,
+    "seen": 1794951408.3202033,
+    "ast_hash": "0ed0f628f7b96fc625082e23371c76f0",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-faqs-img-4.jpg": {
+    "mtime": 1740488381.0,
+    "seen": 1794951408.3202066,
+    "ast_hash": "41549c2b742b155a7afec7df80357443",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-1-1.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.3202102,
+    "ast_hash": "a04c661e2fbc8b59119b9dcdd4051d82",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-1.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.320214,
+    "ast_hash": "a04c661e2fbc8b59119b9dcdd4051d82",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-2.jpg": {
+    "mtime": 1740488383.0,
+    "seen": 1794951408.3202176,
+    "ast_hash": "fdfb81aeb707eaffa86117fc37967c18",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-3.jpg": {
+    "mtime": 1740488384.0,
+    "seen": 1794951408.3202212,
+    "ast_hash": "99de082768c16cc06eee01d7dfddaff3",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-4.jpg": {
+    "mtime": 1740488385.0,
+    "seen": 1794951408.320225,
+    "ast_hash": "1328c160f13a5a38e66841affea685d4",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-5.jpg": {
+    "mtime": 1740488386.0,
+    "seen": 1794951408.3202286,
+    "ast_hash": "29aea94bf6626491e841dbfc83aadc48",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-project-6.jpg": {
+    "mtime": 1740488386.0,
+    "seen": 1794951408.3202322,
+    "ast_hash": "4878020c0a4be2f281129cd387d184bc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-projects-bg.png": {
+    "mtime": 1740488385.0,
+    "seen": 1794951408.3202357,
+    "ast_hash": "131936fc2f4c971963e89bdad3b5ddbe",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/our-service-bg.png": {
+    "mtime": 1740488387.0,
+    "seen": 1794951408.3202393,
+    "ast_hash": "d67ff1fe440b9ca22426ed44a46eed22",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/page-header-bg.jpg": {
+    "mtime": 1740488387.0,
+    "seen": 1794951408.3202426,
+    "ast_hash": "83dda906d4be22b3b18452aba3352446",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-1.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.3202462,
+    "ast_hash": "0a339c44e1ed250857fd4422b3bbd388",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-2.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.3202498,
+    "ast_hash": "0eb13252d4493c31544b4ace6480fe0d",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-3.jpg": {
+    "mtime": 1740488388.0,
+    "seen": 1794951408.3202531,
+    "ast_hash": "88d8073d64badb12188d4d1aaf5b27c5",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-4.jpg": {
+    "mtime": 1740488389.0,
+    "seen": 1794951408.3202567,
+    "ast_hash": "9438d9aef39afa18ad5ca1fd48ff6e46",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-5.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3202603,
+    "ast_hash": "392276fc26cd6a5f2f11710736fee356",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/post-6.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3202639,
+    "ast_hash": "2839ebce7835fa050e75617cacb9bb86",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/project-gallery-1.jpg": {
+    "mtime": 1740488390.0,
+    "seen": 1794951408.3202674,
+    "ast_hash": "adf55e8bca02f156d24b584caa9f6c08",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/project-gallery-2.jpg": {
+    "mtime": 1740488391.0,
+    "seen": 1794951408.320271,
+    "ast_hash": "5be9457cabf155321f696cb1556895bc",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/project-gallery-3.jpg": {
+    "mtime": 1740488392.0,
+    "seen": 1794951408.3202746,
+    "ast_hash": "abe959dd36e6aab36294ef9bed1bcf74",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/project-gallery-4.jpg": {
+    "mtime": 1740488392.0,
+    "seen": 1794951408.3202782,
+    "ast_hash": "553ed402fc269d09936ba5b8f9375314",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-1.jpg": {
+    "mtime": 1740488393.0,
+    "seen": 1794951408.3202815,
+    "ast_hash": "02e0254beb16612f3e67b0af7eb14ff7",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-2.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.320285,
+    "ast_hash": "bceac07ddc8ae9ae8ca013a694a07c19",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-3.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.3202891,
+    "ast_hash": "a48156051ef335b4987a619d99e510a0",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-4.jpg": {
+    "mtime": 1740488394.0,
+    "seen": 1794951408.3202927,
+    "ast_hash": "da4914ae7626ff522d99c21e4b0b1964",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-5.jpg": {
+    "mtime": 1740488395.0,
+    "seen": 1794951408.3202963,
+    "ast_hash": "5f53c793e75e2f6359a5718462812357",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-img-6.jpg": {
+    "mtime": 1740488396.0,
+    "seen": 1794951408.3202999,
+    "ast_hash": "51bd5c2b799fdc79eaebd289e77fd847",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-sidebar-cta-bg.png": {
+    "mtime": 1740488395.0,
+    "seen": 1794951408.3203037,
+    "ast_hash": "e323f4ccbb74c9c6a4a5f1a01bc94951",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/service-suitabilities-img-2.jpg": {
+    "mtime": 1740488396.0,
+    "seen": 1794951408.3203073,
+    "ast_hash": "2aabd039fac51ff1d9db6545ab276f91",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-1.jpg": {
+    "mtime": 1740488397.0,
+    "seen": 1794951408.3203108,
+    "ast_hash": "c6fe4ad480aec6838424bdc6859a879f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-2.jpg": {
+    "mtime": 1740488397.0,
+    "seen": 1794951408.3203144,
+    "ast_hash": "62abcc13b46f342512e01804aefe3c43",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-3.jpg": {
+    "mtime": 1740488398.0,
+    "seen": 1794951408.3203177,
+    "ast_hash": "04a4303e5041e8d01f9a9abb6fde9ea2",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-4.jpg": {
+    "mtime": 1740488398.0,
+    "seen": 1794951408.3203216,
+    "ast_hash": "b317035672862695929d197b4aab959f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-5.jpg": {
+    "mtime": 1740488399.0,
+    "seen": 1794951408.3203251,
+    "ast_hash": "7ed7951207c653fa180bf22bb86ab16e",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/team-6.jpg": {
+    "mtime": 1740488399.0,
+    "seen": 1794951408.320329,
+    "ast_hash": "8e197acd03770e6c10ca1702b7c03f3f",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/video-bg.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.3203323,
+    "ast_hash": "3ce9d72e5a907da27ce7374b39f07032",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/why-choose-img-1.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.3203359,
+    "ast_hash": "a53a1021059265dc0cbdcd23cf31a4db",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/why-choose-img-2.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.3203394,
+    "ast_hash": "c966decbd0f97d871fb44437a73796d9",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/builtup/why-choose-img-3.jpg": {
+    "mtime": 1740488401.0,
+    "seen": 1794951408.320343,
+    "ast_hash": "5e79d08659824daf6f7a243581b67080",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/logos/logo-dark.png": {
+    "mtime": 1776433810.629549,
+    "seen": 1794951408.3203466,
+    "ast_hash": "a82b532f259a760e27a44564cae37ff1",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/assets/logos/logo-light.png": {
+    "mtime": 1776433803.5558832,
+    "seen": 1794951408.3203502,
+    "ast_hash": "0aecadd747ccec3012bc415da881d440",
+    "semantic_hash": ""
+  },
+  "apps/aliens-verse-app/public/background.png": {
+    "mtime": 1776432117.6288753,
+    "seen": 1794951408.3203537,
+    "ast_hash": "70d4f5c42594da6fcc65e7ee85ecc58d",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1784157494.8170383,
+    "seen": 1794951408.3203573,
+    "ast_hash": "1168e090533ba59d8500fde973078ba3",
+    "semantic_hash": ""
+  }
+}
