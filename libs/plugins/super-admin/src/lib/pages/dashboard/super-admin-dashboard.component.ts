@@ -146,7 +146,7 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
                 [ngModel]="statusFilter()"
                 (ngModelChange)="statusFilter.set($event)"
               >
-                <option value="all">كل الشركات ({{ d.companiesHealth.length }})</option>
+                <option value="all">كل الشركات ({{ d.companiesHealth?.length ?? 0 }})</option>
                 <option value="incomplete">شركات بها نواقص تحتاج إصلاح</option>
                 <option value="healthy">شركات مكتملة الجاهزية (100%)</option>
               </select>
@@ -180,13 +180,13 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
                   </div>
                 </div>
 
-                @if (comp.missingRequirements.length === 0) {
+                @if ((comp.missingRequirements?.length ?? 0) === 0) {
                   <div class="sa-ok-banner">
                     ✅ جميع البيانات التأسيسية والمخازن والأوبجيكتس والاشتراك مكتملة (10/10)
                   </div>
                 } @else {
                   <div class="sa-missing-box">
-                    <div class="sa-missing-title">⚠️ النواقص المكتشفة في قاعدة البيانات ({{ comp.missingRequirements.length }}):</div>
+                    <div class="sa-missing-title">⚠️ النواقص المكتشفة في قاعدة البيانات ({{ comp.missingRequirements?.length ?? 0 }}):</div>
                     <div class="sa-missing-tags">
                       @for (m of comp.missingRequirements; track m) {
                         <span class="sa-missing-tag">{{ m }}</span>
@@ -298,7 +298,7 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
                 </div>
               </div>
 
-              @if (h.issues.length > 0) {
+              @if ((h.issues?.length ?? 0) > 0) {
                 <h4 style="margin: 16px 0 8px;">تفاصيل الملاحظات وكيفية معالجتها:</h4>
                 <div class="sa-issues-list">
                   @for (iss of h.issues; track iss.code) {
@@ -335,38 +335,39 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
     </div>
   `,
   styles: [`
-    .sa-page { padding: 20px; color: var(--text-primary, #f1f5f9); }
+    .sa-page { padding: 20px; color: var(--text-primary); }
     .sa-page-header {
       display: flex; align-items: flex-start; justify-content: space-between;
       flex-wrap: wrap; gap: 16px; margin-bottom: 18px;
     }
     .sa-super-badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16); color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em; margin-bottom: 6px;
+      display: inline-block; padding: 3px 10px; border-radius: 4px;
+      background: var(--brand-primary-tint); color: var(--brand-primary);
+      border: 1px solid var(--brand-bracket);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 6px;
     }
-    .sa-page-title { margin: 0 0 6px 0; font-size: 1.55rem; font-weight: 800; }
-    .sa-page-subtitle { margin: 0; color: var(--text-secondary, #94a3b8); font-size: 0.92rem; max-width: 760px; }
+    .sa-page-title { margin: 0 0 6px 0; font-size: 1.55rem; font-weight: 800; color: var(--text-primary); }
+    .sa-page-subtitle { margin: 0; color: var(--text-secondary); font-size: 0.92rem; max-width: 760px; }
     .sa-header-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
     .sa-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
-      cursor: pointer; border: none; text-decoration: none; transition: all 0.2s;
+      padding: 10px 16px; border-radius: 6px; font-size: 0.88rem; font-weight: 700;
+      cursor: pointer; border: none; text-decoration: none; transition: all 0.15s;
     }
-    .sa-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .sa-btn-primary { background: linear-gradient(135deg, #6366f1, #4f46e5); color: #fff; }
-    .sa-btn-secondary { background: linear-gradient(135deg, #0ea5e9, #0284c7); color: #fff; }
-    .sa-btn-repair { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+    .sa-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .sa-btn-primary { background: var(--brand-primary); color: var(--brand-on-primary); }
+    .sa-btn-primary:hover:not(:disabled) { background: var(--brand-primary-hover); }
+    .sa-btn-secondary { background: var(--surface-subtle); color: var(--text-primary); border: 1px solid var(--border-subtle); }
+    .sa-btn-repair { background: var(--status-success); color: var(--brand-on-primary); }
     .sa-btn-outline {
-      background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #f1f5f9);
-      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: var(--surface-card); color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
     }
     .sa-btn-outline-sm {
-      padding: 7px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
-      background: rgba(255, 255, 255, 0.05); color: var(--text-primary, #f1f5f9);
-      border: 1px solid rgba(148, 163, 184, 0.25); cursor: pointer;
+      padding: 7px 12px; border-radius: 6px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface-card); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); cursor: pointer;
     }
 
     .sa-kpi-grid {
@@ -374,13 +375,13 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
       gap: 14px; margin-bottom: 20px;
     }
     .sa-kpi-card {
-      background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 14px; padding: 16px;
+      background: var(--surface-card); border: 1px solid var(--border-subtle);
+      border-radius: 4px; padding: 16px; box-shadow: var(--shadow-card);
     }
-    .sa-kpi-label { font-size: 0.82rem; color: #94a3b8; font-weight: 600; }
-    .sa-kpi-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0; color: #f8fafc; }
-    .sa-kpi-foot { font-size: 0.78rem; color: #34d399; }
-    .sa-kpi-foot.warn-text { color: #fbbf24; }
+    .sa-kpi-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
+    .sa-kpi-value { font-size: 1.75rem; font-weight: 800; margin: 6px 0; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+    .sa-kpi-foot { font-size: 0.78rem; color: var(--status-success); }
+    .sa-kpi-foot.warn-text { color: var(--status-warning); }
 
     .sa-quick-nav-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -388,32 +389,32 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
     }
     .sa-nav-card {
       text-decoration: none; color: inherit;
-      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px; padding: 16px; transition: transform 0.15s, border-color 0.2s;
+      background: var(--surface-card); border: 1px solid var(--border-subtle);
+      border-radius: 4px; padding: 16px; transition: transform 0.15s, border-color 0.15s;
     }
-    .sa-nav-card:hover { transform: translateY(-2px); border-color: #6366f1; }
+    .sa-nav-card:hover { transform: translateY(-2px); border-color: var(--brand-primary); }
     .sa-nav-card.highlight {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(16, 185, 129, 0.1));
-      border-color: rgba(99, 102, 241, 0.45);
+      background: var(--brand-primary-tint);
+      border-color: var(--brand-bracket);
     }
-    .sa-nav-card-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; color: #f8fafc; }
-    .sa-nav-card p { margin: 0; font-size: 0.82rem; color: #94a3b8; line-height: 1.5; }
+    .sa-nav-card-title { font-weight: 800; font-size: 0.96rem; margin-bottom: 6px; color: var(--text-primary); }
+    .sa-nav-card p { margin: 0; font-size: 0.82rem; color: var(--text-secondary); line-height: 1.5; }
 
     .sa-section-card {
-      background: rgba(15, 23, 42, 0.65); border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 16px; padding: 20px;
+      background: var(--surface-card); border: 1px solid var(--border-subtle);
+      border-radius: 4px; padding: 20px;
     }
     .sa-section-header {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
     }
-    .sa-section-title { margin: 0 0 4px 0; font-size: 1.2rem; font-weight: 800; }
-    .sa-section-desc { margin: 0; font-size: 0.85rem; color: #94a3b8; }
+    .sa-section-title { margin: 0 0 4px 0; font-size: 1.2rem; font-weight: 800; color: var(--text-primary); }
+    .sa-section-desc { margin: 0; font-size: 0.85rem; color: var(--text-secondary); }
     .sa-filter-bar { display: flex; gap: 10px; flex-wrap: wrap; }
     .sa-input, .sa-select {
-      padding: 8px 12px; border-radius: 10px;
-      background: rgba(30, 41, 59, 0.9); color: #f8fafc;
-      border: 1px solid rgba(148, 163, 184, 0.3); font-size: 0.86rem;
+      padding: 8px 12px; border-radius: 4px;
+      background: var(--surface-input); color: var(--text-primary);
+      border: 1px solid var(--border-subtle); font-size: 0.86rem;
     }
 
     .sa-radar-grid {
@@ -421,72 +422,76 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
       gap: 16px;
     }
     .sa-radar-card {
-      background: rgba(30, 41, 59, 0.65); border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      background: var(--surface-card); border: 1px solid var(--border-subtle);
+      border-radius: 6px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .sa-radar-card.healthy { border-right: 4px solid #10b981; }
-    .sa-radar-card.incomplete { border-right: 4px solid #f59e0b; }
+    .sa-radar-card.healthy { border-inline-start: 4px solid var(--status-success); }
+    .sa-radar-card.incomplete { border-inline-start: 4px solid var(--status-warning); }
     .sa-radar-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
     .sa-radar-name-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .sa-radar-name { font-size: 1.05rem; font-weight: 800; color: #f8fafc; }
+    .sa-radar-name { font-size: 1.05rem; font-weight: 800; color: var(--text-primary); }
     .sa-tag-template {
       font-size: 0.72rem; padding: 2px 8px; border-radius: 999px;
-      background: rgba(99, 102, 241, 0.2); color: #a5b4fc;
+      background: var(--brand-primary-tint); color: var(--brand-primary);
+      border: 1px solid var(--border-subtle);
     }
-    .sa-radar-slug { font-family: monospace; font-size: 0.78rem; color: #94a3b8; }
+    .sa-radar-slug { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); }
     .sa-score-circle {
       min-width: 52px; height: 52px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.9rem;
+      font-weight: 800; font-size: 0.9rem; font-variant-numeric: tabular-nums;
     }
-    .sa-score-circle.good { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 2px solid #10b981; }
-    .sa-score-circle.warn { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 2px solid #f59e0b; }
-    .sa-score-circle.bad { background: rgba(239, 68, 68, 0.18); color: #f87171; border: 2px solid #ef4444; }
+    .sa-score-circle.good { background: var(--status-success-bg); color: var(--status-success); border: 2px solid var(--status-success); }
+    .sa-score-circle.warn { background: var(--status-warning-bg); color: var(--status-warning); border: 2px solid var(--status-warning); }
+    .sa-score-circle.bad { background: var(--status-danger-bg); color: var(--status-danger); border: 2px solid var(--status-danger); }
 
     .sa-ok-banner {
-      padding: 10px 12px; border-radius: 10px;
-      background: rgba(16, 185, 129, 0.1); color: #34d399;
+      padding: 10px 12px; border-radius: 6px;
+      background: var(--status-success-bg); color: var(--status-success);
       font-size: 0.83rem; font-weight: 600;
     }
     .sa-missing-box {
-      padding: 10px 12px; border-radius: 10px;
-      background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 10px 12px; border-radius: 6px;
+      background: var(--status-warning-bg); border: 1px solid var(--border-subtle);
     }
-    .sa-missing-title { font-size: 0.8rem; font-weight: 700; color: #fbbf24; margin-bottom: 6px; }
+    .sa-missing-title { font-size: 0.8rem; font-weight: 700; color: var(--status-warning); margin-bottom: 6px; }
     .sa-missing-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .sa-missing-tag {
-      font-size: 0.75rem; padding: 2px 8px; border-radius: 6px;
-      background: rgba(239, 68, 68, 0.18); color: #fca5a5;
+      font-size: 0.75rem; padding: 2px 8px; border-radius: 4px;
+      background: var(--status-danger-bg); color: var(--status-danger);
     }
     .sa-radar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .sa-loading-box {
-      padding: 40px; text-align: center; border-radius: 14px;
-      background: rgba(30, 41, 59, 0.5); color: #94a3b8; font-weight: 600;
+      padding: 40px; text-align: center; border-radius: 6px;
+      background: var(--surface-subtle); color: var(--text-secondary);
+      border: 1px solid var(--border-subtle); font-weight: 600;
     }
 
     /* Modal */
     .sa-modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      position: fixed; inset: 0; background: var(--surface-backdrop, rgba(2, 6, 23, 0.72));
       z-index: 9000; display: flex; align-items: center; justify-content: center; padding: 16px;
     }
     .sa-modal {
-      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.28);
-      border-radius: 16px; max-width: 780px; width: 100%; max-height: 90vh;
+      background: var(--surface-card); color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px; max-width: 780px; width: 100%; max-height: 90vh;
       display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: var(--shadow-lg, var(--shadow-card));
     }
     .sa-modal-header {
-      padding: 16px 20px; border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 16px 20px; border-bottom: 1px solid var(--border-subtle);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .sa-modal-header h3 { margin: 0; font-size: 1.1rem; }
-    .sa-modal-sub { margin: 4px 0 0 0; font-size: 0.84rem; color: #34d399; }
+    .sa-modal-header h3 { margin: 0; font-size: 1.1rem; color: var(--text-primary); }
+    .sa-modal-sub { margin: 4px 0 0 0; font-size: 0.84rem; color: var(--status-success); }
     .sa-close-btn {
-      background: transparent; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;
+      background: transparent; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer;
     }
     .sa-modal-body { padding: 18px 20px; overflow-y: auto; }
     .sa-modal-footer {
-      padding: 14px 20px; border-top: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 14px 20px; border-top: 1px solid var(--border-subtle);
       display: flex; justify-content: flex-end; gap: 10px;
     }
     .sa-checklist-grid {
@@ -494,30 +499,31 @@ import { SaHintBannerComponent } from '../../components/hint-banner/hint-banner.
     }
     .sa-check-item {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; border-radius: 10px;
-      background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.25);
-      font-size: 0.84rem;
+      padding: 10px 12px; border-radius: 6px;
+      background: var(--status-danger-bg); border: 1px solid var(--border-subtle);
+      color: var(--text-primary); font-size: 0.84rem;
     }
     .sa-check-item.ok {
-      background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.25);
+      background: var(--status-success-bg); border-color: var(--border-subtle);
     }
     .sa-repair-log {
-      padding: 12px 14px; border-radius: 10px; margin-bottom: 14px;
-      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35);
-      font-size: 0.85rem; color: #d1fae5;
+      padding: 12px 14px; border-radius: 6px; margin-bottom: 14px;
+      background: var(--status-success-bg); border: 1px solid var(--border-subtle);
+      font-size: 0.85rem; color: var(--text-primary);
     }
-    .sa-repair-log ul { margin: 6px 0 0 0; padding-right: 18px; }
+    .sa-repair-log ul { margin: 6px 0 0 0; padding-inline-start: 18px; }
     .sa-issues-list { display: flex; flex-direction: column; gap: 8px; }
     .sa-issue-row {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 10px 12px; border-radius: 10px; background: rgba(30, 41, 59, 0.8);
-      border-right: 4px solid #f59e0b; font-size: 0.84rem;
+      padding: 10px 12px; border-radius: 6px; background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      border-inline-start: 4px solid var(--status-warning); font-size: 0.84rem; color: var(--text-primary);
     }
-    .sa-issue-row[data-sev='critical'] { border-right-color: #ef4444; }
-    .sa-issue-row p { margin: 4px 0 0 0; color: #94a3b8; font-size: 0.8rem; }
+    .sa-issue-row[data-sev='critical'] { border-inline-start-color: var(--status-danger); }
+    .sa-issue-row p { margin: 4px 0 0 0; color: var(--text-secondary); font-size: 0.8rem; }
     .sa-auto-badge {
-      padding: 3px 8px; border-radius: 6px; font-size: 0.74rem;
-      background: rgba(16, 185, 129, 0.2); color: #34d399; white-space: nowrap;
+      padding: 3px 8px; border-radius: 4px; font-size: 0.74rem;
+      background: var(--status-success-bg); color: var(--status-success); white-space: nowrap;
     }
   `]
 })

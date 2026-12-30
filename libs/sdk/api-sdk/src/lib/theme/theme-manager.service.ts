@@ -17,14 +17,42 @@ export class ThemeManagerService {
   }
 
   /**
+   * Computes WCAG-AA compliant foreground ink (#03050a or #ffffff) for any tenant brand hex.
+   */
+  computeWcagOnColor(hex: string): string {
+    const clean = (hex || '').replace('#', '').trim();
+    const full = clean.length === 3
+      ? clean.split('').map((c) => c + c).join('')
+      : clean;
+    if (!/^[0-9a-fA-F]{6}$/.test(full)) {
+      return '#ffffff';
+    }
+    const r = parseInt(full.slice(0, 2), 16) / 255;
+    const g = parseInt(full.slice(2, 4), 16) / 255;
+    const b = parseInt(full.slice(4, 6), 16) / 255;
+    const toLinear = (c: number) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+    const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+    return luminance > 0.184 ? '#03050a' : '#ffffff';
+  }
+
+  /**
+   * Applies a single tenant brand primary hex to the ERP semantic tokens with automatic WCAG contrast.
+   */
+  applyTenantBrandColor(primaryHex: string | null | undefined): void {
+    if (!primaryHex || !isPlatformBrowser(this.platformId)) return;
+    const trimmed = primaryHex.trim();
+    if (!/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(trimmed)) return;
+    const root = this.document.documentElement;
+    root.style.setProperty('--brand-primary', trimmed);
+    root.style.setProperty('--brand-on-primary', this.computeWcagOnColor(trimmed));
+  }
+
+  /**
    * Checks if the active theme is AliensVerse Tech.
-   * Canvas starfield is restricted to AliensVerse Tech in Dark Mode only.
+   * Disabled by default per DESIGN.md v2.0 (no animated starfields inside ERP workspaces).
    */
   isAliensTechDarkTheme(): boolean {
-    if (!this.activeThemeJson) return true; // Default theme is AliensVerse Tech
-    const name = String(this.activeThemeJson.name || '').toLowerCase();
-    const code = String(this.activeThemeJson.code || '').toLowerCase();
-    return name.includes('aliens') || code.includes('aliens') || code === 'pal_tech' || code === 'aliens_tech_dark';
+    return false;
   }
 
   /**
@@ -100,28 +128,25 @@ export class ThemeManagerService {
   private injectDefaultAliases(): void {
     const root = this.document.documentElement;
     const aliases: Record<string, string> = {
-      // ── AliensVerse / Standard Landing Page Aliases ──
-      '--bg-primary': 'var(--av-bg-default, #0f172a)',
-      '--bg-secondary': 'var(--av-bg-surface, #1e293b)',
-      '--bg-card': 'var(--av-bg-card, #1e293b)',
-      '--bg-card-hover': 'var(--av-bg-surface, #334155)',
-      '--border': 'var(--av-border-default, rgba(255, 255, 255, 0.1))',
-      '--text-primary': 'var(--av-text-primary, #ffffff)',
-      '--text-secondary': 'var(--av-text-secondary, #94a3b8)',
-      '--text-muted': 'var(--av-text-muted, #64748b)',
-      '--accent': 'var(--av-color-accent, #3b82f6)',
-      '--accent-2': 'var(--av-color-secondary, #ec4899)',
-      '--navbar-bg': 'var(--av-bg-surface, rgba(15, 23, 42, 0.8))',
-      '--navbar-border': 'var(--av-border-default, rgba(255, 255, 255, 0.1))',
-      '--shadow': 'var(--av-shadow-md, 0 4px 6px -1px rgba(0, 0, 0, 0.1))',
-      '--shadow-lg': 'var(--av-shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1))',
-      '--footer-bg': 'var(--av-bg-dark, #0b0f19)',
-      '--footer-text': 'var(--av-text-secondary, #94a3b8)',
+      // ── Clean Enterprise Semantic Aliases (Zero AI Neon Gradients & Zero Self-Referencing Cycles) ──
+      '--bg-primary': 'var(--surface-page, #eef2f7)',
+      '--bg-secondary': 'var(--surface-subtle, #f4f6fa)',
+      '--bg-card': 'var(--surface-card, #ffffff)',
+      '--bg-card-hover': 'var(--surface-subtle, #f4f6fa)',
+      '--border': 'var(--border-subtle, #cbd5e1)',
+      '--accent': 'var(--brand-primary, #0369a1)',
+      '--accent-2': 'var(--brand-primary-hover, #075985)',
+      '--navbar-bg': 'var(--surface-card, #ffffff)',
+      '--navbar-border': 'var(--border-subtle, #cbd5e1)',
+      '--shadow': 'var(--shadow-card, 0 2px 12px rgba(9, 13, 22, 0.05))',
+      '--shadow-lg': 'var(--shadow-card, 0 8px 28px rgba(0, 0, 0, 0.12))',
+      '--footer-bg': 'var(--surface-card, #090e1a)',
+      '--footer-text': 'var(--text-secondary, #8b9bb4)',
 
-      // ── Dynamic Gradients ──
-      '--primary-gradient': 'var(--av-primary-gradient, linear-gradient(135deg, var(--av-color-primary) 0%, var(--av-color-secondary) 100%))',
-      '--accent-gradient': 'var(--av-accent-gradient, linear-gradient(135deg, var(--av-color-accent) 0%, var(--av-color-primary) 100%))',
-      '--hero-gradient': 'var(--av-hero-gradient, radial-gradient(ellipse at top, var(--av-bg-surface) 0%, var(--av-bg-default) 100%))',
+      // ── Clean Solid Enterprise Fallbacks (Retiring Legacy Neon Gradients) ──
+      '--primary-gradient': 'var(--brand-primary, #0369a1)',
+      '--accent-gradient': 'var(--brand-primary, #0369a1)',
+      '--hero-gradient': 'var(--surface-page, #eef2f7)',
 
       // ── BuiltUp Construction Template Aliases ──
       '--primary-color': 'var(--av-color-primary, #12223B)',

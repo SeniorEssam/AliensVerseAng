@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 132" fill="none" role="img" aria-label="AliensVerse Mark">
+  <!-- Minimalist geometric alien head emblem (matches AliensVerse brand identity) -->
+  <path
+    d="M60 8C34.5 8 18 26.5 18 51.5C18 73.5 41.5 96.5 55.5 103.5C58.4 104.9 61.6 104.9 64.5 103.5C78.5 96.5 102 73.5 102 51.5C102 26.5 85.5 8 60 8ZM44.5 72.5C32.5 70.5 26 57.5 28.5 47.5C29 45.5 31 44.5 33 45C46 48.5 54 57.5 54 68.5C54 71.5 49.5 73.3 44.5 72.5ZM75.5 72.5C70.5 73.3 66 71.5 66 68.5C66 57.5 74 48.5 87 45C89 44.5 91 45.5 91.5 47.5C94 57.5 87.5 70.5 75.5 72.5Z"
+    fill="currentColor"
+  />
+  <!-- Center circuit stem -->
+  <rect x="57" y="101" width="6" height="25" rx="2" fill="currentColor" />
+  <!-- Left circuit branches -->
+  <path d="M27 89V107L44 121V126" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M44 103V126" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+  <circle cx="27" cy="87" r="6.5" fill="currentColor" />
+  <circle cx="44" cy="102" r="6" fill="currentColor" />
+  <!-- Right circuit branches -->
+  <path d="M93 89V107L76 121V126" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M76 103V126" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" />
+  <circle cx="93" cy="87" r="6.5" fill="currentColor" />
+  <circle cx="76" cy="102" r="6" fill="currentColor" />
+</svg>

@@ -12,53 +12,27 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  // ── Light mode palette (Human-Crafted Enterprise Slate — Zero AI Gradients) ──
-  --bg:               #f8fafc;
-  --sidebar-bg:       #ffffff;
-  --sidebar-border:   #e2e8f0;
-  --topbar-bg:        #ffffff;
-  --topbar-border:    #e2e8f0;
-  --text-primary:     #0f172a;
-  --text-secondary:   #475569;
-  --text-muted:       #64748b;
-  --accent:           #2563eb;
-  --accent-end:       #1d4ed8;
-  --accent-shadow:    rgba(37, 99, 235, 0.16);
-  --nav-hover:        rgba(37, 99, 235, 0.08);
-  --nav-active-bg:    #2563eb;
-  --nav-text:         #475569;
-  --nav-text-hover:   #0f172a;
-  --card-bg:          #ffffff;
-  --card-border:      #e2e8f0;
-  --dropdown-bg:      #ffffff;
-  --dropdown-shadow:  0 10px 30px rgba(15, 23, 42, 0.1);
-  --icon-color:       #475569;
-  --icon-hover:       #0f172a;
+  // ── Semantic theme palette (inherits :root & html.dark from tokens.scss) ──
+  --bg:               var(--surface-page);
+  --sidebar-bg:       var(--surface-card);
+  --sidebar-border:   var(--border-subtle);
+  --topbar-bg:        var(--surface-card);
+  --topbar-border:    var(--border-subtle);
+  --accent:           var(--brand-primary);
+  --accent-end:       var(--brand-primary-hover);
+  --accent-shadow:    var(--brand-primary-tint);
+  --nav-hover:        var(--brand-primary-tint);
+  --nav-active-bg:    var(--brand-primary);
+  --nav-text:         var(--text-secondary);
+  --nav-text-hover:   var(--text-primary);
+  --card-bg:          var(--surface-card);
+  --card-border:      var(--border-subtle);
+  --dropdown-bg:      var(--surface-card);
+  --dropdown-shadow:  var(--shadow-card);
+  --icon-color:       var(--text-secondary);
+  --icon-hover:       var(--brand-primary);
 
   display: block;
-}
-
-// ── Dark mode (Clean Neutral Slate — Zero Neon/Purple AI Slop) ───────────────
-:host-context([data-theme="dark"]),
-.erp-root[data-theme="dark"] {
-  --bg:               #0b0f17;
-  --sidebar-bg:       #111827;
-  --sidebar-border:   #1f2937;
-  --topbar-bg:        #111827;
-  --topbar-border:    #1f2937;
-  --text-primary:     #f8fafc;
-  --text-secondary:   #94a3b8;
-  --text-muted:       #64748b;
-  --nav-hover:        rgba(37, 99, 235, 0.14);
-  --nav-active-bg:    #2563eb;
-  --nav-text:         #94a3b8;
-  --nav-text-hover:   #f8fafc;
-  --card-bg:          #111827;
-  --card-border:      #1f2937;
-  --dropdown-bg:      #111827;
-  --dropdown-shadow:  0 12px 32px rgba(0, 0, 0, 0.45);
-  --icon-color:       #94a3b8;
-  --icon-hover:       #f8fafc;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -322,6 +296,11 @@
     border-color: var(--accent);
     transform: translateY(-1px);
   }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -352,6 +331,11 @@
     background: var(--nav-hover);
     color: var(--accent);
     border-color: var(--accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
   }
 }
 
@@ -397,6 +381,16 @@
   height: 1px;
   background: var(--sidebar-border);
   margin: 0;
+}
+
+.ctx-error {
+  margin: 8px 12px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+  border: 1px solid var(--status-danger);
 }
 
 .ctx-scroll {
@@ -447,7 +441,7 @@
 
   &.active {
     background: var(--nav-active-bg);
-    color: #fff;
+    color: var(--brand-on-primary);
   }
 
   &:disabled {
@@ -464,13 +458,13 @@
   padding: 10px 14px;
   border: none;
   background: transparent;
-  color: #ef4444;
+  color: var(--status-danger);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: background 0.15s ease;
 
-  &:hover { background: rgba(239, 68, 68, 0.07); }
+  &:hover { background: var(--status-danger-bg); }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

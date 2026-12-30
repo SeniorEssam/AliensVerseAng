@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@400;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import '../../../libs/shared/ui/src/lib/styles/tokens.scss';
 
 @tailwind base;
 @tailwind components;
@@ -17,14 +18,17 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-arabic);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html.dark body {
-  background-color: #080710;
-  color: #f0eeff;
+select,
+select option {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
 }
 
 ::-webkit-scrollbar {
@@ -37,6 +41,12 @@ html.dark body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(99, 102, 241, 0.4);
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
   border-radius: 3px;
 }

@@ -41,6 +41,7 @@ export const AR_EG: Record<string, string> = {
 
   // ERP Shell & Dashboard
   dashboard: 'الرئيسية',
+  notifications: 'الإشعارات',
   switchContext: 'تغيير الفرع واللغة',
   workspaceOverview: 'ملخص شغلك',
   signedInAs: 'داخل بحساب',

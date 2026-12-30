@@ -103,12 +103,11 @@ import { SuperAdminService } from '../../services/super-admin.service';
     }
 
     .sa-guide-card {
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(16, 185, 129, 0.06) 100%);
-      border: 1px solid rgba(99, 102, 241, 0.28);
-      border-radius: 14px;
+      background: var(--surface-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
       padding: 14px 18px;
       margin-bottom: 20px;
-      transition: all 0.2s ease;
     }
     .sa-guide-header {
       display: flex;
@@ -125,11 +124,11 @@ import { SuperAdminService } from '../../services/super-admin.service';
       flex-wrap: wrap;
     }
     .sa-guide-badge {
-      background: rgba(99, 102, 241, 0.2);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.35);
+      background: var(--brand-primary-tint);
+      color: var(--brand-primary);
+      border: 1px solid var(--brand-bracket);
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: 4px;
       font-size: 0.75rem;
       font-weight: 700;
     }
@@ -137,7 +136,7 @@ import { SuperAdminService } from '../../services/super-admin.service';
       margin: 0;
       font-size: 1.02rem;
       font-weight: 700;
-      color: var(--text-primary, #f1f5f9);
+      color: var(--text-primary);
     }
     .sa-guide-meta {
       display: flex;
@@ -151,34 +150,34 @@ import { SuperAdminService } from '../../services/super-admin.service';
       flex-wrap: wrap;
     }
     .sa-db-pill {
-      font-family: monospace;
+      font-family: var(--font-mono);
       font-size: 0.73rem;
-      background: rgba(15, 23, 42, 0.65);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      background: var(--surface-subtle);
+      color: var(--brand-primary);
+      border: 1px solid var(--border-subtle);
       padding: 2px 8px;
-      border-radius: 6px;
+      border-radius: 4px;
       direction: ltr;
     }
     .sa-guide-toggle-btn {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: var(--text-secondary, #cbd5e1);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
       padding: 4px 10px;
-      border-radius: 8px;
+      border-radius: 4px;
       font-size: 0.78rem;
       cursor: pointer;
     }
     .sa-guide-body {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px dashed rgba(148, 163, 184, 0.2);
+      border-top: 1px dashed var(--border-subtle);
     }
     .sa-guide-summary {
       margin: 0 0 8px 0;
       font-size: 0.9rem;
       line-height: 1.65;
-      color: var(--text-secondary, #cbd5e1);
+      color: var(--text-secondary);
     }
     .sa-guide-tips {
       margin: 0;
@@ -187,7 +186,7 @@ import { SuperAdminService } from '../../services/super-admin.service';
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 6px 18px;
       font-size: 0.84rem;
-      color: var(--text-secondary, #94a3b8);
+      color: var(--text-secondary);
     }
     .sa-guide-tips li {
       line-height: 1.5;

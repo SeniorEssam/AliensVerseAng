@@ -90,7 +90,7 @@
           type="button"
           aria-label="Toggle sidebar"
         >
-          <av-svg-icon name="menu" [size]="20"/>
+          <av-svg-icon name="menu" [size]="20" [strokeWidth]="1.5"/>
         </button>
         <div class="topbar-context">
           <span class="ctx-store">{{ currentStoreName() }}</span>
@@ -102,6 +102,16 @@
       <!-- Right: Actions -->
       <div class="topbar-right">
 
+        <!-- Notifications -->
+        <button
+          class="icon-btn"
+          type="button"
+          [title]="i18n.t('notifications')"
+          [attr.aria-label]="i18n.t('notifications')"
+        >
+          <av-svg-icon name="bell" [size]="18" [strokeWidth]="1.5"/>
+        </button>
+
         <!-- Theme toggle -->
         <button
           class="icon-btn"
@@ -110,7 +120,7 @@
           type="button"
           [attr.aria-label]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
         >
-          <av-svg-icon [name]="isDark() ? 'sun' : 'moon'" [size]="18"/>
+          <av-svg-icon [name]="isDark() ? 'sun' : 'moon'" [size]="18" [strokeWidth]="1.5"/>
         </button>
 
         <!-- Context Switcher -->
@@ -122,11 +132,11 @@
             aria-haspopup="listbox"
             [attr.aria-expanded]="isContextOpen()"
           >
-            <av-svg-icon name="user" [size]="16"/>
+            <av-svg-icon name="user" [size]="16" [strokeWidth]="1.5"/>
             @if (!isContextOpen()) {
-              <av-svg-icon name="chevron-down" [size]="14"/>
+              <av-svg-icon name="chevron-down" [size]="14" [strokeWidth]="1.5"/>
             } @else {
-              <av-svg-icon name="chevron-left" [size]="14"/>
+              <av-svg-icon name="chevron-left" [size]="14" [strokeWidth]="1.5"/>
             }
           </button>
 
@@ -142,7 +152,7 @@
               </div>
 
               @if (contextError()) {
-                <div role="alert" style="margin: 8px 12px 0; padding: 8px 10px; border-radius: 6px; font-size: 12px; background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.3);">
+                <div role="alert" class="ctx-error">
                   {{ contextError() }}
                 </div>
               }
@@ -163,7 +173,7 @@
                     >
                       <span>{{ branch.name }}</span>
                       @if (session()?.branchId === branch.id) {
-                        <av-svg-icon name="check" [size]="14"/>
+                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
                       }
                     </button>
                   }
@@ -184,7 +194,7 @@
                     >
                       <span>{{ store.name }}</span>
                       @if (session()?.storeId === store.id) {
-                        <av-svg-icon name="check" [size]="14"/>
+                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
                       }
                     </button>
                   }
@@ -207,7 +217,7 @@
                     >
                       <span>{{ lang.name }}</span>
                       @if (session()?.languageId === lang.id) {
-                        <av-svg-icon name="check" [size]="14"/>
+                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
                       }
                     </button>
                   }
@@ -217,7 +227,7 @@
               <div class="ctx-divider"></div>
 
               <button class="ctx-logout" (click)="logout()" type="button">
-                <av-svg-icon name="logout" [size]="15"/>
+                <av-svg-icon name="logout" [size]="15" [strokeWidth]="1.5"/>
                 <span>{{ i18n.t('signOut') }}</span>
               </button>
             </div>

@@ -2,149 +2,229 @@
   display: block;
 }
 
-.auth-page {
-  color-scheme: light;
-  --page-bg: #f8fafc;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --border-focus: #2563eb;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --input-bg: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
-  --danger-text: #b91c1c;
-
+.auth-portal {
   min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: var(--page-bg);
-  color: var(--text);
+  display: grid;
+  grid-template-columns: 44% 56%;
+  background: var(--surface-page);
+  color: var(--text-primary);
   font-family: inherit;
 }
 
-.auth-page.dark {
-  color-scheme: dark;
-  --page-bg: #0b0f17;
-  --surface: #111827;
-  --border: #1f2937;
-  --border-focus: #3b82f6;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --input-bg: #0f172a;
-  --accent: #2563eb;
-  --accent-hover: #3b82f6;
-  --danger-bg: rgba(239, 68, 68, 0.12);
-  --danger-border: rgba(239, 68, 68, 0.35);
-  --danger-text: #fca5a5;
-}
-
-.auth-topbar {
-  height: 56px;
-  padding: 0 24px;
+/* ─── Left 44% Aerospace Visual Panel ─── */
+.portal-visual {
+  position: relative;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  padding: 28px 32px;
+  border-inline-end: 1px solid var(--border-subtle);
+  background: var(--surface-page);
+  overflow: hidden;
 }
 
-.auth-brand {
+.visual-brand-top {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  z-index: 1;
 }
 
-:host ::ng-deep .auth-brand av-logo,
-:host ::ng-deep .auth-brand av-logo img,
-.brand-logo {
-  height: 30px;
-  max-height: 30px;
+:host ::ng-deep .portal-top-logo,
+:host ::ng-deep .mobile-logo {
+  height: 28px;
   width: auto;
-  max-width: 140px;
-  object-fit: contain;
-  display: block;
+  color: var(--brand-primary);
 }
 
-.brand-name {
-  font-size: 15px;
-  font-weight: 600;
+.portal-brand-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--text);
+  color: var(--text-primary);
 }
 
-.theme-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-
-  &:hover {
-    color: var(--text);
-    border-color: var(--text-muted);
-  }
-}
-
-.auth-main {
-  flex: 1;
+.orbital-emblem-wrap {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
+}
+
+.orbital-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+}
+
+.orbital-ring.outer {
+  inset: 0;
+  opacity: 0.7;
+}
+
+.orbital-ring.inner {
+  inset: 38px;
+  border-color: var(--brand-bracket);
+}
+
+.orbital-axis-h,
+.orbital-axis-v {
+  position: absolute;
+  background: var(--brand-bracket);
+  opacity: 0.55;
+}
+
+.orbital-axis-h {
+  width: 290px;
+  height: 1px;
+}
+
+.orbital-axis-v {
+  width: 1px;
+  height: 290px;
+}
+
+.orbital-core {
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--surface-card);
+  border: 1px solid var(--brand-bracket);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-primary);
+}
+
+:host ::ng-deep .portal-hero-logo {
+  height: 58px;
+  width: auto;
+  color: var(--brand-primary);
+}
+
+.visual-footer {
+  font-size: 12px;
+  color: var(--text-secondary);
+  z-index: 1;
+}
+
+/* ─── Right 56% Sign-In Console ─── */
+.portal-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 420px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  max-width: 440px;
   padding: 28px;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.card-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mobile-brand {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+.lang-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+.lang-select {
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+}
+
+.theme-icon-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--text-primary);
+    border-color: var(--brand-primary);
+  }
 }
 
 .card-header {
-  margin-bottom: 22px;
+  margin-bottom: 20px;
 
   h1 {
     margin: 0 0 6px;
     font-size: 20px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.02em;
-    color: var(--text);
+    color: var(--text-primary);
   }
 
   p {
     margin: 0;
     font-size: 13.5px;
     line-height: 1.5;
-    color: var(--text-muted);
+    color: var(--text-secondary);
   }
 }
 
 .alert-error {
   margin-bottom: 16px;
   padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--danger-bg);
-  border: 1px solid var(--danger-border);
-  color: var(--danger-text);
+  border-radius: 4px;
+  background: var(--status-danger-bg);
+  border: 1px solid var(--status-danger);
+  color: var(--status-danger);
   font-size: 13px;
 }
 
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 15px;
 }
 
 .field {
@@ -155,11 +235,11 @@
   label {
     font-size: 13px;
     font-weight: 500;
-    color: var(--text);
+    color: var(--text-primary);
   }
 
   .req {
-    color: #ef4444;
+    color: var(--status-danger);
   }
 
   input,
@@ -167,26 +247,25 @@
     width: 100%;
     height: 40px;
     padding: 0 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--input-bg);
-    color: var(--text);
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-input);
+    color: var(--text-primary);
     font-size: 14px;
     outline: none;
-    box-sizing: border-box;
 
     option {
-      background-color: var(--surface);
-      color: var(--text);
+      background-color: var(--surface-card);
+      color: var(--text-primary);
     }
 
     &:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+      border-color: var(--brand-primary);
+      box-shadow: 0 0 0 2px var(--brand-primary-tint);
     }
 
     &.invalid {
-      border-color: #ef4444;
+      border-color: var(--status-danger);
     }
   }
 }
@@ -195,7 +274,7 @@
   position: relative;
 
   input {
-    padding-inline-end: 58px;
+    padding-inline-end: 42px;
   }
 }
 
@@ -204,51 +283,70 @@
   inset-inline-end: 8px;
   top: 50%;
   transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: none;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 6px;
+  color: var(--text-secondary);
   cursor: pointer;
 
   &:hover {
-    color: var(--text);
+    color: var(--text-primary);
   }
 }
 
 .field-error {
   font-size: 12px;
-  color: #ef4444;
+  color: var(--status-danger);
 }
 
-.context-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+/* ─── Cascading Branch -> Store Group ─── */
+.unit-cascade-box {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
-  padding-top: 8px;
-  border-top: 1px solid var(--border);
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  background: var(--surface-subtle);
+}
+
+.store-dependent.has-parent {
+  position: relative;
+  padding-inline-start: 18px;
+}
+
+.store-dependent.has-parent::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  inset-inline-start: 5px;
+  width: 9px;
+  height: 24px;
+  border-inline-start: 1.5px solid var(--brand-bracket);
+  border-bottom: 1.5px solid var(--brand-bracket);
 }
 
 .btn-submit {
-  margin-top: 4px;
+  margin-top: 6px;
   width: 100%;
   height: 42px;
-  border: none;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #ffffff;
   font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease;
+}
 
-  &:hover:not(:disabled) {
-    background: var(--accent-hover);
+@media (max-width: 900px) {
+  .auth-portal {
+    grid-template-columns: 1fr;
   }
 
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  .portal-visual {
+    display: none;
+  }
+
+  .mobile-brand {
+    display: inline-flex;
   }
 }

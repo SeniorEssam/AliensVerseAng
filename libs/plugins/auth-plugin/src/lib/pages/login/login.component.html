@@ -1,41 +1,94 @@
-<div class="auth-page" [class.dark]="isDark()" [attr.dir]="i18n.isRtl() ? 'rtl' : 'ltr'">
-  <header class="auth-topbar">
-    <div class="auth-brand">
+<div class="auth-portal" [class.dark]="isDark()" [attr.dir]="i18n.isRtl() ? 'rtl' : 'ltr'">
+  <!-- Left 45% Aerospace Brand Visual Panel (Desktop) -->
+  <aside class="portal-visual" aria-hidden="true">
+    <div class="visual-brand-top">
       <av-logo
         [companyLogo]="companyInfo()?.company_logo"
         [companyLogoDark]="companyInfo()?.company_logo_dark"
-        className="brand-logo"
+        className="portal-top-logo"
       ></av-logo>
-      <span class="brand-name">{{ companyInfo()?.company_name || 'AliensVerse' }}</span>
+      <span class="portal-brand-title">{{ companyInfo()?.company_name || 'AliensVerse' }}</span>
     </div>
 
-    <button
-      type="button"
-      class="theme-btn"
-      (click)="toggleTheme()"
-      [attr.aria-label]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
-      [title]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
-    >
-      @if (isDark()) {
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="5" />
-          <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-          <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-        </svg>
-        <span>{{ i18n.t('light') }}</span>
-      } @else {
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        </svg>
-        <span>{{ i18n.t('dark') }}</span>
-      }
-    </button>
-  </header>
+    <div class="orbital-emblem-wrap">
+      <div class="orbital-ring outer"></div>
+      <div class="orbital-ring inner"></div>
+      <div class="orbital-axis-h"></div>
+      <div class="orbital-axis-v"></div>
+      <div class="orbital-core">
+        <av-logo
+          [companyLogo]="companyInfo()?.company_logo"
+          [companyLogoDark]="companyInfo()?.company_logo_dark"
+          className="portal-hero-logo"
+        ></av-logo>
+      </div>
+    </div>
 
-  <main class="auth-main">
-    <div class="auth-card">
+    <div class="visual-footer">
+      <span>{{ companyInfo()?.company_name || 'AliensVerse' }} ERP</span>
+    </div>
+  </aside>
+
+  <!-- Right 55% Clean Enterprise Sign-In Console -->
+  <main class="portal-main">
+    <div class="auth-card av-card-hud">
+      <!-- Top Controls: Mobile Brand + Dynamic Language Dropdown + Theme Toggle -->
+      <div class="card-topbar">
+        <div class="mobile-brand">
+          <av-logo
+            [companyLogo]="companyInfo()?.company_logo"
+            [companyLogoDark]="companyInfo()?.company_logo_dark"
+            className="mobile-logo"
+          ></av-logo>
+          <span>{{ companyInfo()?.company_name || 'AliensVerse' }}</span>
+        </div>
+
+        <div class="topbar-controls">
+          @if (showLanguageDropdown) {
+            <div class="lang-select-wrap">
+              <svg class="ctrl-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <select
+                id="language"
+                [formControl]="$any(loginForm.get('languageId'))"
+                [attr.aria-label]="i18n.t('language')"
+                class="lang-select"
+              >
+                <option [value]="null" disabled>{{ i18n.t('selectLanguage') }}</option>
+                @for (lang of languages(); track lang.id) {
+                  <option [value]="lang.id">{{ lang.name }}</option>
+                }
+              </select>
+            </div>
+          }
+
+          <button
+            type="button"
+            class="theme-icon-btn"
+            (click)="toggleTheme()"
+            [attr.aria-label]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
+            [title]="isDark() ? i18n.t('switchToLight') : i18n.t('switchToDark')"
+          >
+            @if (isDark()) {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5" />
+                <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                <line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" />
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+              </svg>
+            } @else {
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            }
+          </button>
+        </div>
+      </div>
+
       <div class="card-header">
         <h1>{{ i18n.t('signInTo') }} {{ companyInfo()?.company_name || 'AliensVerse' }}</h1>
         <p>{{ i18n.t('enterCredentials') }}</p>
@@ -85,8 +138,20 @@
               class="pw-toggle"
               (click)="showPassword.set(!showPassword())"
               [attr.aria-label]="showPassword() ? i18n.t('hide') : i18n.t('show')"
+              [title]="showPassword() ? i18n.t('hide') : i18n.t('show')"
             >
-              {{ showPassword() ? i18n.t('hide') : i18n.t('show') }}
+              @if (showPassword()) {
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              } @else {
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              }
             </button>
           </div>
           @if (loginForm.get('password')?.touched && loginForm.get('password')?.errors) {
@@ -100,8 +165,9 @@
           }
         </div>
 
-        @if (showLanguageDropdown || showStoreDropdown || showBranchDropdown) {
-          <div class="context-grid">
+        <!-- Cascading Branch -> Store Group -->
+        @if (showBranchDropdown || showStoreDropdown) {
+          <div class="unit-cascade-box">
             @if (showBranchDropdown) {
               <div class="field">
                 <label for="branch">{{ i18n.t('branch') }}</label>
@@ -115,7 +181,7 @@
             }
 
             @if (showStoreDropdown) {
-              <div class="field">
+              <div class="field store-dependent" [class.has-parent]="showBranchDropdown">
                 <label for="store">{{ i18n.t('store') }}</label>
                 <select id="store" formControlName="storeId">
                   <option [value]="null" disabled>{{ i18n.t('selectStore') }}</option>
@@ -125,24 +191,12 @@
                 </select>
               </div>
             }
-
-            @if (showLanguageDropdown) {
-              <div class="field">
-                <label for="language">{{ i18n.t('language') }}</label>
-                <select id="language" formControlName="languageId">
-                  <option [value]="null" disabled>{{ i18n.t('selectLanguage') }}</option>
-                  @for (lang of languages(); track lang.id) {
-                    <option [value]="lang.id">{{ lang.name }}</option>
-                  }
-                </select>
-              </div>
-            }
           </div>
         }
 
         <button
           type="submit"
-          class="btn-submit"
+          class="btn-submit av-btn-chamfer"
           [disabled]="loginForm.invalid || isLoading()"
         >
           @if (isLoading()) {

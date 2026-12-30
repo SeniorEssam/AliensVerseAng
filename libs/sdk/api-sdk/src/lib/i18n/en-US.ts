@@ -37,6 +37,7 @@ export const EN_US: Record<string, string> = {
 
   // ERP Shell & Dashboard
   dashboard: 'Dashboard',
+  notifications: 'Notifications',
   switchContext: 'Switch context',
   workspaceOverview: 'Workspace Overview',
   signedInAs: 'Signed in as',
