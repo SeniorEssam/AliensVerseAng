@@ -4,6 +4,7 @@ export interface LookupItem {
   id: string;
   name: string;
   code?: string;
+  branchId?: string;
   isDefault?: boolean;
   logo_url?: string;
   isRTL?: boolean;

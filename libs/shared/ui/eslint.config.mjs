@@ -12,7 +12,7 @@ export default [
         'error',
         {
           type: 'attribute',
-          prefix: 'av',
+          prefix: ['ui', 'av'],
           style: 'camelCase',
         },
       ],
@@ -20,7 +20,7 @@ export default [
         'error',
         {
           type: 'element',
-          prefix: 'av',
+          prefix: ['ui', 'av'],
           style: 'kebab-case',
         },
       ],

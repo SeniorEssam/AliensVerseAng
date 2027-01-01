@@ -140,6 +140,7 @@ export class PublicContextService {
             rawData.stores.map((s: any) => ({
               id: s.id,
               name: s.name || s.store_name || 'Unknown Store',
+              branchId: s.branchId || s.branch_id || s.branches?.[0]?.id,
             })),
           );
         }

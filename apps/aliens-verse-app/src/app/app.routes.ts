@@ -76,6 +76,13 @@ export function buildRoutes(config: typeof tenantConfig): Route[] {
 
   if (config.mode === 'multi') {
     return [
+      {
+        path: 'dev/ui-kit',
+        loadComponent: () =>
+          import('./components/dev-ui-kit/dev-ui-kit.component').then(
+            (m) => m.DevUiKitComponent,
+          ),
+      },
       { path: '', redirectTo: config.defaultCompanySlug, pathMatch: 'full' },
 
       {
@@ -120,6 +127,13 @@ export function buildRoutes(config: typeof tenantConfig): Route[] {
     ];
   } else {
     return [
+      {
+        path: 'dev/ui-kit',
+        loadComponent: () =>
+          import('./components/dev-ui-kit/dev-ui-kit.component').then(
+            (m) => m.DevUiKitComponent,
+          ),
+      },
       {
         path: 'tenant-not-found',
         component: TenantNotFoundComponent,

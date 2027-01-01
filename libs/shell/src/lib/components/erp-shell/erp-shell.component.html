@@ -80,7 +80,7 @@
     <!-- TOPBAR -->
     <header class="erp-topbar" role="banner">
 
-      <!-- Left: Hamburger + Breadcrumb / context -->
+      <!-- Left: Hamburger + Workspace Context Pill -->
       <div class="topbar-left">
         <!-- Hamburger button: visible on mobile only -->
         <button
@@ -92,15 +92,40 @@
         >
           <av-svg-icon name="menu" [size]="20" [strokeWidth]="1.5"/>
         </button>
-        <div class="topbar-context">
+
+        <!-- Atomic Workspace Switcher Pill -->
+        <button
+          class="ctx-pill"
+          type="button"
+          [title]="i18n.t('workspaceSwitcherTitle')"
+          [attr.aria-label]="i18n.t('workspaceSwitcherTitle')"
+          (click)="openWorkspaceModal()"
+        >
           <span class="ctx-store">{{ currentStoreName() }}</span>
-          <span class="ctx-sep">/</span>
+          <span class="ctx-sep" aria-hidden="true">/</span>
           <span class="ctx-branch">{{ currentBranchName() }}</span>
-        </div>
+          <span class="ctx-sep ctx-lang-sep" aria-hidden="true">·</span>
+          <span class="ctx-lang-badge">{{ currentLanguageName() }}</span>
+          <av-svg-icon name="chevron-down" [size]="14" [strokeWidth]="1.5"/>
+        </button>
       </div>
 
       <!-- Right: Actions -->
       <div class="topbar-right">
+
+        <!-- Command Palette Search Trigger (Ctrl+K / ⌘+K) -->
+        <button
+          class="icon-btn"
+          type="button"
+          [title]="i18n.t('jumpToScreenOrAction')"
+          [attr.aria-label]="i18n.t('jumpToScreenOrAction')"
+          (click)="openCommandPalette()"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+        </button>
 
         <!-- Notifications -->
         <button
@@ -123,116 +148,6 @@
           <av-svg-icon [name]="isDark() ? 'sun' : 'moon'" [size]="18" [strokeWidth]="1.5"/>
         </button>
 
-        <!-- Context Switcher -->
-        <div class="ctx-switcher" [class.open]="isContextOpen()">
-          <button
-            class="ctx-trigger"
-            (click)="toggleContext()"
-            type="button"
-            aria-haspopup="listbox"
-            [attr.aria-expanded]="isContextOpen()"
-          >
-            <av-svg-icon name="user" [size]="16" [strokeWidth]="1.5"/>
-            @if (!isContextOpen()) {
-              <av-svg-icon name="chevron-down" [size]="14" [strokeWidth]="1.5"/>
-            } @else {
-              <av-svg-icon name="chevron-left" [size]="14" [strokeWidth]="1.5"/>
-            }
-          </button>
-
-          @if (isContextOpen()) {
-            <!-- Backdrop -->
-            <div class="ctx-backdrop" (click)="closeContext()"></div>
-
-            <!-- Dropdown -->
-            <div class="ctx-dropdown" role="listbox" aria-label="Switch context">
-              <div class="ctx-dropdown-header">
-                <span class="ctx-user">{{ session()?.email }}</span>
-                <span class="ctx-lang">{{ currentLanguageName() }}</span>
-              </div>
-
-              @if (contextError()) {
-                <div role="alert" class="ctx-error">
-                  {{ contextError() }}
-                </div>
-              }
-
-              <div class="ctx-divider"></div>
-
-              <div class="ctx-scroll">
-                <div class="ctx-store-group">
-                  <span class="ctx-store-label">{{ i18n.t('branch') }}</span>
-                  @for (branch of branches(); track branch.id) {
-                    <button
-                      class="ctx-item"
-                      [class.active]="session()?.branchId === branch.id"
-                      (click)="switchBranch(branch.id)"
-                      [disabled]="isChangingCtx()"
-                      role="option"
-                      type="button"
-                    >
-                      <span>{{ branch.name }}</span>
-                      @if (session()?.branchId === branch.id) {
-                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
-                      }
-                    </button>
-                  }
-                </div>
-
-                <div class="ctx-divider" style="margin: 6px 0;"></div>
-
-                <div class="ctx-store-group">
-                  <span class="ctx-store-label">{{ i18n.t('store') }}</span>
-                  @for (store of stores(); track store.id) {
-                    <button
-                      class="ctx-item"
-                      [class.active]="session()?.storeId === store.id"
-                      (click)="switchStore(store.id)"
-                      [disabled]="isChangingCtx()"
-                      role="option"
-                      type="button"
-                    >
-                      <span>{{ store.name }}</span>
-                      @if (session()?.storeId === store.id) {
-                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
-                      }
-                    </button>
-                  }
-                </div>
-              </div>
-
-              <div class="ctx-divider"></div>
-
-              <div class="ctx-scroll" style="max-height: 150px; border-top: 1px solid var(--sidebar-border);">
-                <div class="ctx-store-group">
-                  <span class="ctx-store-label">{{ i18n.t('language') }}</span>
-                  @for (lang of languages(); track lang.id) {
-                    <button
-                      class="ctx-item"
-                      [class.active]="session()?.languageId === lang.id"
-                      (click)="switchLanguage(lang.id)"
-                      [disabled]="isChangingCtx()"
-                      role="option"
-                      type="button"
-                    >
-                      <span>{{ lang.name }}</span>
-                      @if (session()?.languageId === lang.id) {
-                        <av-svg-icon name="check" [size]="14" [strokeWidth]="1.5"/>
-                      }
-                    </button>
-                  }
-                </div>
-              </div>
-
-              <div class="ctx-divider"></div>
-
-              <button class="ctx-logout" (click)="logout()" type="button">
-                <av-svg-icon name="logout" [size]="15" [strokeWidth]="1.5"/>
-                <span>{{ i18n.t('signOut') }}</span>
-              </button>
-            </div>
-          }
-        </div>
       </div>
     </header>
 
@@ -242,5 +157,42 @@
     </main>
 
   </div><!-- /erp-main -->
+
+  <!-- Atomic Workspace Switcher Modal -->
+  <ui-workspace-switcher-modal
+    [open]="isWorkspaceModalOpen()"
+    [branches]="workspaceBranches()"
+    [stores]="workspaceStores()"
+    [languages]="workspaceLanguages()"
+    [selectedBranchId]="session()?.branchId ?? null"
+    [selectedStoreId]="session()?.storeId ?? null"
+    [selectedLanguageId]="session()?.languageId ?? null"
+    [hasUnsavedChanges]="unsavedChanges.hasUnsavedChanges()"
+    [isSubmitting]="isChangingCtx()"
+    [error]="contextError()"
+    [title]="i18n.t('workspaceSwitcherTitle')"
+    [subtitle]="i18n.t('workspaceSwitcherSubtitle')"
+    [branchLabel]="i18n.t('branch')"
+    [storeLabel]="i18n.t('store')"
+    [languageLabel]="i18n.t('language')"
+    [unsavedWarning]="i18n.t('unsavedChangesWarning')"
+    [cancelLabel]="i18n.t('cancel')"
+    [saveLabel]="i18n.t('saveAndSwitch')"
+    [discardLabel]="i18n.t('discardAndSwitch')"
+    [searchPlaceholder]="i18n.t('searchLanguage')"
+    (apply)="applyWorkspaceSwitch($event)"
+    (closed)="closeWorkspaceModal()"
+  />
+
+  <!-- Global Command Palette (Ctrl+K / ⌘+K) -->
+  <ui-command-palette
+    [open]="isCommandPaletteOpen()"
+    [items]="commandItems()"
+    [placeholder]="i18n.t('jumpToScreenOrAction')"
+    [emptyText]="i18n.t('noMatchingResults')"
+    [cancelLabel]="i18n.t('cancel')"
+    (openChange)="isCommandPaletteOpen.set($event)"
+    (selectItem)="onCommandSelect($event)"
+  />
 
 </div><!-- /erp-root -->

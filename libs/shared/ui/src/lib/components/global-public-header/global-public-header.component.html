@@ -22,7 +22,8 @@
         @if (isLangDropdownOpen) {
           <div class="lang-dropdown">
             @for (lang of languages(); track lang.id) {
-              <div 
+              <button
+                type="button"
                 class="lang-option" 
                 [class.active]="lang.id === currentLang()?.id"
                 (click)="selectLanguage(lang)"
@@ -31,7 +32,7 @@
                   <img [src]="sanitizeUrl(lang.logo_url)" alt="" class="flag-icon">
                 }
                 <span>{{ lang.name }}</span>
-              </div>
+              </button>
             }
           </div>
         }

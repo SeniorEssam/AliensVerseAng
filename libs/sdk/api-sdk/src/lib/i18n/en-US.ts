@@ -50,4 +50,16 @@ export const EN_US: Record<string, string> = {
   websiteBuilderDesc: 'Manage public pages, sections, and brand settings.',
   erpModules: 'ERP Modules',
   erpModulesDesc: 'Finance, Inventory, Purchasing, and HR modules will appear here as they are enabled.',
+
+  // Workspace Switcher & Command Palette
+  workspaceSwitcherTitle: 'Branch, Store & Language',
+  workspaceSwitcherSubtitle: 'Switch your active branch, store, and interface language in one step.',
+  saveAndSwitch: 'Save & Switch',
+  discardAndSwitch: 'Discard & Switch',
+  unsavedChangesWarning: 'You have unsaved changes. Switching workspace will discard them.',
+  jumpToScreenOrAction: 'Jump to screen or action...',
+  screensAndModules: 'Screens & Modules',
+  noMatchingResults: 'No matching results',
+  cancel: 'Cancel',
+  searchLanguage: 'Search...',
 };

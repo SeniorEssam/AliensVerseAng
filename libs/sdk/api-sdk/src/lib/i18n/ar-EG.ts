@@ -54,4 +54,16 @@ export const AR_EG: Record<string, string> = {
   websiteBuilderDesc: 'عدّل صفحات الموقع والأقسام وألوان الهوية بتاعتك.',
   erpModules: 'موديولات الـ ERP',
   erpModulesDesc: 'موديولات الحسابات والمخازن والمشتريات والـ HR هتظهر هنا أول ما تتفعل.',
+
+  // Workspace Switcher & Command Palette
+  workspaceSwitcherTitle: 'الفرع والمخزن واللغة',
+  workspaceSwitcherSubtitle: 'غيّر الفرع والمخزن ولغة الواجهة في خطوة واحدة.',
+  saveAndSwitch: 'حفظ وتبديل',
+  discardAndSwitch: 'تجاهل التعديلات وتبديل',
+  unsavedChangesWarning: 'عندك تعديلات لسه متحفظتش. لو غيرت الفرع أو اللغة هتروح عليك.',
+  jumpToScreenOrAction: 'دور على شاشة أو إجراء سريع...',
+  screensAndModules: 'الشاشات والموديولات',
+  noMatchingResults: 'مفيش نتايج مطابقة',
+  cancel: 'إلغاء',
+  searchLanguage: 'بحث...',
 };
